@@ -285,13 +285,37 @@ test('labels on each side retain anchor order, have separated text slots and sta
             assert.ok(label.maxTextWidth>80);
             if (i){
                 assert.ok(label.anchorY>bank[i-1].anchorY);
-                assert.ok(label.y-bank[i-1].y>=33-1e-10);
+                assert.ok(label.y-bank[i-1].y>=44-1e-10);
             }
             const direction=side==='left'?-1:1;
-            assert.ok(direction*(label.anchorX-layout.width/2)>=0);
+            assert.ok(direction*(label.anchorX-(layout.tx+c.x*layout.scale))>=0);
             assert.ok(direction*(label.endX-label.elbowX)>0);
         }
     }
+});
+
+test('slightly off-centre nested devices share the two label banks without crossing the divider', () => {
+    const layout=diagramLabelLayout([
+        {id:'guide',name:'Guide',x:0,y:0,radius:.056,kind:'footprint'},
+        {id:'aspiration',name:'Aspiration catheter',x:-.009,y:0,radius:.034,kind:'footprint'},
+        {id:'micro',name:'Microcatheter',x:-.009,y:0,radius:.016,kind:'footprint'},
+        {id:'wire',name:'Wire',x:-.009,y:0,radius:.007,kind:'footprint'},
+        {id:'support',name:'Support wire',x:.034,y:0,radius:.007,kind:'footprint'}
+    ]);
+    const left=layout.labels.filter(x=>x.side==='left');
+    const right=layout.labels.filter(x=>x.side==='right');
+    assert.deepEqual([left.length,right.length],[3,2]);
+    assert.ok(Math.max(...left.map(x=>x.anchorX))<Math.min(...right.map(x=>x.anchorX)));
+    for (const bank of [left,right]) assert.ok(bank.at(-1).y-bank[0].y>=44*(bank.length-1));
+});
+
+test('well-separated device groups retain nearby labels instead of forcing an even split', () => {
+    const layout=diagramLabelLayout([
+        ...[.04,.028,.012].map((radius,i)=>({id:String(i),name:'Device '+i,x:-.18,y:0,radius,kind:'footprint'})),
+        {id:'other',name:'Separate catheter',x:.18,y:0,radius:.04,kind:'footprint'}
+    ]);
+    assert.equal(layout.labels.filter(x=>x.side==='left').length,3);
+    assert.equal(layout.labels.find(x=>x.id==='other').side,'right');
 });
 
 test('label canvas grows vertically if either bank needs more rows', () => {

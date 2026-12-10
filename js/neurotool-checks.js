@@ -149,7 +149,7 @@
         if (!circles.length) return null;
         const width = 430;
         const noteCount = Math.max(0, ...circles.map(c => c.notes?.length || 0));
-        const spacing = 33 + 13 * noteCount;
+        const spacing = 44 + 13 * noteCount;
         const margin = 19 + 7 * noteCount;
         const left = Math.min(...circles.map(c => c.x - c.radius));
         const right = Math.max(...circles.map(c => c.x + c.radius));
@@ -158,15 +158,23 @@
         const midX = (left + right) / 2;
         const midY = (top + bottom) / 2;
         const scale = 170 / Math.max(right - left, bottom - top);
-        const banks = {left: [], right: []};
-        for (const circle of circles.filter(c => c.kind === "footprint")) {
-            const offset = (circle.x - midX) * scale;
-            const centred = Math.abs(offset) <= Math.min(circle.radius * scale * 0.5, 6);
-            const side = centred ?
-                (banks.left.length <= banks.right.length ? "left" : "right") :
-                (offset < 0 ? "left" : "right");
-            banks[side].push(circle);
+        const footprints = circles.filter(c => c.kind === "footprint")
+            .sort((a, b) => a.x - b.x || b.radius - a.radius);
+        // Choose a divider by balancing label crowding against leader length.
+        // Keep the x order so the left and right leaders cannot cross each other.
+        let split = 0;
+        let routeCost = 0;
+        let bestScore = Infinity;
+        for (let count = 0; count <= footprints.length; count++) {
+            if (count) routeCost += 2 * (footprints[count - 1].x - midX) * scale;
+            const imbalance = count - (footprints.length - count);
+            const score = routeCost + 11 * imbalance ** 2;
+            if (score <= bestScore) {
+                split = count;
+                bestScore = score;
+            }
         }
+        const banks = {left: footprints.slice(0, split), right: footprints.slice(split)};
         const height = Math.max(208, 2 * margin + spacing * (Math.max(banks.left.length, banks.right.length) - 1));
         const tx = width / 2 - midX * scale;
         const ty = height / 2 - midY * scale;
