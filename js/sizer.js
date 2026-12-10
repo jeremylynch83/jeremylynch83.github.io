@@ -274,7 +274,9 @@
             drawDiagram: function(diagram) {
                 const svg = document.getElementById("diagram");
                 const group = svg.querySelector("g");
+                const labelGroup = document.getElementById("diagram-labels");
                 group.replaceChildren();
+                labelGroup.replaceChildren();
 
                 const circles = [];
                 const drawn = new Set();
@@ -294,7 +296,7 @@
                     const device = diagram.devices.get(id);
                     if (!device || !NeuroToolChecks.isDiameter(radius)) return;
                     drawn.add(id);
-                    assembly.push({id, x, y, radius, kind: "footprint", basis, style: classes[basis],
+                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, style: classes[basis],
                         title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
                     const packing = diagram.packings.get(id);
@@ -326,13 +328,11 @@
                 document.getElementById("diagram-overflow-key").hidden = !circles.some(item => item.state === "overflow");
                 svg.toggleAttribute("hidden", !circles.length);
                 if (!circles.length) return;
-                const left = Math.min(...circles.map(circle => circle.x - circle.radius));
-                const right = Math.max(...circles.map(circle => circle.x + circle.radius));
-                const top = Math.min(...circles.map(circle => circle.y - circle.radius));
-                const bottom = Math.max(...circles.map(circle => circle.y + circle.radius));
-                const padding = Math.max(right - left, bottom - top) * 0.08;
-                svg.setAttribute("viewBox", [left - padding, top - padding, right - left + 2 * padding,
-                    bottom - top + 2 * padding].join(" "));
+                const layout = NeuroToolChecks.diagramLabelLayout(circles);
+                svg.setAttribute("width", layout.width);
+                svg.setAttribute("height", layout.height);
+                svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
+                group.setAttribute("transform", `translate(${layout.tx},${layout.ty}) scale(${layout.scale})`);
 
                 const ns = "http://www.w3.org/2000/svg";
                 for (const item of circles) {
@@ -350,6 +350,55 @@
                     title.textContent = item.title;
                     circle.appendChild(title);
                     group.appendChild(circle);
+                }
+
+                const canvas = document.createElement("canvas");
+                const pen = canvas.getContext("2d");
+                pen.font = "600 13px system-ui, sans-serif";
+                const labelLines = (name, maxWidth) => {
+                    let remainder = name.trim();
+                    const result = [];
+                    for (let i = 0; i < 2 && remainder; i++) {
+                        if (pen.measureText(remainder).width <= maxWidth) {
+                            result.push(remainder);
+                            break;
+                        }
+                        const suffix = i === 1 ? "…" : "";
+                        let cut = remainder.length;
+                        while (cut > 1 && pen.measureText(remainder.slice(0, cut).trimEnd() + suffix).width > maxWidth) cut--;
+                        if (!suffix) {
+                            const boundary = remainder.lastIndexOf(" ", cut);
+                            if (boundary > 0) cut = boundary;
+                        }
+                        result.push(remainder.slice(0, cut).trimEnd() + suffix);
+                        remainder = remainder.slice(cut).trimStart();
+                    }
+                    return result;
+                };
+                for (const label of layout.labels) {
+                    const link = document.createElementNS(ns, "polyline");
+                    link.setAttribute("class", "diagram-leader");
+                    link.setAttribute("data-device-id", label.id);
+                    link.setAttribute("points", `${label.anchorX},${label.anchorY} ${label.elbowX},${label.anchorY} ${label.endX},${label.y}`);
+                    link.setAttribute("vector-effect", "non-scaling-stroke");
+                    labelGroup.appendChild(link);
+
+                    const text = document.createElementNS(ns, "text");
+                    text.setAttribute("class", "diagram-label");
+                    text.setAttribute("data-device-id", label.id);
+                    text.setAttribute("text-anchor", label.side === "left" ? "end" : "start");
+                    const lines = labelLines(label.name, label.maxTextWidth);
+                    lines.forEach((line, i) => {
+                        const span = document.createElementNS(ns, "tspan");
+                        span.setAttribute("x", label.textX);
+                        span.setAttribute("y", label.y + 4 + (i - (lines.length - 1) / 2) * 14);
+                        span.textContent = line;
+                        text.appendChild(span);
+                    });
+                    const title = document.createElementNS(ns, "title");
+                    title.textContent = label.name;
+                    text.appendChild(title);
+                    labelGroup.appendChild(text);
                 }
             },
 
@@ -840,7 +889,7 @@
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
-                    pass: ["Dimensions pass", ""]
+                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check."]
                 };
                 const [badge, label] = labels[status];
                 document.getElementById("fit-card").dataset.status = status;
@@ -856,15 +905,17 @@
                 angio.hidden = !result.openLumens.length;
                 angio.innerHTML = "";
                 if (!angio.hidden) {
-                    const entries = result.openLumens.map(({name, containerName, areaMm2, openFraction}) => {
+                    const entries = result.openLumens.map(({name, containerName, areaMm2}) => {
                         const position = containerName ? " (inside " + escapeResultText(containerName) + ")" : "";
                         const area = areaMm2 < 0.01 ? "&lt;0.01" : areaMm2.toFixed(2);
-                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> (${Math.round(openFraction * 100)}% of the recorded lumen area)</li>`;
+                        const percent = NeuroToolChecks.percentOfAngioReference(areaMm2);
+                        const comparison = percent < 1 ? "&lt;1%" : Math.round(percent) + "%";
+                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> <span class="angio-comparison">(${comparison} of empty 5 Fr area)</span></li>`;
                     }).join("");
                     angio.innerHTML = '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
                         '<h3 id="angiography-planning-title">Angiography planning</h3>' +
-                        '<p>Comparable catheters and sheaths, ranked by estimated open lumen area.</p>' +
-                        `<ol>${entries}</ol></section>`;
+                        `<ol>${entries}</ol>` +
+                        `<p class="angio-reference">Reference: <a href="${NeuroToolChecks.angioReference.source}">5 Fr Merit Impress</a> (1.17 mm inner diameter).</p></section>`;
                 }
 
                 const rootData = tree.getElementById("device0")?.getAttribute("data");

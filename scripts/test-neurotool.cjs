@@ -228,3 +228,52 @@ test('D3 packing retains the existing diameter verdict and coordinates for three
     assert.deepEqual(result.circles.map(({id,x,y,radius})=>[id,x,y,radius]),
         legacy.map(({id,x,y,r})=>[id,(x-enclosing.x)/2,(y-enclosing.y)/2,r/2]));
 });
+
+const {angioReference, percentOfAngioReference, diagramLabelLayout} = require('../js/neurotool-checks.js');
+
+test('the 5 Fr benchmark uses the actual 0.046 inch reference lumen', () => {
+    const area = Math.PI / 4 * (angioReference.innerDiameter * 25.4) ** 2;
+    assert.equal(angioReference.innerDiameter, 0.046);
+    assert.ok(Math.abs(area - 1.072193025770305) < 0.00001);
+    assert.ok(Math.abs(percentOfAngioReference(area) - 100) < 1e-12);
+    assert.ok(Math.abs(percentOfAngioReference(area / 2) - 50) < 1e-12);
+    assert.equal(percentOfAngioReference(-0.2), null);
+});
+
+test('labels on each side retain anchor order, have separated text slots and start on each outline', () => {
+    const circles = [
+        {id:'root',name:'Outer guide',x:0,y:0,radius:0.055,kind:'footprint'},
+        {id:'lumen',x:0,y:0,radius:0.044,kind:'lumen'},
+        {id:'inner',name:'Inner catheter',x:-0.015,y:0,radius:0.025,kind:'footprint'},
+        {id:'wire',name:'Microwire',x:-0.015,y:0,radius:0.007,kind:'footprint'},
+        {id:'support',name:'Support wire',x:0.02,y:0,radius:0.015,kind:'footprint'}
+    ];
+    const layout=diagramLabelLayout(circles);
+    assert.equal(layout.labels.length,4);
+    for (const side of ['left','right']) {
+        const bank=layout.labels.filter(x=>x.side===side);
+        assert.ok(bank.length);
+        for (let i=0;i<bank.length;i++) {
+            const label=bank[i];
+            const c=circles.find(c=>c.id===label.id);
+            const distance=Math.hypot(label.anchorX-(layout.tx+c.x*layout.scale),label.anchorY-(layout.ty+c.y*layout.scale));
+            assert.ok(Math.abs(distance-c.radius*layout.scale)<1e-10);
+            assert.ok(label.maxTextWidth>80);
+            if (i){
+                assert.ok(label.anchorY>bank[i-1].anchorY);
+                assert.ok(label.y-bank[i-1].y>=33-1e-10);
+            }
+            const direction=side==='left'?-1:1;
+            assert.ok(direction*(label.anchorX-layout.width/2)>=0);
+            assert.ok(direction*(label.endX-label.elbowX)>0);
+        }
+    }
+});
+
+test('label canvas grows vertically if either bank needs more rows', () => {
+    const circles=Array.from({length:10},(_,id)=>({id:String(id),name:'Device '+id,x:0,y:0,radius:.04-id*.003,kind:'footprint'}));
+    const baseline=diagramLabelLayout(circles);
+    assert.equal(baseline.labels.length,10);
+    const more=Array.from({length:16},(_,id)=>({id:String(id),name:'Device '+id,x:0,y:0,radius:.05-id*.002,kind:'footprint'}));
+    assert.ok(diagramLabelLayout(more).height>baseline.height);
+});

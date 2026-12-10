@@ -133,6 +133,83 @@
     const shaftTypes = new Set([...lumenTypes, "microcatheter", "wire"]);
     const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
     const mmPerInch = 25.4;
+    const angioReference = Object.freeze({
+        name: "5 Fr Merit Impress",
+        innerDiameter: 0.046,
+        source: "https://www.merit.com/wp-content/uploads/2014/09/PI-Angiography.pdf#page=26"
+    });
+
+    function percentOfAngioReference(openAreaMm2) {
+        const referenceArea = Math.PI / 4 * (angioReference.innerDiameter * mmPerInch) ** 2;
+        return typeof openAreaMm2 === "number" && Number.isFinite(openAreaMm2) && openAreaMm2 >= 0 ?
+            100 * openAreaMm2 / referenceArea : null;
+    }
+
+    function diagramLabelLayout(circles) {
+        if (!circles.length) return null;
+        const width = 430;
+        const spacing = 33;
+        const margin = 19;
+        const left = Math.min(...circles.map(c => c.x - c.radius));
+        const right = Math.max(...circles.map(c => c.x + c.radius));
+        const top = Math.min(...circles.map(c => c.y - c.radius));
+        const bottom = Math.max(...circles.map(c => c.y + c.radius));
+        const midX = (left + right) / 2;
+        const midY = (top + bottom) / 2;
+        const scale = 170 / Math.max(right - left, bottom - top);
+        const banks = {left: [], right: []};
+        for (const circle of circles.filter(c => c.kind === "footprint")) {
+            const offset = (circle.x - midX) * scale;
+            const centred = Math.abs(offset) <= Math.min(circle.radius * scale * 0.5, 6);
+            const side = centred ?
+                (banks.left.length <= banks.right.length ? "left" : "right") :
+                (offset < 0 ? "left" : "right");
+            banks[side].push(circle);
+        }
+        const height = Math.max(208, 2 * margin + spacing * (Math.max(banks.left.length, banks.right.length) - 1));
+        const tx = width / 2 - midX * scale;
+        const ty = height / 2 - midY * scale;
+        const labels = [];
+
+        for (const [side, bank] of Object.entries(banks)) {
+            const direction = side === "left" ? -1 : 1;
+            const elbowX = side === "left" ? tx + left * scale - 7 : tx + right * scale + 7;
+            const endX = elbowX + direction * 14;
+            const textX = endX + direction * 5;
+            const taken = [];
+            const withAnchors = bank.map(circle => {
+                const radius = circle.radius * scale;
+                const cx = tx + circle.x * scale;
+                const cy = ty + circle.y * scale;
+                // Keep starts on the device's own outline, with distinct heights.
+                const shifts = [0, -0.4, 0.4, -0.68, 0.68];
+                for (let i = 1; i <= bank.length + 1; i++) shifts.push(-0.65 + 1.3 * i / (bank.length + 2));
+                const options = shifts.map(shift => cy + shift * radius);
+                const anchorY = options.find(y => taken.every(other => Math.abs(y - other) >= 3)) ??
+                    options.find(y => !taken.includes(y)) ?? cy;
+                taken.push(anchorY);
+                const anchorX = cx + direction * Math.sqrt(Math.max(0, radius ** 2 - (anchorY - cy) ** 2));
+                return {id: circle.id, name: circle.name, anchorX, anchorY};
+            }).sort((a, b) => a.anchorY - b.anchorY);
+
+            // Stable vertical order on each side means the sloped leads cannot cross.
+            const rows = [];
+            for (const [i, anchor] of withAnchors.entries()) {
+                rows.push(Math.max(anchor.anchorY, i === 0 ? margin : rows[i - 1] + spacing));
+            }
+            for (let i = rows.length - 1; i >= 0; i--) {
+                rows[i] = Math.min(rows[i], i === rows.length - 1 ? height - margin : rows[i + 1] - spacing);
+            }
+            const drift = rows.length ? rows.reduce((sum, y, i) => sum + withAnchors[i].anchorY - y, 0) / rows.length : 0;
+            const shift = rows.length ? Math.min(height - margin - rows.at(-1), Math.max(margin - rows[0], drift)) : 0;
+            withAnchors.forEach((anchor, i) => labels.push({
+                ...anchor, side, elbowX, endX, textX, y: rows[i] + shift,
+                maxTextWidth: (side === "left" ? textX : width - textX) - 7
+            }));
+        }
+        return {width, height, tx, ty, scale, labels};
+    }
+
 
     function fitFootprint(device) {
         if (device.recommendedParentId != null) {
@@ -195,5 +272,6 @@
     }
 
     return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
-        listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens};
+        listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens,
+        angioReference, percentOfAngioReference, diagramLabelLayout};
 }));
