@@ -157,14 +157,10 @@
             </b-jumbotron>
         </b-container>
         <b-container v-cloak id="result_container" v-show="deviceInputs.length >1 && deviceInputs[0].active != null ">
-            <section id="fit-card" class="fit-card" data-status="incomplete" aria-labelledby="fit-card-title">
-                <header class="fit-card-header">
-                    <div>
-                        <p class="fit-kicker">Sizing results</p>
-                        <h2 id="fit-card-title">Device fit</h2>
-                    </div>
-                    <span id="fit-status-badge" class="fit-status-badge" aria-hidden="true">Awaiting devices</span>
-                </header>
+            <section id="fit-card" class="fit-card" data-status="incomplete" aria-label="Device fit results">
+                <div class="fit-status-row">
+                    <span id="fit-status-badge" class="fit-status-badge" role="status">Awaiting devices</span>
+                </div>
 
                 <div class="fit-card-body">
                     <div class="fit-card-summary">
@@ -194,11 +190,11 @@
                     </figure>
                     <div id="fit-angiography" class="fit-angiography" hidden></div>
                 </div>
-                <footer class="fit-card-actions">
-                    <b-button size="sm" variant="outline-secondary" v-b-modal.feedback_modal>Report an issue</b-button>
-                    <b-button size="sm" variant="outline-secondary" href="/">Reset</b-button>
-                </footer>
             </section>
+            <div class="fit-card-actions">
+                <b-button size="sm" variant="danger" v-b-modal.feedback_modal>Report an issue</b-button>
+                <b-button size="sm" variant="secondary" href="/">Reset</b-button>
+            </div>
         </b-container>
         <!---------------- MODALS -------------->
         <b-modal v-cloak id="help_modal" title="Help" ok-only>
