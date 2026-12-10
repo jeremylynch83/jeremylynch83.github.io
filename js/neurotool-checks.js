@@ -133,6 +133,121 @@
     const shaftTypes = new Set([...lumenTypes, "microcatheter", "wire"]);
     const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
     const mmPerInch = 25.4;
+    const angioReference = Object.freeze({
+        name: "5 Fr Merit Impress angiography catheter",
+        innerDiameter: 0.046,
+        source: "https://www.merit.com/wp-content/uploads/2014/09/PI-Angiography.pdf#page=13"
+    });
+
+    function percentOfAngioReference(openAreaMm2) {
+        const referenceArea = Math.PI / 4 * (angioReference.innerDiameter * mmPerInch) ** 2;
+        return typeof openAreaMm2 === "number" && Number.isFinite(openAreaMm2) && openAreaMm2 >= 0 ?
+            100 * openAreaMm2 / referenceArea : null;
+    }
+
+    function diagramLabelLayout(circles) {
+        if (!circles.length) return null;
+        const width = 430;
+        const noteCount = Math.max(0, ...circles.map(c => c.notes?.length || 0));
+        const spacing = 44 + 13 * noteCount;
+        const margin = 19 + 7 * noteCount;
+        const left = Math.min(...circles.map(c => c.x - c.radius));
+        const right = Math.max(...circles.map(c => c.x + c.radius));
+        const top = Math.min(...circles.map(c => c.y - c.radius));
+        const bottom = Math.max(...circles.map(c => c.y + c.radius));
+        const midX = (left + right) / 2;
+        const midY = (top + bottom) / 2;
+        const scale = 170 / Math.max(right - left, bottom - top);
+        const footprints = circles.filter(c => c.kind === "footprint")
+            .sort((a, b) => a.x - b.x || b.radius - a.radius);
+        // Choose a divider by balancing label crowding against leader length.
+        // Keep the x order so the left and right leaders cannot cross each other.
+        let split = 0;
+        let routeCost = 0;
+        let bestScore = Infinity;
+        for (let count = 0; count <= footprints.length; count++) {
+            if (count) routeCost += 2 * (footprints[count - 1].x - midX) * scale;
+            const imbalance = count - (footprints.length - count);
+            const score = routeCost + 11 * imbalance ** 2;
+            if (score <= bestScore) {
+                split = count;
+                bestScore = score;
+            }
+        }
+        const banks = {left: footprints.slice(0, split), right: footprints.slice(split)};
+        const height = Math.max(208, 2 * margin + spacing * (Math.max(banks.left.length, banks.right.length) - 1));
+        const tx = width / 2 - midX * scale;
+        const ty = height / 2 - midY * scale;
+        const labels = [];
+
+        for (const [side, bank] of Object.entries(banks)) {
+            const direction = side === "left" ? -1 : 1;
+            const elbowX = side === "left" ? tx + left * scale - 7 : tx + right * scale + 7;
+            const endX = elbowX + direction * 14;
+            const textX = endX + direction * 5;
+            const taken = [];
+            const withAnchors = bank.map(circle => {
+                const radius = circle.radius * scale;
+                const cx = tx + circle.x * scale;
+                const cy = ty + circle.y * scale;
+                // Keep starts on the device's own outline, with distinct heights.
+                const shifts = [0, -0.4, 0.4, -0.68, 0.68];
+                for (let i = 1; i <= bank.length + 1; i++) shifts.push(-0.65 + 1.3 * i / (bank.length + 2));
+                const options = shifts.map(shift => cy + shift * radius);
+                const anchorY = options.find(y => taken.every(other => Math.abs(y - other) >= 3)) ??
+                    options.find(y => !taken.includes(y)) ?? cy;
+                taken.push(anchorY);
+                const anchorX = cx + direction * Math.sqrt(Math.max(0, radius ** 2 - (anchorY - cy) ** 2));
+                return {id: circle.id, name: circle.name, notes: circle.notes || [], anchorX, anchorY};
+            }).sort((a, b) => a.anchorY - b.anchorY);
+
+            // Stable vertical order on each side means the sloped leads cannot cross.
+            const rows = [];
+            for (const [i, anchor] of withAnchors.entries()) {
+                rows.push(Math.max(anchor.anchorY, i === 0 ? margin : rows[i - 1] + spacing));
+            }
+            for (let i = rows.length - 1; i >= 0; i--) {
+                rows[i] = Math.min(rows[i], i === rows.length - 1 ? height - margin : rows[i + 1] - spacing);
+            }
+            const drift = rows.length ? rows.reduce((sum, y, i) => sum + withAnchors[i].anchorY - y, 0) / rows.length : 0;
+            const shift = rows.length ? Math.min(height - margin - rows.at(-1), Math.max(margin - rows[0], drift)) : 0;
+            withAnchors.forEach((anchor, i) => labels.push({
+                ...anchor, side, elbowX, endX, textX, y: rows[i] + shift,
+                maxTextWidth: (side === "left" ? textX : width - textX) - 7
+            }));
+        }
+        return {width, height, tx, ty, scale, labels};
+    }
+
+
+    function fitFootprint(device) {
+        if (device.recommendedParentId != null) {
+            return {diameter: device.recommendedParentId - 0.0001, basis: "delivery-clearance"};
+        }
+        if (device.maxod_cat !== undefined) {
+            return {diameter: device.maxod_cat, basis: "catheter-profile"};
+        }
+        return {diameter: device.maxod, basis: "outer-diameter"};
+    }
+
+    function packFit(innerDiameter, children, packer) {
+        if (!isDiameter(innerDiameter) || !children.length ||
+            children.some(child => !isDiameter(child.diameter))) return null;
+
+        // Preserve the fit solver's established diameter units and tolerance.
+        // Convert all coordinates and radii together to physical inches for drawing.
+        const circles = children.map(child => ({...child, r: child.diameter})).sort((a, b) => b.r - a.r);
+        packer.packSiblings(circles);
+        const enclosure = packer.packEnclose(circles);
+        return {
+            fits: enclosure.r <= innerDiameter,
+            lumenRadius: innerDiameter / 2,
+            enclosingRadius: enclosure.r / 2,
+            circles: circles.map(({id, basis, r, x, y}) => ({
+                id, basis, radius: r / 2, x: (x - enclosure.x) / 2, y: (y - enclosure.y) / 2
+            }))
+        };
+    }
 
     function canCompareLumen(device) {
         return lumenTypes.has(String(device?.type || "").trim().toLowerCase());
@@ -143,6 +258,24 @@
         const measured = [device.maxod, device.maxod_cat].filter(isDiameter);
         // A minimum delivery-lumen requirement is not a physical shaft diameter.
         return measured.length ? Math.max(...measured) : null;
+    }
+
+    function diagramProfile(device, footprintRadius, basis) {
+        const type = String(device?.type || "").trim().toLowerCase();
+        const clearance = basis === "delivery-clearance";
+        // Keep the solver coordinates, but never draw a delivery requirement
+        // as if it were a physical shaft.
+        const outerRadius = clearance ? recordedShaftDiameter(device) / 2 : footprintRadius;
+        const validOutline = isDiameter(outerRadius) && outerRadius <= footprintRadius;
+        const innerRadius = isDiameter(device.minid) ? device.minid / 2 : null;
+        const catheter = lumenTypes.has(type) || type === "microcatheter";
+        return {
+            outerRadius: validOutline ? outerRadius : null,
+            innerRadius,
+            wall: catheter && validOutline && innerRadius !== null && innerRadius < outerRadius,
+            wire: type === "wire" && validOutline,
+            notes: catheter && innerRadius === null ? ["Lumen not recorded"] : []
+        };
     }
 
     function rankOpenLumens(summary, lumens, canPack) {
@@ -166,5 +299,6 @@
     }
 
     return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
-        listedIncompatibility, dmsoStatus, aneurysmInputIssue, canCompareLumen, rankOpenLumens};
+        listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens,
+        angioReference, percentOfAngioReference, diagramLabelLayout, diagramProfile};
 }));

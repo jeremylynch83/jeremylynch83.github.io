@@ -179,3 +179,152 @@ test('estimating an open lumen requires a passed assembly and a comparable, phys
     assert.deepEqual(rankOpenLumens(pass, unusable, acceptsPacking), []);
     assert.deepEqual(rankOpenLumens(pass, [available], () => false), []);
 });
+
+const {fitFootprint, packFit} = require('../js/neurotool-checks.js');
+const d3 = require('../js/d3-hierarchy.min.js');
+
+test('fit footprints use the same diameter rules and expose their basis for drawing', () => {
+    assert.deepEqual(fitFootprint({maxod:0.035}), {diameter:0.035, basis:'outer-diameter'});
+    assert.deepEqual(fitFootprint({maxod:0.0354, maxod_cat:0.0349}), {diameter:0.0349, basis:'catheter-profile'});
+    assert.deepEqual(fitFootprint({maxod:0.035, maxod_cat:0.04, recommendedParentId:0.05}),
+        {diameter:0.05-0.0001, basis:'delivery-clearance'});
+    assert.equal(packFit(0.08, [{diameter:0}], d3), null);
+    assert.equal(packFit(null, [{diameter:0.045}], d3), null);
+});
+
+test('the D3 layout preserves unequal footprints and centres the smallest enclosing circle on the lumen', () => {
+    const children = [
+        {id:'small', diameter:0.03, basis:'outer-diameter'},
+        {id:'large', diameter:0.05, basis:'catheter-profile'}
+    ];
+    const result = packFit(0.085, children, d3);
+    assert.equal(result.fits, true);
+    assert.equal(result.lumenRadius, 0.085/2);
+    const [large, small] = result.circles;
+    assert.equal(large.id, 'large');
+    assert.equal(large.basis, 'catheter-profile');
+    assert.equal(large.radius, 0.025);
+    assert.equal(small.radius, 0.015);
+    assert.ok(Math.abs(Math.hypot(large.x-small.x, large.y-small.y) - 0.04) < 1e-12);
+    for (const circle of result.circles) {
+        assert.ok(Math.hypot(circle.x, circle.y) + circle.radius <= result.lumenRadius + 1e-12);
+    }
+
+    const failed = packFit(0.075, children, d3);
+    assert.equal(failed.fits, false);
+    assert.deepEqual(failed.circles, result.circles);
+    assert.ok(failed.enclosingRadius > failed.lumenRadius);
+});
+
+test('D3 packing retains the existing diameter verdict and coordinates for three or more unequal devices', () => {
+    const sizes = [0.022, 0.043, 0.051, 0.017];
+    const children = sizes.map((diameter,index)=>({id:String(index),diameter,basis:'outer-diameter'}));
+    const legacy = sizes.map((r,index)=>({id:String(index),r})).sort((a,b)=>b.r-a.r);
+    d3.packSiblings(legacy);
+    const enclosing = d3.packEnclose(legacy);
+    const result = packFit(enclosing.r, children, d3);
+    assert.equal(result.fits,true);
+    assert.equal(packFit(enclosing.r - 1e-8, children, d3).fits,false);
+    assert.deepEqual(result.circles.map(({id,x,y,radius})=>[id,x,y,radius]),
+        legacy.map(({id,x,y,r})=>[id,(x-enclosing.x)/2,(y-enclosing.y)/2,r/2]));
+});
+
+const {angioReference, percentOfAngioReference, diagramLabelLayout, diagramProfile} = require('../js/neurotool-checks.js');
+
+test('the 5 Fr diagnostic angiography benchmark uses the published 0.046 inch reference lumen', () => {
+    const area = Math.PI / 4 * (angioReference.innerDiameter * 25.4) ** 2;
+    assert.equal(angioReference.innerDiameter, 0.046);
+    assert.equal(area.toFixed(2), "1.07");
+    assert.ok(Math.abs(percentOfAngioReference(area) - 100) < 1e-12);
+    assert.ok(Math.abs(percentOfAngioReference(area / 2) - 50) < 1e-12);
+    assert.equal(percentOfAngioReference(-0.2), null);
+});
+
+test('delivery clearance stays in the fit check but only the measured shaft is drawn', () => {
+    const catheter = {type:"Catheter", maxod:0.068, minid:0.055, recommendedParentId:0.07};
+    assert.deepEqual(diagramProfile(catheter, 0.034, "outer-diameter"),
+        {outerRadius:0.034, innerRadius:0.0275, wall:true, wire:false, notes:[]});
+    const fit = fitFootprint(catheter);
+    const failed = packFit(0.069, [fit], d3);
+    assert.equal(failed.fits, false);
+    assert.equal(packFit(0.07, [fit], d3).fits, true);
+    const {radius, basis} = failed.circles[0];
+    assert.ok(radius > 0.034);
+    assert.deepEqual(diagramProfile(catheter, radius, basis),
+        {outerRadius:0.034, innerRadius:0.0275, wall:true, wire:false, notes:[]});
+    assert.equal(diagramProfile(catheter, 0.033, "delivery-clearance").outerRadius, null);
+    assert.equal(diagramProfile({type:"Stent"}, 0.011, "delivery-clearance").outerRadius, null);
+});
+
+test('diagram keeps unknown lumens unfilled and draws wires as solid', () => {
+    const catheter = {type:"Catheter", maxod:0.068, minid:0.055};
+    assert.equal(diagramProfile({...catheter, minid:0.068}, 0.034, "outer-diameter").wall, false);
+    const unknown = diagramProfile({...catheter, minid:0}, 0.034, "outer-diameter");
+    assert.deepEqual(unknown, {outerRadius:0.034, innerRadius:null, wall:false, wire:false, notes:["Lumen not recorded"]});
+    assert.equal(diagramProfile({type:"Wire", maxod:0.014, minid:0}, 0.007, "outer-diameter").wire, true);
+});
+
+test('labels on each side retain anchor order, have separated text slots and start on each outline', () => {
+    const circles = [
+        {id:'root',name:'Outer guide',x:0,y:0,radius:0.055,kind:'footprint'},
+        {id:'lumen',x:0,y:0,radius:0.044,kind:'lumen'},
+        {id:'inner',name:'Inner catheter',x:-0.015,y:0,radius:0.025,kind:'footprint'},
+        {id:'wire',name:'Microwire',x:-0.015,y:0,radius:0.007,kind:'footprint'},
+        {id:'support',name:'Support wire',x:0.02,y:0,radius:0.015,kind:'footprint'}
+    ];
+    const layout=diagramLabelLayout(circles);
+    assert.equal(layout.labels.length,4);
+    for (const side of ['left','right']) {
+        const bank=layout.labels.filter(x=>x.side===side);
+        assert.ok(bank.length);
+        for (let i=0;i<bank.length;i++) {
+            const label=bank[i];
+            const c=circles.find(c=>c.id===label.id);
+            const distance=Math.hypot(label.anchorX-(layout.tx+c.x*layout.scale),label.anchorY-(layout.ty+c.y*layout.scale));
+            assert.ok(Math.abs(distance-c.radius*layout.scale)<1e-10);
+            assert.ok(label.maxTextWidth>80);
+            if (i){
+                assert.ok(label.anchorY>bank[i-1].anchorY);
+                assert.ok(label.y-bank[i-1].y>=44-1e-10);
+            }
+            const direction=side==='left'?-1:1;
+            assert.ok(direction*(label.anchorX-(layout.tx+c.x*layout.scale))>=0);
+            assert.ok(direction*(label.endX-label.elbowX)>0);
+        }
+    }
+});
+
+test('slightly off-centre nested devices share the two label banks without crossing the divider', () => {
+    const layout=diagramLabelLayout([
+        {id:'guide',name:'Guide',x:0,y:0,radius:.056,kind:'footprint'},
+        {id:'aspiration',name:'Aspiration catheter',x:-.009,y:0,radius:.034,kind:'footprint'},
+        {id:'micro',name:'Microcatheter',x:-.009,y:0,radius:.016,kind:'footprint'},
+        {id:'wire',name:'Wire',x:-.009,y:0,radius:.007,kind:'footprint'},
+        {id:'support',name:'Support wire',x:.034,y:0,radius:.007,kind:'footprint'}
+    ]);
+    const left=layout.labels.filter(x=>x.side==='left');
+    const right=layout.labels.filter(x=>x.side==='right');
+    assert.deepEqual([left.length,right.length],[3,2]);
+    assert.ok(Math.max(...left.map(x=>x.anchorX))<Math.min(...right.map(x=>x.anchorX)));
+    for (const bank of [left,right]) assert.ok(bank.at(-1).y-bank[0].y>=44*(bank.length-1));
+});
+
+test('well-separated device groups retain nearby labels instead of forcing an even split', () => {
+    const layout=diagramLabelLayout([
+        ...[.04,.028,.012].map((radius,i)=>({id:String(i),name:'Device '+i,x:-.18,y:0,radius,kind:'footprint'})),
+        {id:'other',name:'Separate catheter',x:.18,y:0,radius:.04,kind:'footprint'}
+    ]);
+    assert.equal(layout.labels.filter(x=>x.side==='left').length,3);
+    assert.equal(layout.labels.find(x=>x.id==='other').side,'right');
+});
+
+test('label canvas grows vertically if either bank needs more rows', () => {
+    const circles=Array.from({length:10},(_,id)=>({id:String(id),name:'Device '+id,x:0,y:0,radius:.04-id*.003,kind:'footprint'}));
+    const baseline=diagramLabelLayout(circles);
+    assert.equal(baseline.labels.length,10);
+    const more=Array.from({length:16},(_,id)=>({id:String(id),name:'Device '+id,x:0,y:0,radius:.05-id*.002,kind:'footprint'}));
+    assert.ok(diagramLabelLayout(more).height>baseline.height);
+    const annotated=diagramLabelLayout(circles.map(c => ({...c, notes:["Packing too wide", "Lumen not recorded"]})));
+    assert.ok(annotated.height>baseline.height);
+    assert.deepEqual(annotated.labels[0].notes,["Packing too wide", "Lumen not recorded"]);
+});

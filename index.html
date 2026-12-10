@@ -157,28 +157,37 @@
             </b-jumbotron>
         </b-container>
         <b-container v-cloak id="result_container" v-show="deviceInputs.length >1 && deviceInputs[0].active != null ">
-            <b-jumbotron bg-variant="light">
-                <div id="result" class="lead" role="status" aria-live="polite"></div>
-                <div id="details" style="color:rgb(179, 179, 179)"></div>
-				<b-button size="sm" variant="danger" @click="" v-b-modal.feedback_modal>
-                    Disagree with this?
-                </b-button>
-                <b-button size="sm" href="/">
-                    Reset
-                </b-button>
-                <p></p>
+            <section id="fit-card" class="fit-card" data-status="incomplete" aria-label="Device fit results">
+                <div class="fit-status-row">
+                    <span id="fit-status-badge" class="fit-status-badge" role="status">Awaiting devices</span>
+                </div>
 
+                <div class="fit-card-body">
+                    <div class="fit-card-summary">
+                        <div id="result" role="status" aria-live="polite"></div>
+                    </div>
 
-		                <svg id="diagram" width=0 height=0 >
-				    <g transform="translate(50,50)"></g>
-				</svg>
-
-                <p></p>
-
-                <div id="more"></div>
-                <div id="paper"></div>
-                <p></p>
-            </b-jumbotron>
+                    <figure class="fit-diagram" aria-labelledby="fit-diagram-heading">
+                        <div class="fit-diagram-head">
+                            <h3 id="fit-diagram-heading">Cross-section</h3>
+                        </div>
+                        <div class="fit-diagram-stage">
+                            <svg id="diagram" width="220" height="220" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-description">
+                                <title id="diagram-title">Device cross-section from the diameter fit check</title>
+                                <desc id="diagram-description"></desc>
+                                <g></g>
+                                <g id="diagram-labels"></g>
+                            </svg>
+                        </div>
+                        <p id="diagram-missing" class="fit-diagram-note" hidden>Some devices are not shown because their profile or position could not be determined.</p>
+                    </figure>
+                    <div id="fit-angiography" class="fit-angiography" hidden></div>
+                </div>
+            </section>
+            <div class="fit-card-actions">
+                <b-button size="sm" variant="danger" v-b-modal.feedback_modal>Report an issue</b-button>
+                <b-button size="sm" variant="secondary" href="/">Reset</b-button>
+            </div>
         </b-container>
         <!---------------- MODALS -------------->
         <b-modal v-cloak id="help_modal" title="Help" ok-only>

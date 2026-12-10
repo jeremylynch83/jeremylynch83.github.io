@@ -148,3 +148,129 @@ circle {
 
 /* Hide Vue-only markup until the deferred sizer has mounted. */
 #app [v-cloak] { display: none; }
+
+/* Result and D3 cross-section share a responsive card. */
+.fit-card {
+  --fit-ink: #153144;
+  --fit-muted: #486374;
+  --fit-border: #d9e5eb;
+  --fit-accent: #36566a;
+  --fit-tint: #eef5f8;
+  margin: 1rem 0 0.5rem;
+  background: #fff;
+  color: var(--fit-ink);
+}
+
+.fit-card[data-status="pass"] { --fit-accent: #136347; --fit-tint: #e9f5ee; }
+.fit-card[data-status="fail"] { --fit-accent: #a12228; --fit-tint: #fff1f0; }
+.fit-card[data-status="conditional"],
+.fit-card[data-status="missing"] { --fit-accent: #715400; --fit-tint: #fff6dc; }
+
+.fit-status-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.65rem 1.25rem 0;
+}
+
+.fit-card h3 {
+  margin: 0;
+  border: 0;
+  color: var(--fit-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fit-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 2rem;
+  padding: 0.25rem 0.65rem;
+  color: var(--fit-accent);
+  background: var(--fit-tint);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.fit-status-badge::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fit-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-areas: "verdict diagram" "angiography diagram";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0.8rem 1.1rem;
+  padding: 0.65rem 1.25rem 1rem;
+}
+
+.fit-card-body:has(.fit-card-summary[hidden]) {
+  grid-template-areas: "angiography diagram";
+  grid-template-rows: auto;
+}
+
+.fit-card-summary { grid-area: verdict; min-width: 0; overflow-wrap: anywhere; }
+.fit-verdict { margin: 0; color: var(--fit-accent); }
+.fit-verdict strong { font-size: 1.03rem; line-height: 1.55; }
+.fit-result-details { margin-top: 0.8rem; }
+.fit-result-details p { margin: 0 0 0.5rem; }
+.fit-advisory {
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: #fff8e8;
+  color: #674700;
+  border-left: 3px solid #b6842e;
+  border-radius: 0.25rem;
+}
+
+.fit-diagram {
+  grid-area: diagram;
+  margin: 0;
+  min-width: 0;
+  background: #f7fafc;
+  border: 1px solid var(--fit-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.fit-diagram-head { padding: 0.72rem 0.9rem 0.55rem; }
+.fit-diagram-stage { padding: 0.35rem; background: #f0f6fa; }
+#diagram { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
+#diagram circle { fill: none; opacity: 1; stroke-width: 1.55; }
+#diagram .diagram-device, #diagram .diagram-lumen { stroke: var(--diagram-ink, #50575c); }
+#diagram .diagram-wall, #diagram .diagram-wire {
+  fill: #d2d5d8;
+  fill: color-mix(in srgb, var(--diagram-ink, #50575c) 37%, white);
+}
+#diagram .diagram-wall-rim, #diagram .diagram-wire { stroke: color-mix(in srgb, var(--diagram-ink, #50575c) 53%, white); }
+#diagram .diagram-lumen { stroke-width: 1.15; }
+#diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }
+
+#diagram .diagram-leader { fill: none; stroke: var(--diagram-ink, #153144); stroke-width: 1.05; }
+#diagram .diagram-label, #diagram .diagram-label tspan { fill: var(--diagram-ink, #153144); font: 600 13px system-ui, sans-serif; }
+#diagram .diagram-label tspan.diagram-label-note { fill: #465964; font: 500 10px system-ui, sans-serif; }
+.fit-diagram-note { margin: 0; padding: 0.5rem 0.9rem 0.65rem; color: var(--fit-muted); font-size: 0.77rem; }
+
+.fit-angiography { grid-area: angiography; min-width: 0; overflow-wrap: anywhere; padding: 0.78rem 0.9rem; background: #f2f7fa; border-radius: 0.55rem; }
+.fit-angiography p { margin: 0.27rem 0 0; }
+.fit-angiography ol { margin: 0.36rem 0 0.4rem; padding-left: 1.3rem; }
+.angio-comparison { color: var(--fit-muted); }
+.fit-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 2rem;
+}
+
+.fit-card [hidden] { display: none !important; }
+
+@media (max-width: 575px) {
+  .fit-card-body { display: flex; flex-direction: column; align-items: stretch; }
+  .fit-status-row, .fit-card-body { padding-left: 0.9rem; padding-right: 0.9rem; }
+}
