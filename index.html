@@ -157,30 +157,53 @@
             </b-jumbotron>
         </b-container>
         <b-container v-cloak id="result_container" v-show="deviceInputs.length >1 && deviceInputs[0].active != null ">
-            <b-jumbotron bg-variant="light">
-                <div id="result" class="lead" role="status" aria-live="polite"></div>
-                <div id="details" style="color:rgb(179, 179, 179)"></div>
-				<b-button size="sm" variant="danger" @click="" v-b-modal.feedback_modal>
-                    Disagree with this?
-                </b-button>
-                <b-button size="sm" href="/">
-                    Reset
-                </b-button>
-                <figure class="fit-diagram">
-                    <svg id="diagram" width="280" height="280" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-key">
-                        <title id="diagram-title">Device cross-section from the diameter fit check</title>
-                        <g></g>
-                    </svg>
-                    <figcaption id="diagram-key" class="small">
-                        The diagram shows the diameter check only. Dark outlines are device profiles used for the fit check. Dashed amber outlines show delivery clearance, not shaft diameter. Blue rings show inner lumens. A red ring marks a lumen the packing exceeds.
-                    </figcaption>
-                    <p id="diagram-missing" class="small" hidden>Some devices are omitted because the fit check could not calculate their positions from the available diameters.</p>
-                </figure>
+            <section id="fit-card" class="fit-card" data-status="incomplete" aria-labelledby="fit-card-title">
+                <header class="fit-card-header">
+                    <div>
+                        <p class="fit-kicker">Sizing results</p>
+                        <h2 id="fit-card-title">Device fit</h2>
+                    </div>
+                    <span id="fit-status-badge" class="fit-status-badge" aria-hidden="true">Awaiting devices</span>
+                </header>
 
-                <div id="more"></div>
-                <div id="paper"></div>
-                <p></p>
-            </b-jumbotron>
+                <div class="fit-card-body">
+                    <div class="fit-card-summary">
+                        <div id="result" role="status" aria-live="polite"></div>
+                        <section id="fit-stack" class="fit-stack" aria-labelledby="fit-stack-title" hidden>
+                            <h3 id="fit-stack-title">Device stack</h3>
+                            <ul id="fit-stack-list"></ul>
+                        </section>
+                    </div>
+
+                    <figure class="fit-diagram" aria-labelledby="fit-diagram-heading">
+                        <div class="fit-diagram-head">
+                            <h3 id="fit-diagram-heading">Cross-section</h3>
+                            <p>Same layout as the diameter check</p>
+                        </div>
+                        <div class="fit-diagram-stage">
+                            <svg id="diagram" width="220" height="220" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-key">
+                                <title id="diagram-title">Device cross-section from the diameter fit check</title>
+                                <g></g>
+                            </svg>
+                        </div>
+                        <figcaption id="diagram-key">
+                            <ul class="fit-diagram-key">
+                                <li><span class="fit-swatch fit-swatch-device" aria-hidden="true"></span>Device profile</li>
+                                <li><span class="fit-swatch fit-swatch-lumen" aria-hidden="true"></span>Inner lumen</li>
+                                <li id="diagram-clearance-key" hidden><span class="fit-swatch fit-swatch-clearance" aria-hidden="true"></span>Delivery clearance</li>
+                                <li id="diagram-overflow-key" hidden><span class="fit-swatch fit-swatch-overflow" aria-hidden="true"></span>Packing exceeds lumen</li>
+                            </ul>
+                        </figcaption>
+                        <p id="diagram-missing" class="fit-diagram-note" hidden>Some devices are omitted because their positions could not be calculated from the available diameters.</p>
+                    </figure>
+                </div>
+
+                <div id="fit-angiography" class="fit-angiography" hidden></div>
+                <footer class="fit-card-actions">
+                    <b-button size="sm" variant="outline-secondary" v-b-modal.feedback_modal>Report an issue</b-button>
+                    <b-button size="sm" variant="outline-secondary" href="/">Reset</b-button>
+                </footer>
+            </section>
         </b-container>
         <!---------------- MODALS -------------->
         <b-modal v-cloak id="help_modal" title="Help" ok-only>

@@ -322,6 +322,8 @@
                 }
 
                 document.getElementById("diagram-missing").hidden = drawn.size === diagram.devices.size;
+                document.getElementById("diagram-clearance-key").hidden = !circles.some(item => item.basis === "delivery-clearance");
+                document.getElementById("diagram-overflow-key").hidden = !circles.some(item => item.state === "overflow");
                 svg.toggleAttribute("hidden", !circles.length);
                 if (!circles.length) return;
                 const left = Math.min(...circles.map(circle => circle.x - circle.radius));
@@ -832,38 +834,48 @@
 
             updateSizer: function() {
                 var result = this.checkSizes();
-                var result_text = "";
-
                 const status = NeuroToolChecks.fitStatus(result);
                 const labels = {
-                    fail: ["#a02424", "Fit check failed. See the details below."],
-                    conditional: ["#745600", "Estimated fit depends on the device lengths. Check the exact variants together."],
-                    missing: ["#745600", "Fit could not be confirmed from the available device data."],
-                    incomplete: ["#415663", "Select all devices to complete the fit check."],
-                    pass: ["#176236", "The recorded dimensions pass the fit check. Verify manufacturer compatibility for the exact devices."]
+                    fail: ["Fit failed", "Fit check failed. See the details below."],
+                    conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
+                    missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
+                    incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
+                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check. Verify manufacturer compatibility for the exact devices."]
                 };
-                const [colour, label] = labels[status];
-                result_text = `<p style="color:${colour}"><strong>${label}</strong></p>`;
-                result_text += result.sizes;
+                const [badge, label] = labels[status];
+                document.getElementById("fit-card").dataset.status = status;
+                document.getElementById("fit-status-badge").textContent = badge;
 
-                if (result.stent_note) {
-                    result_text += "<p style=\"font-size: medium; color:#8a6d3b\">" + result.stent_note + "</p>";
-                }
+                let details = `<p class="fit-verdict"><strong>${label}</strong></p>`;
+                if (result.sizes) details += `<div class="fit-result-details">${result.sizes}</div>`;
+                if (result.stent_note) details += `<p class="fit-advisory">${result.stent_note}</p>`;
+                document.getElementById("result").innerHTML = details;
 
-                if (result.openLumens.length) {
+                const stack = document.getElementById("fit-stack");
+                stack.hidden = !result.diagram.devices.size;
+                document.getElementById("fit-stack-list").innerHTML = Array.from(result.diagram.devices, ([id, device]) => {
+                    const parentId = tree.getElementById(id)?.parentNode?.id;
+                    const parent = result.diagram.devices.get(parentId);
+                    const position = parent ? `Inside ${escapeResultText(parent.name)}` : "Outer device";
+                    return `<li><strong>${escapeResultText(device.name)}</strong><span>${position}</span></li>`;
+                }).join("");
+
+                const angio = document.getElementById("fit-angiography");
+                angio.hidden = !result.openLumens.length;
+                angio.innerHTML = "";
+                if (!angio.hidden) {
                     const entries = result.openLumens.map(({name, containerName, areaMm2, openFraction}) => {
                         const position = containerName ? " (inside " + escapeResultText(containerName) + ")" : "";
                         const area = areaMm2 < 0.01 ? "&lt;0.01" : areaMm2.toFixed(2);
                         return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> (${Math.round(openFraction * 100)}% of the recorded lumen area)</li>`;
                     }).join("");
-                    result_text += '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
-                        '<h3 id="angiography-planning-title" class="h5">Angiography planning</h3>' +
+                    angio.innerHTML = '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
+                        '<h3 id="angiography-planning-title">Angiography planning</h3>' +
                         '<p>Comparable catheters and sheaths, ranked by estimated open lumen area.</p>' +
                         `<ol>${entries}</ol>` +
                         '<p class="small">Geometry only. This comparison does not predict contrast flow, injection pressure or suitability for angiography. Check the manufacturer’s Instructions for Use for the exact setup.</p></section>';
                 }
 
-                document.getElementById("result").innerHTML = result_text;
                 const rootData = tree.getElementById("device0")?.getAttribute("data");
                 this.updateInfo(rootData ? JSON.parse(rootData) : null);
                 this.drawDiagram(result.diagram);
