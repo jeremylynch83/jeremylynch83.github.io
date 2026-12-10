@@ -10,6 +10,6 @@ This site publishes plain HTML through GitHub Pages. Device pages, the directory
 
 ## Device sizer checks
 
-Run `node --test scripts/test-neurotool.cjs` with Node 18 or later to check length parsing, verdict priority and model-name matching. Before deployment, also open a deep link from the device directory and check the Help dialog, unit converter, calculator and a side-by-side sizing example.
+Run `node --test scripts/test-neurotool.cjs` with Node 18 or later to check length parsing, verdict priority, model-name matching, named exclusions and aneurysm score input checks. Before deployment, also open a deep link from the device directory and check the Help dialog, unit converter, calculator a side-by-side sizing example, a blank and completed aneurysm form, and removal of a nested device and the outer device.
 
 The sizer and calculator use the production distributions of Vue 2.6.12 and BootstrapVue 2.21.2. The sizer uses only D3 Hierarchy 3.1.2 for the existing circle-packing calculation. The versioned licences are in `licenses/`. The larger legacy files remain available to pages that still reference them.

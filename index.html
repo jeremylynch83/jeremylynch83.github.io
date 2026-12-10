@@ -103,7 +103,7 @@
                                 <b-dropdown-item v-show="n.active != null" class="btn btn-sm  py-0" variant="outline-secondary" class="btn btn-sm  py-0" @click="fitLaunch(n.id)">What
                                     devices does this fit inside?</b-dropdown-item>
                             </b-dropdown>
-                            <b-button variant="danger" class="btn btn-sm  py-0" style="font-size: 0.9em;" @click="removeInput(n.id)">
+                            <b-button variant="danger" class="btn btn-sm  py-0" style="font-size: 0.9em;" v-if="n.id !== 'device0' || n.active" @click="removeInput(n.id)">
                                 Remove</b-button>
                             <b-dropdown v-show="n.active != null" variant="info" style="font-size: 0.9em;" right>
                                 <template #button-content>

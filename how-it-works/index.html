@@ -29,6 +29,9 @@
     <p>The sizer uses recorded diameters and lengths to estimate whether one device can sit inside another and whether there is sufficient length. For multiple devices side by side, it uses a circle-packing model to estimate how much cross-sectional space the devices occupy.</p>
     <p class="notice">A dimensional fit estimate does not establish manufacturer-confirmed compatibility. The model cannot reproduce all effects of anatomy, bending, friction or device construction. Refer to the current manufacturer’s Instructions for Use for the specific products and follow local policy.</p>
     <p><a href="https://doi.org/10.1136/neurintsurg-2022-ESMINT.73">Read the JNIS conference abstract on the sizing model</a>.</p>
+    <h2>Comparing open lumens for angiography planning</h2>
+    <p>When the recorded dimensions pass the fit check, NeuroTool ranks comparable catheters and sheaths by estimated open cross-sectional area. It subtracts the individual circular areas of devices directly inside each lumen, using the largest recorded shaft diameter. A device inside a nested catheter is counted in that catheter’s lumen only. The model assumes the relevant shaft sections overlap and omits lumens with missing or unsuitable shaft dimensions.</p>
+    <p>The ranking does not model contrast flow or injection pressure and does not establish suitability for angiography. Catheter geometry, contrast viscosity and the manufacturer’s specifications matter. <a href="https://pubmed.ncbi.nlm.nih.gov/8610529/">Read the study on contrast viscosity and injection pressure</a>.</p>
     <h2 id="corrections">Report a correction</h2>
     <p><a href="mailto:jeremy.lynch@gmail.com?subject=NeuroTool%20device%20data%20correction">Email a correction to NeuroTool</a>. Please include the device model, catalogue number if known, and a link to the source.</p>
     <p><a class="button" href="/">Open Device Sizer</a></p>

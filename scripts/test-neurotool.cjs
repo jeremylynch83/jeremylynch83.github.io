@@ -56,3 +56,126 @@ test('old device links take precedence and normalised links must be unambiguous'
     assert.equal(findDeviceIndex(devices, 'x pedion'), -1);
     assert.equal(findDeviceIndex(devices, 'missing'), -1);
 });
+
+const {listedIncompatibility, dmsoStatus, aneurysmInputIssue} = require('../js/neurotool-checks.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+test('named exclusions are symmetric and a shared third-device exclusion does not match', () => {
+    const outer = {name: 'Outer-1'};
+    const inner = {name: 'Inner 2'};
+    assert.equal(listedIncompatibility(outer, {...inner, incompatibility: 'Other / Outer 1 / '}), true);
+    assert.equal(listedIncompatibility({...outer, incompatibility: 'Inner-2'}, inner), true);
+    assert.equal(listedIncompatibility({...outer, incompatibility: 'Third model'}, {...inner, incompatibility: 'Third model'}), false);
+    assert.equal(listedIncompatibility(outer, {...inner, incompatibility: '/ /'}), false);
+});
+
+test('recorded incompatible and undocumented DMSO entries are distinct', () => {
+    assert.equal(dmsoStatus('No'), 'no');
+    assert.equal(dmsoStatus('Y'), 'yes');
+    assert.equal(dmsoStatus(null), 'unknown');
+    assert.equal(dmsoStatus('?'), 'unknown');
+});
+
+function newAneurysmScores() {
+    const checks = require('../js/neurotool-checks.js');
+    const ctx = {NeuroToolChecks: checks, get_var: (name, fields) => fields.find(field => field.name === name)};
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../scores.js'), 'utf8'), ctx);
+    const score = ctx.aneurysm_risk;
+    const set = values => {
+        for (const [key, value] of Object.entries(values)) score.variables.find(v => v.name === key).selected = value;
+    };
+    const calculate = () => {
+        score.calculate();
+        return Object.fromEntries(score.results.map(result => [result.name, result.summary]));
+    };
+    return {score, set, calculate};
+}
+
+test('blank and partially answered aneurysm forms withhold each score independently', () => {
+    const {score, set, calculate} = newAneurysmScores();
+    score.selected = ['PHASES', 'ISUIA', 'UIATS'];
+    const blank = calculate();
+    for (const result of Object.values(blank)) assert.match(result, /^Complete these fields/);
+    set({size: '5.5', site: 'ica', other_sah: 0});
+    const partial = calculate();
+    assert.match(partial.ISUIA, /^0%.*5-year risk/);
+    assert.match(partial.PHASES, /^Complete these fields/);
+    assert.match(partial.UIATS, /^Complete these fields/);
+    set({Age: '55', ethnicity: 'american', hypertension: 0});
+    const complete = calculate();
+    assert.match(complete.PHASES, /^PHASES score 0.*5-year risk/);
+    assert.doesNotMatch(complete.PHASES + complete.ISUIA, /lifetime risk/);
+    assert.equal(aneurysmInputIssue('PHASES', score.variables), '');
+});
+
+test('invalid sizes and ages and unsupported PHASES sites or populations give no estimate', () => {
+    const {set, calculate} = newAneurysmScores();
+    set({size: '0', site: 'ica', other_sah: 0, Age: '55.5', ethnicity: 'american', hypertension: 0});
+    assert.match(calculate().PHASES, /Aneurysm size.*Patient age/);
+    assert.match(calculate().ISUIA, /^Complete these fields/);
+    set({size: 6, Age: 55, ethnicity: 'other'});
+    assert.match(calculate().PHASES, /^No PHASES estimate/);
+    set({site: 'cavernous', ethnicity: 'american'});
+    assert.match(calculate().PHASES, /not calculated/);
+});
+
+test('a fully answered UIATS form still calculates', () => {
+    const {score, set, calculate} = newAneurysmScores();
+    score.selected = ['UIATS'];
+    const input = Object.fromEntries(score.variables.filter(field => field.score.split('/').includes('UIATS'))
+        .map(field => [field.name, field.type === 'number' ? (field.name === 'Age' ? 55 : 6) : field.options.filter(Boolean).at(-1).value]));
+    set(input);
+    assert.match(calculate().UIATS, /intervention \d+ vs non-intervention \d+/);
+});
+
+const {rankOpenLumens} = require('../js/neurotool-checks.js');
+const mm2Factor = Math.PI / 4 * 25.4 ** 2;
+const pass = {pairs: 1};
+const acceptsPacking = () => true;
+const lumen = (name, minid, children, containerName = null, type = 'Catheter') => ({
+    device: {name, type, minid}, containerName, children
+});
+
+test('open area subtracts individual areas, uses recorded shaft OD and does not use delivery clearance', () => {
+    const children = [
+        {type: 'Catheter', maxod: 0.04, maxod_cat: 0.042, recommendedParentId: 0.05},
+        {type: 'Wire', maxod: 0.02}
+    ];
+    const [entry] = rankOpenLumens(pass, [lumen('Outer', 0.08, children)], (id, ods) => {
+        assert.equal(id, 0.08);
+        assert.deepEqual(ods, [0.042, 0.02]);
+        return true;
+    });
+    const expected = mm2Factor * (0.08 ** 2 - 0.042 ** 2 - 0.02 ** 2);
+    assert.ok(Math.abs(entry.areaMm2 - expected) < 1e-12);
+    assert.ok(Math.abs(entry.openFraction - (0.08 ** 2 - 0.042 ** 2 - 0.02 ** 2) / 0.08 ** 2) < 1e-12);
+});
+
+test('nested lumens rank independently by area and do not double-count a nested wire', () => {
+    const rows = [
+        lumen('Outer', 0.08, [{type:'Catheter', maxod: 0.072}]),
+        lumen('Inner', 0.068, [{type:'Wire', maxod: 0.02}], 'Outer')
+    ];
+    const result = rankOpenLumens(pass, rows, acceptsPacking);
+    assert.deepEqual(result.map(x => x.name), ['Inner', 'Outer']);
+    assert.equal(result[0].containerName, 'Outer');
+    assert.ok(Math.abs(result[1].areaMm2 - mm2Factor * (0.08 ** 2 - 0.072 ** 2)) < 1e-12);
+});
+
+test('estimating an open lumen requires a passed assembly and a comparable, physically packable lumen', () => {
+    const available = lumen('Outer', 0.08, [{type:'Wire', maxod:0.02}]);
+    for (const summary of [{blocked:true, pairs:1}, {missing:true, pairs:1},
+        {conditional:true, pairs:1}, {incomplete:true, pairs:1}, {pairs:0}]) {
+        assert.deepEqual(rankOpenLumens(summary, [available], acceptsPacking), []);
+    }
+    const unusable = [
+        lumen('No ID', 0, []), lumen('No shaft OD', 0.08, [{type:'Wire', recommendedParentId:0.03}]),
+        lumen('Deployment diameter', 0.08, [{type:'Stent', maxod:0.02}]),
+        lumen('Unranked type', 0.08, [], null, 'Microcatheter'),
+        lumen('No space', 0.08, [{type:'Wire', maxod:0.08}])
+    ];
+    assert.deepEqual(rankOpenLumens(pass, unusable, acceptsPacking), []);
+    assert.deepEqual(rankOpenLumens(pass, [available], () => false), []);
+});
