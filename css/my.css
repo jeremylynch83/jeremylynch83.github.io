@@ -244,12 +244,11 @@ circle {
 #diagram { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
 #diagram circle { fill: none; opacity: 1; stroke-width: 1.55; }
 #diagram .diagram-device, #diagram .diagram-lumen { stroke: var(--diagram-ink, #50575c); }
-#diagram .diagram-wall {
+#diagram .diagram-wall, #diagram .diagram-wire {
   fill: #d2d5d8;
   fill: color-mix(in srgb, var(--diagram-ink, #50575c) 37%, white);
 }
-#diagram .diagram-wall-rim { stroke: color-mix(in srgb, var(--diagram-ink, #50575c) 53%, white); }
-#diagram .diagram-wire { fill: #aeb6be; }
+#diagram .diagram-wall-rim, #diagram .diagram-wire { stroke: color-mix(in srgb, var(--diagram-ink, #50575c) 53%, white); }
 #diagram .diagram-lumen { stroke-width: 1.15; }
 #diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }
 
