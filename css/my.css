@@ -243,14 +243,17 @@ circle {
 .fit-diagram-stage { padding: 0.35rem; background: #f0f6fa; }
 #diagram { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
 #diagram circle { fill: none; opacity: 1; stroke-width: 1.55; }
-#diagram .diagram-device { stroke: #50575c; }
-#diagram .diagram-wall { fill: #d2d5d8; }
+#diagram .diagram-device, #diagram .diagram-lumen { stroke: var(--diagram-ink, #50575c); }
+#diagram .diagram-wall {
+  fill: #d2d5d8;
+  fill: color-mix(in srgb, var(--diagram-ink, #50575c) 22%, white);
+}
 #diagram .diagram-wire { fill: #aeb6be; }
-#diagram .diagram-lumen { stroke: #676e73; stroke-width: 0.75; }
+#diagram .diagram-lumen { stroke-width: 1.15; }
 #diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }
 
-#diagram .diagram-leader { fill: none; stroke: #000; stroke-width: 1.05; }
-#diagram .diagram-label, #diagram .diagram-label tspan { fill: #153144; font: 600 13px system-ui, sans-serif; }
+#diagram .diagram-leader { fill: none; stroke: var(--diagram-ink, #153144); stroke-width: 1.05; }
+#diagram .diagram-label, #diagram .diagram-label tspan { fill: var(--diagram-ink, #153144); font: 600 13px system-ui, sans-serif; }
 #diagram .diagram-label tspan.diagram-label-note { fill: #465964; font: 500 10px system-ui, sans-serif; }
 .fit-diagram-note { margin: 0; padding: 0.5rem 0.9rem 0.65rem; color: var(--fit-muted); font-size: 0.77rem; }
 

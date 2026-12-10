@@ -300,11 +300,14 @@
                     assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, profile, notes, style: "diagram-device",
                         title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
+                    const lumenRadius = packing?.lumenRadius ?? (profile.wall ? profile.innerRadius : null);
+                    if (NeuroToolChecks.isDiameter(lumenRadius)) {
+                        const overflow = packing?.fits === false;
+                        assembly.push({id, x, y, radius: lumenRadius, kind: "lumen", state: packing && (overflow ? "overflow" : "fit"),
+                            style: overflow ? "diagram-overflow" : "diagram-lumen",
+                            title: `${device.name} - inner lumen ${(2 * lumenRadius).toFixed(4)} in${overflow ? " (packing exceeds this lumen)" : ""}`});
+                    }
                     if (packing) {
-                        const state = packing.fits ? "fit" : "overflow";
-                        assembly.push({id, x, y, radius: packing.lumenRadius, kind: "lumen", state,
-                            style: packing.fits ? "diagram-lumen" : "diagram-overflow",
-                            title: `${device.name} - inner lumen ${(2 * packing.lumenRadius).toFixed(4)} in${packing.fits ? "" : " (packing exceeds this lumen)"}`});
                         for (const child of packing.circles) {
                             place(child.id, x + child.x, y + child.y, child.radius, child.basis, assembly);
                         }
@@ -336,6 +339,10 @@
                 group.setAttribute("transform", `translate(${layout.tx},${layout.ty}) scale(${layout.scale})`);
 
                 const ns = "http://www.w3.org/2000/svg";
+                const palette = ["#245c80", "#9c4a28", "#346457", "#6f4a85", "#805e13", "#963a64", "#374f98", "#704634"];
+                const deviceColours = new Map([...diagram.devices.keys()].map((id, i) =>
+                    [id, palette[i] ?? `hsl(${(i * 137.508) % 360} 48% 27%)`]));
+                const setColour = (element, id) => element.style.setProperty("--diagram-ink", deviceColours.get(id));
                 const ringPath = (x, y, radius) =>
                     `M ${x - radius} ${y} a ${radius} ${radius} 0 1 0 ${2 * radius} 0 a ${radius} ${radius} 0 1 0 ${-2 * radius} 0 Z`;
                 for (const item of circles) {
@@ -346,6 +353,7 @@
                         wall.setAttribute("fill-rule", "evenodd");
                         wall.setAttribute("class", "diagram-wall");
                         wall.setAttribute("data-device-id", item.id);
+                        setColour(wall, item.id);
                         group.appendChild(wall);
                     }
                     const circle = document.createElementNS(ns, "circle");
@@ -356,6 +364,7 @@
                     circle.setAttribute("vector-effect", "non-scaling-stroke");
                     circle.setAttribute("data-device-id", item.id);
                     circle.setAttribute("data-kind", item.kind);
+                    setColour(circle, item.id);
                     if (item.basis) circle.setAttribute("data-basis", item.basis);
                     if (item.state) circle.setAttribute("data-state", item.state);
                     const title = document.createElementNS(ns, "title");
@@ -393,12 +402,14 @@
                     link.setAttribute("data-device-id", label.id);
                     link.setAttribute("points", `${label.anchorX},${label.anchorY} ${label.elbowX},${label.anchorY} ${label.endX},${label.y}`);
                     link.setAttribute("vector-effect", "non-scaling-stroke");
+                    setColour(link, label.id);
                     labelGroup.appendChild(link);
 
                     const text = document.createElementNS(ns, "text");
                     text.setAttribute("class", "diagram-label");
                     text.setAttribute("data-device-id", label.id);
                     text.setAttribute("text-anchor", label.side === "left" ? "end" : "start");
+                    setColour(text, label.id);
                     const lines = labelLines(label.name, label.maxTextWidth).map(value => ({value}));
                     lines.push(...label.notes.map(value => ({value, note: true})));
                     lines.forEach(({value, note}, i) => {
