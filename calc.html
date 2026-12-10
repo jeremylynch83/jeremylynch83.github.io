@@ -10,7 +10,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, user-scalable=no">
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <title>NeuroTool: Predictions</title>
+    <title>Clinical Prediction and Classification Calculators | NeuroTool</title>
+    <link rel="canonical" href="https://www.neurotool.org/calc.html">
     <link type="text/css" rel="stylesheet" href="css/bootstrap.min.css" />
     <link type="text/css" rel="stylesheet" href="css/bootstrap-vue.css" />
     <link href="css/VueBootstrapTypeahead.css" rel="stylesheet" />
@@ -38,12 +39,12 @@
 <body>
     <div id="app">
         <b-navbar type="dark" variant="info">
-            <b-navbar-brand href="index.html">NeuroTool</b-navbar-brand>
+            <b-navbar-brand href="/">NeuroTool</b-navbar-brand>
             <b-navbar-nav>
                 <b-nav-item-dropdown id="dropdown-offset" text="Devices">
-                    <b-dropdown-item href="index.html">Device Sizer</b-dropdown-item>
-                    <b-dropdown-item href="http://neurointerventionatlas.com/">Primer on Neurointerventional Devices</b-dropdown-item>
-                    <b-dropdown-item href="index.html?search=conversion">Unit converter</b-dropdown-item>
+                    <b-dropdown-item href="/">Device Sizer</b-dropdown-item>
+                    <b-dropdown-item href="/primer.html">Primer on Neurointerventional Devices</b-dropdown-item>
+                    <b-dropdown-item href="/?search=conversion">Unit converter</b-dropdown-item>
                     <b-dropdown-item v-b-modal.help_modal>About</b-dropdown-item>
                 </b-nav-item-dropdown>
                 <b-nav-item-dropdown id="dropdown-offset" text="Prediction" right>
@@ -132,7 +133,7 @@
                     <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
                         <h6 class="text-uppercase mb-4 font-weight-bold">Links</h6>
                         <p>
-                            <a href="index.html">Device Information</a>
+                            <a href="/">Device Information</a>
                         </p>
                         <p>
                             <a v-b-modal.conversion_modal style="color: rgb(35, 57, 119)">Unit Converter</a>

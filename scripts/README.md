@@ -1,0 +1,9 @@
+# Maintaining the NeuroTool device directory
+
+This site publishes plain HTML through GitHub Pages. Device pages, the directory, the methods page and the sitemap are committed so the existing deployment needs no build changes.
+
+- Keep specifications in `deviceList.js`, the same source used by the sizer. Do not edit generated HTML or the sitemap directly.
+- To publish a device, add it to `scripts/device-pages.json` using the exact, trimmed sizer record name and a stable URL slug. Every displayed field needs a matching manufacturer specification for the variant covered. The `verified` values record what was reviewed. The generator displays values from the database and stops if they change. Leave out fields that cannot be confirmed. Specify the manufacturer's length and diameter labels where needed.
+- Run `python3 scripts/build-device-pages.py` and commit the generated changes. Run `python3 scripts/build-device-pages.py --check` to detect missing or stale output. The generator requires Python 3.9 or later.
+- Serve the repo at the root of a local server with `python3 -m http.server 8000` and check the device page and its sizer link. For any published slug change, preserve the old URL with a redirect.
+- After deployment, submit `https://www.neurotool.org/sitemap.xml` in Google Search Console. Inspect the homepage and a sample of device pages, then review impressions and clicks for device queries after six to eight weeks.
