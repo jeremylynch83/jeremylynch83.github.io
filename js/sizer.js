@@ -305,6 +305,7 @@
                         const overflow = packing?.fits === false;
                         assembly.push({id, x, y, radius: lumenRadius, kind: "lumen", state: packing && (overflow ? "overflow" : "fit"),
                             style: overflow ? "diagram-overflow" : "diagram-lumen",
+                            wallRim: profile.wall && !overflow,
                             title: `${device.name} - inner lumen ${(2 * lumenRadius).toFixed(4)} in${overflow ? " (packing exceeds this lumen)" : ""}`});
                     }
                     if (packing) {
@@ -339,9 +340,9 @@
                 group.setAttribute("transform", `translate(${layout.tx},${layout.ty}) scale(${layout.scale})`);
 
                 const ns = "http://www.w3.org/2000/svg";
-                const palette = ["#245c80", "#9c4a28", "#346457", "#6f4a85", "#805e13", "#963a64", "#374f98", "#704634"];
+                const palette = ["#006ab4", "#b9490e", "#007451", "#7d39bd", "#896000", "#ba2067", "#394cbe", "#a23e2c"];
                 const deviceColours = new Map([...diagram.devices.keys()].map((id, i) =>
-                    [id, palette[i] ?? `hsl(${(i * 137.508) % 360} 48% 27%)`]));
+                    [id, palette[i] ?? `hsl(${(i * 137.508) % 360} 75% 24%)`]));
                 const setColour = (element, id) => element.style.setProperty("--diagram-ink", deviceColours.get(id));
                 const ringPath = (x, y, radius) =>
                     `M ${x - radius} ${y} a ${radius} ${radius} 0 1 0 ${2 * radius} 0 a ${radius} ${radius} 0 1 0 ${-2 * radius} 0 Z`;
@@ -361,6 +362,7 @@
                     circle.setAttribute("cy", item.y);
                     circle.setAttribute("r", item.radius);
                     circle.setAttribute("class", item.style + (item.profile?.wire ? " diagram-wire" : ""));
+                    if (item.profile?.wall || item.wallRim) circle.classList.add("diagram-wall-rim");
                     circle.setAttribute("vector-effect", "non-scaling-stroke");
                     circle.setAttribute("data-device-id", item.id);
                     circle.setAttribute("data-kind", item.kind);
