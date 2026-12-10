@@ -88,7 +88,33 @@
     var tree = (new DOMParser).parseFromString(tXML, "text/xml"); // Stores device info
     var deviceInputs = []; // Stores info about input boxes
 
+    const deviceList = window.NeuroToolCatalogue.devices;
     var version = setupDevices(deviceList);
+    const detailGroups = new Map();
+    let infoRequest = 0;
+
+    function loadDeviceDetails(key) {
+        const group = key[0];
+        if (!detailGroups.has(group)) {
+            const version = window.NeuroToolCatalogue.version;
+            const request = fetch(`data/device-details/${group}.json?v=${version}`)
+                .then(response => {
+                    if (!response.ok) throw new Error("Device details unavailable");
+                    return response.json();
+                })
+                .catch(error => {
+                    detailGroups.delete(group);
+                    throw error;
+                });
+            detailGroups.set(group, request);
+        }
+        return detailGroups.get(group).then(records => {
+            if (!Object.prototype.hasOwnProperty.call(records, key)) {
+                throw new Error("Device details unavailable for this catalogue version");
+            }
+            return records[key];
+        });
+    }
 
     /* Specific functions */
 
@@ -203,6 +229,7 @@
             },
 
             info_table: [],
+            infoDetailsStatus: "",
             sizes_table: [],
             tablecaption: ""
         },
@@ -233,8 +260,6 @@
             updateDevice: function(passed, e) {
 
                 tree.getElementById(passed).setAttribute("data", JSON.stringify(e));
-
-                this.updateInfo(e);
 
                 var index = deviceInputs.findIndex(
                     function(i) {
@@ -429,7 +454,9 @@
                 }
             },
 
-            updateInfo: function(deviceInfo) {
+            updateInfo: function(deviceInfo, loadDetails = false) {
+                const request = ++infoRequest;
+                this.infoDetailsStatus = "";
                 this.infoModal.device = deviceInfo ? {...deviceInfo, type: deviceInfo.type.toLowerCase()} : {name: "", type: "", manufacturer: ""};
 
                 this.info_table = [];
@@ -449,11 +476,33 @@
                     }];
                 }
 
+                this.renderInfoExtra(deviceInfo);
+
+                if (loadDetails && deviceInfo?.detailKey) {
+                    this.infoDetailsStatus = "Loading additional device details…";
+                    loadDeviceDetails(deviceInfo.detailKey).then(details => {
+                        if (request !== infoRequest) return;
+                        this.renderInfoExtra({...details, ...deviceInfo});
+                        this.infoDetailsStatus = "";
+                    }).catch(() => {
+                        if (request === infoRequest) {
+                            this.infoDetailsStatus = "Additional device details could not load. Dimensions are still available.";
+                        }
+                    });
+                }
+
+                this.similarModal.first_device = deviceInfo;
+                this.similarModal.n = 0;
+                this.similarModal.table = [];
+                if (deviceInfo && this.deviceInputs.length === 1) this.similarUpdateTable(deviceInfo);
+            },
+
+            renderInfoExtra: function(deviceInfo) {
                 var info_extra = "";
 
                 for (let prop in (deviceInfo || {})) {
                     if (prop != "name" && prop != "type" && prop != "minid" && prop != "maxod" && prop !=
-                        "length" && prop != "name_man" && prop != "manufacturer") {
+                        "length" && prop != "name_man" && prop != "manufacturer" && prop != "detailKey") {
                         switch (prop) {
                             case "url1":
                                 info_extra += "<p><b>Manufacturer Information: </b>" + "<a href = \"" +
@@ -499,14 +548,14 @@
                                 break;
                             case "image":
                                 info_extra +=
-                                    "<p><b>Image:</b><p></p><img class = \"device_img\" src=\"device_images\\" +
+                                    "<p><b>Image:</b><p></p><img loading=\"lazy\" class = \"device_img\" src=\"device_images\\" +
                                     deviceInfo[prop] + "\" ></p>";
                                 break;
 
                             case "youtube":
                                 info_extra += "<p><b>Preparation: </b></p>";
                                 info_extra +=
-                                    "<iframe width=\"100%\" height=\"315\" src=\"" + deviceInfo[prop] +
+                                    "<iframe loading=\"lazy\" width=\"100%\" height=\"315\" src=\"" + deviceInfo[prop] +
                                     "\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; cture-in-picture\" allowfullscreen></iframe>";
                                 break;
                             case "tablecaption":
@@ -532,18 +581,11 @@
 
                 document.getElementById("info_extra").innerHTML = info_extra;
                 document.getElementById("info_extra2").innerHTML = info_extra;
-
-                this.similarModal.first_device = deviceInfo;
-                var first_device = this.similarModal.first_device;
-                this.similarModal.n = 0;
-                this.similarModal.table = [];
-
-                if (first_device) this.similarUpdateTable(first_device);
             },
 
             info: function(index) {
                 var deviceInfo = JSON.parse(tree.getElementById(index).getAttribute("data"));
-                this.updateInfo(deviceInfo);
+                this.updateInfo(deviceInfo, true);
 
                 this.$root.$emit('bv::show::modal', this.infoModal.id);
             },
@@ -912,7 +954,7 @@
                 var result = this.checkSizes();
                 const status = NeuroToolChecks.fitStatus(result);
                 const labels = {
-                    fail: ["Fit failed", "Fit check failed. See the details below."],
+                    fail: ["", "Fit check failed. See the details below."],
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
@@ -947,7 +989,7 @@
                 }
 
                 const rootData = tree.getElementById("device0")?.getAttribute("data");
-                this.updateInfo(rootData ? JSON.parse(rootData) : null);
+                this.updateInfo(rootData ? JSON.parse(rootData) : null, this.deviceInputs.length === 1);
                 this.drawDiagram(result.diagram);
             },
 

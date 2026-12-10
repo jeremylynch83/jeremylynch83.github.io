@@ -21,7 +21,7 @@
     <script defer src="js/bootstrap-vue.min.js"></script>
     <script defer src="js/VueBootstrapTypeahead.umd.min.js"></script>
     <script defer src="js/d3-hierarchy.min.js"></script>
-    <script defer src="deviceList.js"></script>
+    <script defer src="js/device-fit.js"></script>
     <script defer src="js/neurotool-checks.js"></script>
     <script defer src="js/sizer.js"></script>
 </head>
@@ -136,6 +136,7 @@
                     <b-table small :items="info_table" style="font-size: 0.9em; " head-variant="light">
                     </b-table>
                 </div>
+                <p v-if="infoDetailsStatus" role="status">{{ infoDetailsStatus }}</p>
                 <div id="info_extra">
                 </div>
                 <b-table small :items="sizes_table" style="font-size: 0.9em; " responsive caption-top head-variant="light" v-show="sizes_table.length != 0">
@@ -293,6 +294,7 @@
                 <b-table small :items="info_table" style="font-size: 0.9em; " head-variant="light">
                 </b-table>
             </div>
+            <p v-if="infoDetailsStatus" role="status">{{ infoDetailsStatus }}</p>
             <div id="info_extra2">
             </div>
             <b-table small :items="sizes_table" style="font-size: 0.9em; " responsive caption-top head-variant="light" v-show="sizes_table.length != 0">
