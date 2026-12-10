@@ -231,10 +231,10 @@ test('D3 packing retains the existing diameter verdict and coordinates for three
 
 const {angioReference, percentOfAngioReference, diagramLabelLayout} = require('../js/neurotool-checks.js');
 
-test('the 5 Fr benchmark uses the actual 0.046 inch reference lumen', () => {
+test('the 5 Fr guide benchmark uses the actual 0.056 inch reference lumen', () => {
     const area = Math.PI / 4 * (angioReference.innerDiameter * 25.4) ** 2;
-    assert.equal(angioReference.innerDiameter, 0.046);
-    assert.ok(Math.abs(area - 1.072193025770305) < 0.00001);
+    assert.equal(angioReference.innerDiameter, 0.056);
+    assert.equal(area.toFixed(2), "1.59");
     assert.ok(Math.abs(percentOfAngioReference(area) - 100) < 1e-12);
     assert.ok(Math.abs(percentOfAngioReference(area / 2) - 50) < 1e-12);
     assert.equal(percentOfAngioReference(-0.2), null);

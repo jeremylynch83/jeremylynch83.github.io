@@ -296,7 +296,8 @@
                     const device = diagram.devices.get(id);
                     if (!device || !NeuroToolChecks.isDiameter(radius)) return;
                     drawn.add(id);
-                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, style: classes[basis],
+                    const noLumen = !NeuroToolChecks.isDiameter(device.minid);
+                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, noLumen, style: classes[basis],
                         title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
                     const packing = diagram.packings.get(id);
@@ -326,6 +327,7 @@
                 document.getElementById("diagram-missing").hidden = drawn.size === diagram.devices.size;
                 document.getElementById("diagram-clearance-key").hidden = !circles.some(item => item.basis === "delivery-clearance");
                 document.getElementById("diagram-overflow-key").hidden = !circles.some(item => item.state === "overflow");
+                document.getElementById("diagram-no-lumen-key").hidden = !circles.some(item => item.noLumen);
                 svg.toggleAttribute("hidden", !circles.length);
                 if (!circles.length) return;
                 const layout = NeuroToolChecks.diagramLabelLayout(circles);
@@ -340,7 +342,7 @@
                     circle.setAttribute("cx", item.x);
                     circle.setAttribute("cy", item.y);
                     circle.setAttribute("r", item.radius);
-                    circle.setAttribute("class", item.style);
+                    circle.setAttribute("class", item.style + (item.noLumen ? " diagram-no-lumen" : ""));
                     circle.setAttribute("vector-effect", "non-scaling-stroke");
                     circle.setAttribute("data-device-id", item.id);
                     circle.setAttribute("data-kind", item.kind);
@@ -889,11 +891,13 @@
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
-                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check."]
+                    pass: ["", "The recorded dimensions pass the fit check."]
                 };
                 const [badge, label] = labels[status];
                 document.getElementById("fit-card").dataset.status = status;
-                document.getElementById("fit-status-badge").textContent = badge;
+                const fitBadge = document.getElementById("fit-status-badge");
+                fitBadge.textContent = badge;
+                fitBadge.parentElement.hidden = !badge;
 
                 let details = label ? `<p class="fit-verdict"><strong>${label}</strong></p>` : "";
                 if (result.sizes) details += `<div class="fit-result-details">${result.sizes}</div>`;
@@ -910,12 +914,11 @@
                         const area = areaMm2 < 0.01 ? "&lt;0.01" : areaMm2.toFixed(2);
                         const percent = NeuroToolChecks.percentOfAngioReference(areaMm2);
                         const comparison = percent < 1 ? "&lt;1%" : Math.round(percent) + "%";
-                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> <span class="angio-comparison">(${comparison} of empty 5 Fr area)</span></li>`;
+                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> <span class="angio-comparison">(${comparison} of empty 5 Fr guide area)</span></li>`;
                     }).join("");
                     angio.innerHTML = '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
                         '<h3 id="angiography-planning-title">Angiography planning</h3>' +
-                        `<ol>${entries}</ol>` +
-                        `<p class="angio-reference">Reference: <a href="${NeuroToolChecks.angioReference.source}">5 Fr Merit Impress</a> (1.17 mm inner diameter).</p></section>`;
+                        `<ol>${entries}</ol></section>`;
                 }
 
                 const rootData = tree.getElementById("device0")?.getAttribute("data");

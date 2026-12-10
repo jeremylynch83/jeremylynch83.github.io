@@ -134,9 +134,9 @@
     const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
     const mmPerInch = 25.4;
     const angioReference = Object.freeze({
-        name: "5 Fr Merit Impress",
-        innerDiameter: 0.046,
-        source: "https://www.merit.com/wp-content/uploads/2014/09/PI-Angiography.pdf#page=26"
+        name: "5 Fr ENVOY guide",
+        innerDiameter: 0.056,
+        source: "https://accessgudid.nlm.nih.gov/devices/10886704027980"
     });
 
     function percentOfAngioReference(openAreaMm2) {

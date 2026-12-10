@@ -243,6 +243,7 @@ circle {
 #diagram { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
 #diagram circle { fill: none; opacity: 1; stroke-width: 1.55; }
 #diagram .diagram-device { stroke: #183c50; }
+#diagram .diagram-no-lumen { fill: #aeb6be; }
 #diagram .diagram-clearance { stroke: #865d00; stroke-dasharray: 5 3; }
 #diagram .diagram-lumen { stroke: #2468a0; stroke-dasharray: 2 2; }
 #diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }
@@ -271,13 +272,13 @@ circle {
 .fit-swatch-lumen { border-color: #2468a0; border-style: dotted; }
 .fit-swatch-clearance { border-color: #865d00; border-style: dashed; }
 .fit-swatch-overflow { border-color: #a02424; }
+.fit-swatch-no-lumen { background: #aeb6be; }
 .fit-diagram-note { margin: 0; padding: 0 0.9rem 0.65rem; color: var(--fit-muted); font-size: 0.77rem; }
 
 .fit-angiography { grid-area: angiography; min-width: 0; overflow-wrap: anywhere; padding: 0.78rem 0.9rem; background: #f2f7fa; border-radius: 0.55rem; }
 .fit-angiography p { margin: 0.27rem 0 0; }
 .fit-angiography ol { margin: 0.36rem 0 0.4rem; padding-left: 1.3rem; }
-.angio-comparison, .fit-angiography .angio-reference { color: var(--fit-muted); }
-.fit-angiography .angio-reference { font-size: 0.77rem; margin-top: 0.45rem; }
+.angio-comparison { color: var(--fit-muted); }
 .fit-card-actions {
   display: flex;
   flex-wrap: wrap;
