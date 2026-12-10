@@ -134,9 +134,9 @@
     const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
     const mmPerInch = 25.4;
     const angioReference = Object.freeze({
-        name: "5 Fr ENVOY guide",
-        innerDiameter: 0.056,
-        source: "https://accessgudid.nlm.nih.gov/devices/10886704027980"
+        name: "5 Fr Merit Impress angiography catheter",
+        innerDiameter: 0.046,
+        source: "https://www.merit.com/wp-content/uploads/2014/09/PI-Angiography.pdf#page=13"
     });
 
     function percentOfAngioReference(openAreaMm2) {
@@ -148,8 +148,9 @@
     function diagramLabelLayout(circles) {
         if (!circles.length) return null;
         const width = 430;
-        const spacing = 33;
-        const margin = 19;
+        const noteCount = Math.max(0, ...circles.map(c => c.notes?.length || 0));
+        const spacing = 33 + 13 * noteCount;
+        const margin = 19 + 7 * noteCount;
         const left = Math.min(...circles.map(c => c.x - c.radius));
         const right = Math.max(...circles.map(c => c.x + c.radius));
         const top = Math.min(...circles.map(c => c.y - c.radius));
@@ -189,7 +190,7 @@
                     options.find(y => !taken.includes(y)) ?? cy;
                 taken.push(anchorY);
                 const anchorX = cx + direction * Math.sqrt(Math.max(0, radius ** 2 - (anchorY - cy) ** 2));
-                return {id: circle.id, name: circle.name, anchorX, anchorY};
+                return {id: circle.id, name: circle.name, notes: circle.notes || [], anchorX, anchorY};
             }).sort((a, b) => a.anchorY - b.anchorY);
 
             // Stable vertical order on each side means the sloped leads cannot cross.
@@ -251,6 +252,27 @@
         return measured.length ? Math.max(...measured) : null;
     }
 
+    function diagramProfile(device, footprintRadius, basis) {
+        const type = String(device?.type || "").trim().toLowerCase();
+        const clearance = basis === "delivery-clearance";
+        // A delivery requirement is not a shaft. Only fill a separately recorded
+        // profile if it fits within the solver's displayed footprint.
+        const outerRadius = clearance ? recordedShaftDiameter(device) / 2 : footprintRadius;
+        const validOutline = isDiameter(outerRadius) && outerRadius <= footprintRadius;
+        const innerRadius = isDiameter(device.minid) ? device.minid / 2 : null;
+        const catheter = lumenTypes.has(type) || type === "microcatheter";
+        return {
+            outerRadius: validOutline ? outerRadius : null,
+            innerRadius,
+            wall: catheter && validOutline && innerRadius !== null && innerRadius < outerRadius,
+            wire: type === "wire" && validOutline,
+            notes: [
+                ...(clearance ? ["Delivery clearance"] : []),
+                ...(catheter && innerRadius === null ? ["Lumen not recorded"] : [])
+            ]
+        };
+    }
+
     function rankOpenLumens(summary, lumens, canPack) {
         if (fitStatus(summary) !== "pass") return [];
         return lumens.flatMap(({device, containerName, children}) => {
@@ -273,5 +295,5 @@
 
     return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
         listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens,
-        angioReference, percentOfAngioReference, diagramLabelLayout};
+        angioReference, percentOfAngioReference, diagramLabelLayout, diagramProfile};
 }));

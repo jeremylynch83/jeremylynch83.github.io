@@ -236,6 +236,7 @@ circle {
   background: #f7fafc;
   border: 1px solid var(--fit-border);
   border-radius: 0.6rem;
+  overflow: hidden;
 }
 
 .fit-diagram-head { padding: 0.72rem 0.9rem 0.55rem; }
@@ -243,37 +244,16 @@ circle {
 #diagram { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
 #diagram circle { fill: none; opacity: 1; stroke-width: 1.55; }
 #diagram .diagram-device { stroke: #183c50; }
-#diagram .diagram-no-lumen { fill: #aeb6be; }
+#diagram .diagram-wall { fill: #46768b; }
+#diagram .diagram-wire { fill: #aeb6be; }
 #diagram .diagram-clearance { stroke: #865d00; stroke-dasharray: 5 3; }
-#diagram .diagram-lumen { stroke: #2468a0; stroke-dasharray: 2 2; }
+#diagram .diagram-lumen { stroke: #335b71; stroke-width: 0.75; }
 #diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }
 
 #diagram .diagram-leader { fill: none; stroke: #527184; stroke-width: 1.05; opacity: 0.9; }
 #diagram .diagram-label, #diagram .diagram-label tspan { fill: #153144; font: 600 13px system-ui, sans-serif; }
-
-.fit-diagram-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.85rem;
-  margin: 0;
-  padding: 0.58rem 0.9rem;
-  list-style: none;
-  color: var(--fit-muted);
-}
-
-.fit-diagram-key li { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; }
-.fit-swatch {
-  width: 0.72rem;
-  height: 0.72rem;
-  flex: 0 0 0.72rem;
-  border: 2px solid #183c50;
-  border-radius: 50%;
-}
-.fit-swatch-lumen { border-color: #2468a0; border-style: dotted; }
-.fit-swatch-clearance { border-color: #865d00; border-style: dashed; }
-.fit-swatch-overflow { border-color: #a02424; }
-.fit-swatch-no-lumen { background: #aeb6be; }
-.fit-diagram-note { margin: 0; padding: 0 0.9rem 0.65rem; color: var(--fit-muted); font-size: 0.77rem; }
+#diagram .diagram-label tspan.diagram-label-note { fill: #465964; font: 500 10px system-ui, sans-serif; }
+.fit-diagram-note { margin: 0; padding: 0.5rem 0.9rem 0.65rem; color: var(--fit-muted); font-size: 0.77rem; }
 
 .fit-angiography { grid-area: angiography; min-width: 0; overflow-wrap: anywhere; padding: 0.78rem 0.9rem; background: #f2f7fa; border-radius: 0.55rem; }
 .fit-angiography p { margin: 0.27rem 0 0; }

@@ -172,21 +172,13 @@
                             <h3 id="fit-diagram-heading">Cross-section</h3>
                         </div>
                         <div class="fit-diagram-stage">
-                            <svg id="diagram" width="220" height="220" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-key">
+                            <svg id="diagram" width="220" height="220" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-description">
                                 <title id="diagram-title">Device cross-section from the diameter fit check</title>
+                                <desc id="diagram-description"></desc>
                                 <g></g>
                                 <g id="diagram-labels"></g>
                             </svg>
                         </div>
-                        <figcaption id="diagram-key">
-                            <ul class="fit-diagram-key">
-                                <li><span class="fit-swatch fit-swatch-device" aria-hidden="true"></span>Device profile</li>
-                                <li><span class="fit-swatch fit-swatch-lumen" aria-hidden="true"></span>Inner lumen</li>
-                                <li id="diagram-clearance-key" hidden><span class="fit-swatch fit-swatch-clearance" aria-hidden="true"></span>Delivery clearance</li>
-                                <li id="diagram-no-lumen-key" hidden><span class="fit-swatch fit-swatch-no-lumen" aria-hidden="true"></span>No inner lumen shown</li>
-                                <li id="diagram-overflow-key" hidden><span class="fit-swatch fit-swatch-overflow" aria-hidden="true"></span>Packing exceeds lumen</li>
-                            </ul>
-                        </figcaption>
                         <p id="diagram-missing" class="fit-diagram-note" hidden>Some devices are omitted because their positions could not be calculated from the available diameters.</p>
                     </figure>
                     <div id="fit-angiography" class="fit-angiography" hidden></div>

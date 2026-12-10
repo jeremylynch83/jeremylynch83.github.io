@@ -229,15 +229,29 @@ test('D3 packing retains the existing diameter verdict and coordinates for three
         legacy.map(({id,x,y,r})=>[id,(x-enclosing.x)/2,(y-enclosing.y)/2,r/2]));
 });
 
-const {angioReference, percentOfAngioReference, diagramLabelLayout} = require('../js/neurotool-checks.js');
+const {angioReference, percentOfAngioReference, diagramLabelLayout, diagramProfile} = require('../js/neurotool-checks.js');
 
-test('the 5 Fr guide benchmark uses the actual 0.056 inch reference lumen', () => {
+test('the 5 Fr diagnostic angiography benchmark uses the published 0.046 inch reference lumen', () => {
     const area = Math.PI / 4 * (angioReference.innerDiameter * 25.4) ** 2;
-    assert.equal(angioReference.innerDiameter, 0.056);
-    assert.equal(area.toFixed(2), "1.59");
+    assert.equal(angioReference.innerDiameter, 0.046);
+    assert.equal(area.toFixed(2), "1.07");
     assert.ok(Math.abs(percentOfAngioReference(area) - 100) < 1e-12);
     assert.ok(Math.abs(percentOfAngioReference(area / 2) - 50) < 1e-12);
     assert.equal(percentOfAngioReference(-0.2), null);
+});
+
+test('diagram fills measured catheter walls and wires without filling unknown lumens or delivery clearance', () => {
+    const catheter = {type:"Catheter", maxod:0.068, minid:0.055};
+    assert.deepEqual(diagramProfile(catheter, 0.034, "outer-diameter"),
+        {outerRadius:0.034, innerRadius:0.0275, wall:true, wire:false, notes:[]});
+    assert.deepEqual(diagramProfile(catheter, 0.03495, "delivery-clearance"),
+        {outerRadius:0.034, innerRadius:0.0275, wall:true, wire:false, notes:["Delivery clearance"]});
+    assert.equal(diagramProfile(catheter, 0.033, "delivery-clearance").wall, false);
+    assert.equal(diagramProfile({...catheter, minid:0.068}, 0.034, "outer-diameter").wall, false);
+    const unknown = diagramProfile({...catheter, minid:0}, 0.034, "outer-diameter");
+    assert.deepEqual(unknown, {outerRadius:0.034, innerRadius:null, wall:false, wire:false, notes:["Lumen not recorded"]});
+    assert.equal(diagramProfile({type:"Wire", maxod:0.014, minid:0}, 0.007, "outer-diameter").wire, true);
+    assert.equal(diagramProfile({type:"Stent"}, 0.011, "delivery-clearance").wall, false);
 });
 
 test('labels on each side retain anchor order, have separated text slots and start on each outline', () => {
@@ -276,4 +290,7 @@ test('label canvas grows vertically if either bank needs more rows', () => {
     assert.equal(baseline.labels.length,10);
     const more=Array.from({length:16},(_,id)=>({id:String(id),name:'Device '+id,x:0,y:0,radius:.05-id*.002,kind:'footprint'}));
     assert.ok(diagramLabelLayout(more).height>baseline.height);
+    const annotated=diagramLabelLayout(circles.map(c => ({...c, notes:["Delivery clearance", "Lumen not recorded"]})));
+    assert.ok(annotated.height>baseline.height);
+    assert.deepEqual(annotated.labels[0].notes,["Delivery clearance", "Lumen not recorded"]);
 });

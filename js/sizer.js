@@ -296,11 +296,12 @@
                     const device = diagram.devices.get(id);
                     if (!device || !NeuroToolChecks.isDiameter(radius)) return;
                     drawn.add(id);
-                    const noLumen = !NeuroToolChecks.isDiameter(device.minid);
-                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, noLumen, style: classes[basis],
+                    const packing = diagram.packings.get(id);
+                    const profile = NeuroToolChecks.diagramProfile(device, radius, basis);
+                    const notes = packing && !packing.fits ? [...profile.notes, "Packing too wide"] : profile.notes;
+                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, profile, notes, style: classes[basis],
                         title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
-                    const packing = diagram.packings.get(id);
                     if (packing) {
                         const state = packing.fits ? "fit" : "overflow";
                         assembly.push({id, x, y, radius: packing.lumenRadius, kind: "lumen", state,
@@ -325,24 +326,45 @@
                 }
 
                 document.getElementById("diagram-missing").hidden = drawn.size === diagram.devices.size;
-                document.getElementById("diagram-clearance-key").hidden = !circles.some(item => item.basis === "delivery-clearance");
-                document.getElementById("diagram-overflow-key").hidden = !circles.some(item => item.state === "overflow");
-                document.getElementById("diagram-no-lumen-key").hidden = !circles.some(item => item.noLumen);
                 svg.toggleAttribute("hidden", !circles.length);
                 if (!circles.length) return;
                 const layout = NeuroToolChecks.diagramLabelLayout(circles);
+                document.getElementById("diagram-description").textContent = layout.labels.map(
+                    label => [label.name, ...label.notes].join(", ")
+                ).join(". ") + ".";
                 svg.setAttribute("width", layout.width);
                 svg.setAttribute("height", layout.height);
                 svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
                 group.setAttribute("transform", `translate(${layout.tx},${layout.ty}) scale(${layout.scale})`);
 
                 const ns = "http://www.w3.org/2000/svg";
+                const ringPath = (x, y, radius) =>
+                    `M ${x - radius} ${y} a ${radius} ${radius} 0 1 0 ${2 * radius} 0 a ${radius} ${radius} 0 1 0 ${-2 * radius} 0 Z`;
                 for (const item of circles) {
+                    if (item.profile?.wall) {
+                        const wall = document.createElementNS(ns, "path");
+                        wall.setAttribute("d", ringPath(item.x, item.y, item.profile.outerRadius) +
+                            " " + ringPath(item.x, item.y, item.profile.innerRadius));
+                        wall.setAttribute("fill-rule", "evenodd");
+                        wall.setAttribute("class", "diagram-wall");
+                        wall.setAttribute("data-device-id", item.id);
+                        group.appendChild(wall);
+                    }
+                    const sameWireRadius = item.profile?.wire && item.profile.outerRadius === item.radius;
+                    if (item.profile?.wire && !sameWireRadius) {
+                        const shaft = document.createElementNS(ns, "circle");
+                        shaft.setAttribute("cx", item.x);
+                        shaft.setAttribute("cy", item.y);
+                        shaft.setAttribute("r", item.profile.outerRadius);
+                        shaft.setAttribute("class", "diagram-device diagram-wire");
+                        shaft.setAttribute("vector-effect", "non-scaling-stroke");
+                        group.appendChild(shaft);
+                    }
                     const circle = document.createElementNS(ns, "circle");
                     circle.setAttribute("cx", item.x);
                     circle.setAttribute("cy", item.y);
                     circle.setAttribute("r", item.radius);
-                    circle.setAttribute("class", item.style + (item.noLumen ? " diagram-no-lumen" : ""));
+                    circle.setAttribute("class", item.style + (sameWireRadius ? " diagram-wire" : ""));
                     circle.setAttribute("vector-effect", "non-scaling-stroke");
                     circle.setAttribute("data-device-id", item.id);
                     circle.setAttribute("data-kind", item.kind);
@@ -389,16 +411,18 @@
                     text.setAttribute("class", "diagram-label");
                     text.setAttribute("data-device-id", label.id);
                     text.setAttribute("text-anchor", label.side === "left" ? "end" : "start");
-                    const lines = labelLines(label.name, label.maxTextWidth);
-                    lines.forEach((line, i) => {
+                    const lines = labelLines(label.name, label.maxTextWidth).map(value => ({value}));
+                    lines.push(...label.notes.map(value => ({value, note: true})));
+                    lines.forEach(({value, note}, i) => {
                         const span = document.createElementNS(ns, "tspan");
                         span.setAttribute("x", label.textX);
-                        span.setAttribute("y", label.y + 4 + (i - (lines.length - 1) / 2) * 14);
-                        span.textContent = line;
+                        span.setAttribute("y", label.y + 4 + (i - (lines.length - 1) / 2) * 13);
+                        if (note) span.setAttribute("class", "diagram-label-note");
+                        span.textContent = value;
                         text.appendChild(span);
                     });
                     const title = document.createElementNS(ns, "title");
-                    title.textContent = label.name;
+                    title.textContent = [label.name, ...label.notes].join(" — ");
                     text.appendChild(title);
                     labelGroup.appendChild(text);
                 }
@@ -914,7 +938,7 @@
                         const area = areaMm2 < 0.01 ? "&lt;0.01" : areaMm2.toFixed(2);
                         const percent = NeuroToolChecks.percentOfAngioReference(areaMm2);
                         const comparison = percent < 1 ? "&lt;1%" : Math.round(percent) + "%";
-                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> <span class="angio-comparison">(${comparison} of empty 5 Fr guide area)</span></li>`;
+                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> <span class="angio-comparison">(${comparison} of 5 Fr angiography catheter)</span></li>`;
                     }).join("");
                     angio.innerHTML = '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
                         '<h3 id="angiography-planning-title">Angiography planning</h3>' +
