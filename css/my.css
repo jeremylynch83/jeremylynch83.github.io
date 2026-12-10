@@ -156,10 +156,9 @@ circle {
   --fit-border: #d9e5eb;
   --fit-accent: #36566a;
   --fit-tint: #eef5f8;
-  margin: 1rem 0 2rem;
+  margin: 1rem 0 0.5rem;
   background: #fff;
   border: 1px solid var(--fit-border);
-  border-top: 3px solid var(--fit-accent);
   border-radius: 0.85rem;
   box-shadow: 0 7px 22px rgb(24 60 80 / 8%);
   color: var(--fit-ink);
@@ -170,36 +169,19 @@ circle {
 .fit-card[data-status="conditional"],
 .fit-card[data-status="missing"] { --fit-accent: #715400; --fit-tint: #fff6dc; }
 
-.fit-card-header {
+.fit-status-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--fit-border);
-  background: linear-gradient(110deg, var(--fit-tint), #fff 90%);
-  border-radius: 0.65rem 0.65rem 0 0;
+  justify-content: flex-end;
+  padding: 0.65rem 1.25rem 0;
 }
 
-.fit-kicker {
-  margin: 0 0 0.1rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fit-muted);
-}
-
-.fit-card h2, .fit-card h3 {
+.fit-card h3 {
   margin: 0;
   border: 0;
   color: var(--fit-ink);
-  text-transform: none;
+  font-size: 1rem;
+  font-weight: 700;
 }
-
-.fit-card h2 { font-size: 1.45rem; font-weight: 700; }
-.fit-card h3 { font-size: 1rem; font-weight: 700; }
 
 .fit-status-badge {
   display: inline-flex;
@@ -228,7 +210,12 @@ circle {
   grid-template-rows: auto 1fr;
   align-items: start;
   gap: 0.8rem 1.1rem;
-  padding: 1.15rem 1.25rem;
+  padding: 0.65rem 1.25rem 1rem;
+}
+
+.fit-card-body:has(.fit-card-summary[hidden]) {
+  grid-template-areas: "angiography diagram";
+  grid-template-rows: auto;
 }
 
 .fit-card-summary { grid-area: verdict; min-width: 0; overflow-wrap: anywhere; }
@@ -293,18 +280,14 @@ circle {
 .fit-card-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.7rem 1.25rem;
-  border-top: 1px solid var(--fit-border);
-  background: #fafcfd;
-  border-radius: 0 0 0.8rem 0.8rem;
+  gap: 0.35rem;
+  margin: 0 0 2rem;
 }
 
 .fit-card [hidden] { display: none !important; }
 
 @media (max-width: 575px) {
   .fit-card-body { display: flex; flex-direction: column; align-items: stretch; }
-  .fit-card-header, .fit-card-body, .fit-card-actions { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .fit-status-row, .fit-card-body { padding-left: 0.9rem; padding-right: 0.9rem; }
   #diagram { max-width: 175px; }
 }
