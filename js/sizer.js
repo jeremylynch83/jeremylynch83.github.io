@@ -840,16 +840,17 @@
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
-                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check."]
+                    pass: ["Dimensions pass", ""]
                 };
                 const [badge, label] = labels[status];
                 document.getElementById("fit-card").dataset.status = status;
                 document.getElementById("fit-status-badge").textContent = badge;
 
-                let details = `<p class="fit-verdict"><strong>${label}</strong></p>`;
+                let details = label ? `<p class="fit-verdict"><strong>${label}</strong></p>` : "";
                 if (result.sizes) details += `<div class="fit-result-details">${result.sizes}</div>`;
                 if (result.stent_note) details += `<p class="fit-advisory">${result.stent_note}</p>`;
                 document.getElementById("result").innerHTML = details;
+                document.querySelector(".fit-card-summary").hidden = !details;
 
                 const angio = document.getElementById("fit-angiography");
                 angio.hidden = !result.openLumens.length;
