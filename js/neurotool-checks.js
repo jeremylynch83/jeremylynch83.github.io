@@ -134,6 +134,35 @@
     const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
     const mmPerInch = 25.4;
 
+    function fitFootprint(device) {
+        if (device.recommendedParentId != null) {
+            return {diameter: device.recommendedParentId - 0.0001, basis: "delivery-clearance"};
+        }
+        if (device.maxod_cat !== undefined) {
+            return {diameter: device.maxod_cat, basis: "catheter-profile"};
+        }
+        return {diameter: device.maxod, basis: "outer-diameter"};
+    }
+
+    function packFit(innerDiameter, children, packer) {
+        if (!isDiameter(innerDiameter) || !children.length ||
+            children.some(child => !isDiameter(child.diameter))) return null;
+
+        // Preserve the fit solver's established diameter units and tolerance.
+        // Convert all coordinates and radii together to physical inches for drawing.
+        const circles = children.map(child => ({...child, r: child.diameter})).sort((a, b) => b.r - a.r);
+        packer.packSiblings(circles);
+        const enclosure = packer.packEnclose(circles);
+        return {
+            fits: enclosure.r <= innerDiameter,
+            lumenRadius: innerDiameter / 2,
+            enclosingRadius: enclosure.r / 2,
+            circles: circles.map(({id, basis, r, x, y}) => ({
+                id, basis, radius: r / 2, x: (x - enclosure.x) / 2, y: (y - enclosure.y) / 2
+            }))
+        };
+    }
+
     function canCompareLumen(device) {
         return lumenTypes.has(String(device?.type || "").trim().toLowerCase());
     }
@@ -166,5 +195,5 @@
     }
 
     return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
-        listedIncompatibility, dmsoStatus, aneurysmInputIssue, canCompareLumen, rankOpenLumens};
+        listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens};
 }));

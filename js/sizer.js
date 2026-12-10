@@ -63,26 +63,6 @@
         return version;
     }
 
-    function check_multi_device(parent_od, children) {
-        var it_fits = false;
-        if (children.length > 0) {
-            var child_array = JSON.parse(JSON.stringify(children));
-
-            for (var n = 0; n < child_array.length; n++) {
-                child_array[n].r = child_array[n].r;
-            }
-            child_array.sort((a, b) => b.r - a.r);
-            d3.packSiblings(child_array);
-
-            var needed_parent = d3.packEnclose(child_array);
-
-            if (needed_parent.r <= parent_od) it_fits = true;
-        }
-
-        return it_fits;
-    }
-
-
     function check_compatibility(parent, child) {
         const issues = [];
         const unknown = [];
@@ -291,144 +271,85 @@
             },
 
 
-drawDiagram: function() {
-  const svg = document.getElementById("diagram");
-  const g = svg.querySelector("g");
-  // Clear previous drawing
-  while (g.firstChild) {
-    g.removeChild(g.firstChild);
-  }
+            drawDiagram: function(diagram) {
+                const svg = document.getElementById("diagram");
+                const group = svg.querySelector("g");
+                group.replaceChildren();
 
-  // Ensure SVG has non-zero dimensions
-  let svgWidth = parseFloat(svg.getAttribute("width"));
-  let svgHeight = parseFloat(svg.getAttribute("height"));
-  if (!svgWidth || svgWidth <= 0 || !svgHeight || svgHeight <= 0) {
-    svgWidth = 250;
-    svgHeight = 250;
-    svg.setAttribute("width", svgWidth);
-    svg.setAttribute("height", svgHeight);
-  }
+                const circles = [];
+                const drawn = new Set();
+                let nextLeft = 0;
+                const classes = {
+                    "outer-diameter": "diagram-device",
+                    "catheter-profile": "diagram-device",
+                    "delivery-clearance": "diagram-clearance"
+                };
+                const labels = {
+                    "outer-diameter": "recorded outer diameter",
+                    "catheter-profile": "catheter profile used for fit",
+                    "delivery-clearance": "delivery clearance used for fit, not shaft diameter"
+                };
 
-  // Get top-level device nodes
-  const root = tree.getElementById("root");
-  if (!root) return;
-  const topDevices = [];
-  Array.from(root.childNodes).forEach(child => {
-    if (child.nodeType === 1 && child.tagName.toLowerCase() === "device") {
-      topDevices.push(child);
-    }
-  });
+                const place = (id, x, y, radius, basis, assembly) => {
+                    const device = diagram.devices.get(id);
+                    if (!device || !NeuroToolChecks.isDiameter(radius)) return;
+                    drawn.add(id);
+                    assembly.push({id, x, y, radius, kind: "footprint", basis, style: classes[basis],
+                        title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
-  // Find the maximum outer diameter among top devices
-  let maxOuter = 0;
-  topDevices.forEach(device => {
-    const dataStr = device.getAttribute("data");
-    if (dataStr) {
-      try {
-        const deviceData = JSON.parse(dataStr);
-        const od = parseFloat(deviceData.maxod) || 0;
-        if (od > maxOuter) maxOuter = od;
-      } catch (e) { }
-    }
-  });
-  if (maxOuter <= 0) maxOuter = 1; // Fallback
+                    const packing = diagram.packings.get(id);
+                    if (packing) {
+                        const state = packing.fits ? "fit" : "overflow";
+                        assembly.push({id, x, y, radius: packing.lumenRadius, kind: "lumen", state,
+                            style: packing.fits ? "diagram-lumen" : "diagram-overflow",
+                            title: `${device.name} - inner lumen ${(2 * packing.lumenRadius).toFixed(4)} in${packing.fits ? "" : " (packing exceeds this lumen)"}`});
+                        for (const child of packing.circles) {
+                            place(child.id, x + child.x, y + child.y, child.radius, child.basis, assembly);
+                        }
+                    }
+                };
 
-  // Define your desired stroke width
-  const strokeWidth = 1; // Adjust as needed
+                for (const id of diagram.roots) {
+                    const device = diagram.devices.get(id);
+                    const assembly = [];
+                    place(id, 0, 0, device.maxod / 2, "outer-diameter", assembly);
+                    if (!assembly.length) continue;
+                    const left = Math.min(...assembly.map(circle => circle.x - circle.radius));
+                    const right = Math.max(...assembly.map(circle => circle.x + circle.radius));
+                    const offset = nextLeft - left;
+                    for (const circle of assembly) circles.push({...circle, x: circle.x + offset});
+                    nextLeft += (right - left) * 1.18;
+                }
 
-  // Center coordinates for the SVG
-  const cx = svgWidth / 2 - 50;
-  const cy = svgHeight / 2 - 50;
+                document.getElementById("diagram-missing").hidden = drawn.size === diagram.devices.size;
+                svg.toggleAttribute("hidden", !circles.length);
+                if (!circles.length) return;
+                const left = Math.min(...circles.map(circle => circle.x - circle.radius));
+                const right = Math.max(...circles.map(circle => circle.x + circle.radius));
+                const top = Math.min(...circles.map(circle => circle.y - circle.radius));
+                const bottom = Math.max(...circles.map(circle => circle.y + circle.radius));
+                const padding = Math.max(right - left, bottom - top) * 0.08;
+                svg.setAttribute("viewBox", [left - padding, top - padding, right - left + 2 * padding,
+                    bottom - top + 2 * padding].join(" "));
 
-  // Compute available radius by subtracting half the stroke width
-  // so the circle (including its stroke) is not clipped.
-  const availableRadius = Math.min(cx, cy) - strokeWidth / 2;
-
-  // Scale factor such that the largest circle (outer diameter) fits exactly
-  const scale = availableRadius / (maxOuter / 2);
-
-  // Recursive function to draw each device node
-  function drawDevice(deviceNode, cx, cy) {
-    const dataStr = deviceNode.getAttribute("data");
-    if (!dataStr) return;
-    let deviceData;
-    try {
-      deviceData = JSON.parse(dataStr);
-    } catch (e) {
-      return;
-    }
-    // Calculate circle radius from the device's outer diameter
-    const outerDiameter = parseFloat(deviceData.maxod) || 0;
-    const r = (outerDiameter / 2) * scale;
-
-    // Create and append the circle
-    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    circle.setAttribute("cx", cx);
-    circle.setAttribute("cy", cy);
-    circle.setAttribute("r", r);
-    circle.setAttribute("fill", "none");
-    circle.setAttribute("stroke", "black");
-    circle.setAttribute("stroke-width", strokeWidth);
-    g.appendChild(circle);
-
-    // Compute inner available radius using minid (or fallback to outerDiameter)
-    let innerDiameter = parseFloat(deviceData.minid);
-    if (!innerDiameter || innerDiameter <= 0) {
-      innerDiameter = outerDiameter;
-    }
-    const innerR = (innerDiameter / 2) * scale;
-
-    // Get child device nodes
-    const children = [];
-    Array.from(deviceNode.childNodes).forEach(child => {
-      if (child.nodeType === 1 && child.tagName.toLowerCase() === "device") {
-        children.push(child);
-      }
-    });
-    if (children.length === 0) return;
-
-    // If one child, center it; if multiple, arrange them evenly
-    if (children.length === 1) {
-      drawDevice(children[0], cx, cy);
-    } else {
-      // Compute child radii to find maximum radius for offset calculation
-      const childRadii = children.map(child => {
-        try {
-          const childData = JSON.parse(child.getAttribute("data"));
-          const childOd = childData.recommendedParentId ? parseFloat(childData.recommendedParentId) : parseFloat(childData.maxod);
-          return (childOd / 2) * scale;
-        } catch(e) {
-          return 0;
-        }
-      });
-      const maxChildR = Math.max(...childRadii);
-      // Calculate offset so children fit within the parent's inner circle
-      const offset = Math.max(0, innerR - maxChildR);
-      const angleStep = 2 * Math.PI / children.length;
-      children.forEach((child, i) => {
-        const angle = i * angleStep;
-        const childCx = cx + offset * Math.cos(angle);
-        const childCy = cy + offset * Math.sin(angle);
-        drawDevice(child, childCx, childCy);
-      });
-    }
-  }
-
-  // Draw the diagram: if a single top-level device, center it;
-  // if multiple, arrange them around the center.
-  if (topDevices.length === 1) {
-    drawDevice(topDevices[0], cx, cy);
-  } else {
-    const angleStep = 2 * Math.PI / topDevices.length;
-    const offset = Math.min(cx, cy) / 2;
-    topDevices.forEach((device, i) => {
-      const deviceCx = cx + offset * Math.cos(i * angleStep);
-      const deviceCy = cy + offset * Math.sin(i * angleStep);
-      drawDevice(device, deviceCx, deviceCy);
-    });
-  }
-     },
-
+                const ns = "http://www.w3.org/2000/svg";
+                for (const item of circles) {
+                    const circle = document.createElementNS(ns, "circle");
+                    circle.setAttribute("cx", item.x);
+                    circle.setAttribute("cy", item.y);
+                    circle.setAttribute("r", item.radius);
+                    circle.setAttribute("class", item.style);
+                    circle.setAttribute("vector-effect", "non-scaling-stroke");
+                    circle.setAttribute("data-device-id", item.id);
+                    circle.setAttribute("data-kind", item.kind);
+                    if (item.basis) circle.setAttribute("data-basis", item.basis);
+                    if (item.state) circle.setAttribute("data-state", item.state);
+                    const title = document.createElementNS(ns, "title");
+                    title.textContent = item.title;
+                    circle.appendChild(title);
+                    group.appendChild(circle);
+                }
+            },
 
             updateInfo: function(deviceInfo) {
                 this.infoModal.device = deviceInfo ? {...deviceInfo, type: deviceInfo.type.toLowerCase()} : {name: "", type: "", manufacturer: ""};
@@ -741,6 +662,7 @@ drawDiagram: function() {
                     pairs: 0,
                     sizes: "",
                     openLumens: [],
+                    diagram: {roots: [], devices: new Map(), packings: new Map()},
                     stent_used: false,   // true for stent or intrasaccular
                     stent_note: ""
                 };
@@ -775,6 +697,10 @@ drawDiagram: function() {
                 x.forEach(parent => {
                     var parent_data = "";
                     if (parent.getAttribute("data") != "") parent_data = JSON.parse(parent.getAttribute("data"));
+                    if (parent_data) {
+                        summary.diagram.devices.set(parent.id, parent_data);
+                        if (parent.parentNode?.id === "root") summary.diagram.roots.push(parent.id);
+                    }
 
                     // Only flag a truly top-level advisory device (no container)
                     if (parent_data && isAdvisoryType(parent_data.type)
@@ -805,14 +731,13 @@ drawDiagram: function() {
                         var child_str = "";
                         const compatibilityIssues = [];
                         let missingDiameter = false;
-                        const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
+                        const {isDiameter, fitFootprint, packFit} = NeuroToolChecks;
 
                         const parentNameNorm = normaliseName(parent_data.name);
 
                         children.forEach(child => {
                             if (child.getAttribute("data") != "") {
 
-                                var child_od = 0;
                                 const child_data = JSON.parse(child.getAttribute("data"));
                                 shaftChildren.push(child_data);
 
@@ -824,13 +749,9 @@ drawDiagram: function() {
                                     if (!parentListed) summary.stent_used = true;
                                 }
 
-                                if (child_data.recommendedParentId != null) {
-                                    child_od = child_data.recommendedParentId - 0.0001;
-                                } else {
-                                    child_od = (child_data.maxod_cat !== undefined) ? child_data.maxod_cat : child_data.maxod;
-                                }
-                                if (!isDiameter(child_od)) missingDiameter = true;
-                                child_list.push({ name: child_data.name, r: child_od });
+                                const footprint = fitFootprint(child_data);
+                                if (!isDiameter(footprint.diameter)) missingDiameter = true;
+                                child_list.push({id: child.id, name: child_data.name, ...footprint});
                                 summary.pairs++;
 
                                 const length = NeuroToolChecks.compareLengths(parent_data.length, child_data.length);
@@ -866,8 +787,9 @@ drawDiagram: function() {
                             summary.sizes += `<p>Diameter could not be assessed for the devices inside ${escapeResultText(parent_data.name)}.</p>`;
                         }
                         summary.sizes += detailText;
-                        const diameterFails = !missingDiameter && !check_multi_device(parent_data.minid, child_list);
-                        if (diameterFails) {
+                        const packing = missingDiameter ? null : packFit(parent_data.minid, child_list, d3);
+                        if (packing) summary.diagram.packings.set(parent.id, packing);
+                        if (packing && !packing.fits) {
                             summary.blocked = true;
 
                             switch (child_list.length) {
@@ -896,7 +818,7 @@ drawDiagram: function() {
                 });
 
                 summary.openLumens = NeuroToolChecks.rankOpenLumens(summary, lumens, (innerDiameter, shaftDiameters) =>
-                    check_multi_device(innerDiameter, shaftDiameters.map(r => ({r})))
+                    NeuroToolChecks.packFit(innerDiameter, shaftDiameters.map(diameter => ({diameter})), d3)?.fits === true
                 );
 
                 // Add advisory only if needed
@@ -944,7 +866,7 @@ drawDiagram: function() {
                 document.getElementById("result").innerHTML = result_text;
                 const rootData = tree.getElementById("device0")?.getAttribute("data");
                 this.updateInfo(rootData ? JSON.parse(rootData) : null);
-                this.drawDiagram();
+                this.drawDiagram(result.diagram);
             },
 
 

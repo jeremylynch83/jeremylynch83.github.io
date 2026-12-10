@@ -179,3 +179,52 @@ test('estimating an open lumen requires a passed assembly and a comparable, phys
     assert.deepEqual(rankOpenLumens(pass, unusable, acceptsPacking), []);
     assert.deepEqual(rankOpenLumens(pass, [available], () => false), []);
 });
+
+const {fitFootprint, packFit} = require('../js/neurotool-checks.js');
+const d3 = require('../js/d3-hierarchy.min.js');
+
+test('fit footprints use the same diameter rules and expose their basis for drawing', () => {
+    assert.deepEqual(fitFootprint({maxod:0.035}), {diameter:0.035, basis:'outer-diameter'});
+    assert.deepEqual(fitFootprint({maxod:0.0354, maxod_cat:0.0349}), {diameter:0.0349, basis:'catheter-profile'});
+    assert.deepEqual(fitFootprint({maxod:0.035, maxod_cat:0.04, recommendedParentId:0.05}),
+        {diameter:0.05-0.0001, basis:'delivery-clearance'});
+    assert.equal(packFit(0.08, [{diameter:0}], d3), null);
+    assert.equal(packFit(null, [{diameter:0.045}], d3), null);
+});
+
+test('the D3 layout preserves unequal footprints and centres the smallest enclosing circle on the lumen', () => {
+    const children = [
+        {id:'small', diameter:0.03, basis:'outer-diameter'},
+        {id:'large', diameter:0.05, basis:'catheter-profile'}
+    ];
+    const result = packFit(0.085, children, d3);
+    assert.equal(result.fits, true);
+    assert.equal(result.lumenRadius, 0.085/2);
+    const [large, small] = result.circles;
+    assert.equal(large.id, 'large');
+    assert.equal(large.basis, 'catheter-profile');
+    assert.equal(large.radius, 0.025);
+    assert.equal(small.radius, 0.015);
+    assert.ok(Math.abs(Math.hypot(large.x-small.x, large.y-small.y) - 0.04) < 1e-12);
+    for (const circle of result.circles) {
+        assert.ok(Math.hypot(circle.x, circle.y) + circle.radius <= result.lumenRadius + 1e-12);
+    }
+
+    const failed = packFit(0.075, children, d3);
+    assert.equal(failed.fits, false);
+    assert.deepEqual(failed.circles, result.circles);
+    assert.ok(failed.enclosingRadius > failed.lumenRadius);
+});
+
+test('D3 packing retains the existing diameter verdict and coordinates for three or more unequal devices', () => {
+    const sizes = [0.022, 0.043, 0.051, 0.017];
+    const children = sizes.map((diameter,index)=>({id:String(index),diameter,basis:'outer-diameter'}));
+    const legacy = sizes.map((r,index)=>({id:String(index),r})).sort((a,b)=>b.r-a.r);
+    d3.packSiblings(legacy);
+    const enclosing = d3.packEnclose(legacy);
+    const result = packFit(enclosing.r, children, d3);
+    assert.equal(result.fits,true);
+    assert.equal(packFit(enclosing.r - 1e-8, children, d3).fits,false);
+    assert.deepEqual(result.circles.map(({id,x,y,radius})=>[id,x,y,radius]),
+        legacy.map(({id,x,y,r})=>[id,(x-enclosing.x)/2,(y-enclosing.y)/2,r/2]));
+});

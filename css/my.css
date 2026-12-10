@@ -148,3 +148,13 @@ circle {
 
 /* Hide Vue-only markup until the deferred sizer has mounted. */
 #app [v-cloak] { display: none; }
+
+/* The sizing diagram uses one scale for the calculated cross-section. */
+.fit-diagram { margin-top: 1rem; }
+#diagram { display: block; max-width: 100%; height: auto; margin-bottom: .5rem; }
+#diagram[hidden], #diagram-missing[hidden] { display: none; }
+#diagram circle { fill: none; opacity: 1; stroke-width: 1.4; }
+#diagram .diagram-device { stroke: #183c50; }
+#diagram .diagram-clearance { stroke: #865d00; stroke-dasharray: 5 3; }
+#diagram .diagram-lumen { stroke: #2468a0; stroke-dasharray: 2 2; }
+#diagram .diagram-overflow { stroke: #a02424; stroke-width: 2.2; }

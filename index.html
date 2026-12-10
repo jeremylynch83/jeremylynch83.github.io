@@ -166,14 +166,16 @@
                 <b-button size="sm" href="/">
                     Reset
                 </b-button>
-                <p></p>
-
-
-		                <svg id="diagram" width=0 height=0 >
-				    <g transform="translate(50,50)"></g>
-				</svg>
-
-                <p></p>
+                <figure class="fit-diagram">
+                    <svg id="diagram" width="280" height="280" role="img" aria-labelledby="diagram-title" aria-describedby="diagram-key">
+                        <title id="diagram-title">Device cross-section from the diameter fit check</title>
+                        <g></g>
+                    </svg>
+                    <figcaption id="diagram-key" class="small">
+                        The diagram shows the diameter check only. Dark outlines are device profiles used for the fit check. Dashed amber outlines show delivery clearance, not shaft diameter. Blue rings show inner lumens. A red ring marks a lumen the packing exceeds.
+                    </figcaption>
+                    <p id="diagram-missing" class="small" hidden>Some devices are omitted because the fit check could not calculate their positions from the available diameters.</p>
+                </figure>
 
                 <div id="more"></div>
                 <div id="paper"></div>
