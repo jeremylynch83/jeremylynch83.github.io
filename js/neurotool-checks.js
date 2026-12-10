@@ -128,6 +128,43 @@
         return "";
     }
 
+    const lumenTypes = new Set(["catheter", "guide catheter", "intermediate catheter",
+        "angiographic catheter", "select catheter", "sheath", "long sheath"]);
+    const shaftTypes = new Set([...lumenTypes, "microcatheter", "wire"]);
+    const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
+    const mmPerInch = 25.4;
+
+    function canCompareLumen(device) {
+        return lumenTypes.has(String(device?.type || "").trim().toLowerCase());
+    }
+
+    function recordedShaftDiameter(device) {
+        if (!shaftTypes.has(String(device?.type || "").trim().toLowerCase())) return null;
+        const measured = [device.maxod, device.maxod_cat].filter(isDiameter);
+        // A minimum delivery-lumen requirement is not a physical shaft diameter.
+        return measured.length ? Math.max(...measured) : null;
+    }
+
+    function rankOpenLumens(summary, lumens, canPack) {
+        if (fitStatus(summary) !== "pass") return [];
+        return lumens.flatMap(({device, containerName, children}) => {
+            if (!canCompareLumen(device) || !isDiameter(device.minid)) return [];
+            const shaftDiameters = children.map(recordedShaftDiameter);
+            if (shaftDiameters.some(diameter => diameter === null)) return [];
+            if (shaftDiameters.length && !canPack(device.minid, shaftDiameters)) return [];
+            const idSquared = device.minid ** 2;
+            const occupied = shaftDiameters.reduce((total, diameter) => total + diameter ** 2, 0);
+            const available = idSquared - occupied;
+            if (available <= 0) return [];
+            return [{
+                name: device.name,
+                containerName,
+                areaMm2: Math.PI / 4 * mmPerInch ** 2 * available,
+                openFraction: available / idSquared
+            }];
+        }).sort((a, b) => b.areaMm2 - a.areaMm2);
+    }
+
     return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
-        listedIncompatibility, dmsoStatus, aneurysmInputIssue};
+        listedIncompatibility, dmsoStatus, aneurysmInputIssue, canCompareLumen, rankOpenLumens};
 }));

@@ -740,6 +740,7 @@ drawDiagram: function() {
                     incomplete: false,
                     pairs: 0,
                     sizes: "",
+                    openLumens: [],
                     stent_used: false,   // true for stent or intrasaccular
                     stent_note: ""
                 };
@@ -768,7 +769,8 @@ drawDiagram: function() {
                     return lt === "stent" || lt.startsWith("intrasaccular");
                 }
 
-                // Calculate fitting
+                // Calculate fitting and collect lumen geometry for the comparison.
+                const lumens = [];
                 var x = tree.querySelectorAll("device");
                 x.forEach(parent => {
                     var parent_data = "";
@@ -782,7 +784,16 @@ drawDiagram: function() {
 
                     if (parent_data.minid_empirical !== undefined) {
                         parent_data.minid = parent_data.minid_empirical;
-                        console.log("I have changed it");
+                    }
+
+                    const shaftChildren = [];
+                    if (NeuroToolChecks.canCompareLumen(parent_data)) {
+                        const containerData = parent.parentNode?.getAttribute("data");
+                        lumens.push({
+                            device: parent_data,
+                            containerName: containerData ? JSON.parse(containerData).name : null,
+                            children: shaftChildren
+                        });
                     }
 
                     if (parent.hasChildNodes() && !parent_data) summary.incomplete = true;
@@ -803,6 +814,7 @@ drawDiagram: function() {
 
                                 var child_od = 0;
                                 const child_data = JSON.parse(child.getAttribute("data"));
+                                shaftChildren.push(child_data);
 
                                 // Advisory logic for stent or intrasaccular devices
                                 if (child_data && isAdvisoryType(child_data.type)) {
@@ -883,6 +895,10 @@ drawDiagram: function() {
                     }
                 });
 
+                summary.openLumens = NeuroToolChecks.rankOpenLumens(summary, lumens, (innerDiameter, shaftDiameters) =>
+                    check_multi_device(innerDiameter, shaftDiameters.map(r => ({r})))
+                );
+
                 // Add advisory only if needed
                 if (summary.stent_used) {
                     summary.stent_note = "Note: A stent or intrasaccular device is included. Whilst it may fit in the device, check the manufacturer’s Instructions for Use to confirm it can be reliably deployed.";
@@ -910,6 +926,19 @@ drawDiagram: function() {
 
                 if (result.stent_note) {
                     result_text += "<p style=\"font-size: medium; color:#8a6d3b\">" + result.stent_note + "</p>";
+                }
+
+                if (result.openLumens.length) {
+                    const entries = result.openLumens.map(({name, containerName, areaMm2, openFraction}) => {
+                        const position = containerName ? " (inside " + escapeResultText(containerName) + ")" : "";
+                        const area = areaMm2 < 0.01 ? "&lt;0.01" : areaMm2.toFixed(2);
+                        return `<li>${escapeResultText(name)}${position} <strong>${area} mm²</strong> (${Math.round(openFraction * 100)}% of the recorded lumen area)</li>`;
+                    }).join("");
+                    result_text += '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
+                        '<h3 id="angiography-planning-title" class="h5">Angiography planning</h3>' +
+                        '<p>Comparable catheters and sheaths, ranked by estimated open lumen area.</p>' +
+                        `<ol>${entries}</ol>` +
+                        '<p class="small">Geometry only. This comparison does not predict contrast flow, injection pressure or suitability for angiography. Check the manufacturer’s Instructions for Use for the exact setup.</p></section>';
                 }
 
                 document.getElementById("result").innerHTML = result_text;

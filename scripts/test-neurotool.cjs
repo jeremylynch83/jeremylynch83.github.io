@@ -129,3 +129,53 @@ test('a fully answered UIATS form still calculates', () => {
     set(input);
     assert.match(calculate().UIATS, /intervention \d+ vs non-intervention \d+/);
 });
+
+const {rankOpenLumens} = require('../js/neurotool-checks.js');
+const mm2Factor = Math.PI / 4 * 25.4 ** 2;
+const pass = {pairs: 1};
+const acceptsPacking = () => true;
+const lumen = (name, minid, children, containerName = null, type = 'Catheter') => ({
+    device: {name, type, minid}, containerName, children
+});
+
+test('open area subtracts individual areas, uses recorded shaft OD and does not use delivery clearance', () => {
+    const children = [
+        {type: 'Catheter', maxod: 0.04, maxod_cat: 0.042, recommendedParentId: 0.05},
+        {type: 'Wire', maxod: 0.02}
+    ];
+    const [entry] = rankOpenLumens(pass, [lumen('Outer', 0.08, children)], (id, ods) => {
+        assert.equal(id, 0.08);
+        assert.deepEqual(ods, [0.042, 0.02]);
+        return true;
+    });
+    const expected = mm2Factor * (0.08 ** 2 - 0.042 ** 2 - 0.02 ** 2);
+    assert.ok(Math.abs(entry.areaMm2 - expected) < 1e-12);
+    assert.ok(Math.abs(entry.openFraction - (0.08 ** 2 - 0.042 ** 2 - 0.02 ** 2) / 0.08 ** 2) < 1e-12);
+});
+
+test('nested lumens rank independently by area and do not double-count a nested wire', () => {
+    const rows = [
+        lumen('Outer', 0.08, [{type:'Catheter', maxod: 0.072}]),
+        lumen('Inner', 0.068, [{type:'Wire', maxod: 0.02}], 'Outer')
+    ];
+    const result = rankOpenLumens(pass, rows, acceptsPacking);
+    assert.deepEqual(result.map(x => x.name), ['Inner', 'Outer']);
+    assert.equal(result[0].containerName, 'Outer');
+    assert.ok(Math.abs(result[1].areaMm2 - mm2Factor * (0.08 ** 2 - 0.072 ** 2)) < 1e-12);
+});
+
+test('estimating an open lumen requires a passed assembly and a comparable, physically packable lumen', () => {
+    const available = lumen('Outer', 0.08, [{type:'Wire', maxod:0.02}]);
+    for (const summary of [{blocked:true, pairs:1}, {missing:true, pairs:1},
+        {conditional:true, pairs:1}, {incomplete:true, pairs:1}, {pairs:0}]) {
+        assert.deepEqual(rankOpenLumens(summary, [available], acceptsPacking), []);
+    }
+    const unusable = [
+        lumen('No ID', 0, []), lumen('No shaft OD', 0.08, [{type:'Wire', recommendedParentId:0.03}]),
+        lumen('Deployment diameter', 0.08, [{type:'Stent', maxod:0.02}]),
+        lumen('Unranked type', 0.08, [], null, 'Microcatheter'),
+        lumen('No space', 0.08, [{type:'Wire', maxod:0.08}])
+    ];
+    assert.deepEqual(rankOpenLumens(pass, unusable, acceptsPacking), []);
+    assert.deepEqual(rankOpenLumens(pass, [available], () => false), []);
+});
