@@ -281,25 +281,23 @@
                 const circles = [];
                 const drawn = new Set();
                 let nextLeft = 0;
-                const classes = {
-                    "outer-diameter": "diagram-device",
-                    "catheter-profile": "diagram-device",
-                    "delivery-clearance": "diagram-clearance"
-                };
                 const labels = {
                     "outer-diameter": "recorded outer diameter",
                     "catheter-profile": "catheter profile used for fit",
-                    "delivery-clearance": "delivery clearance used for fit, not shaft diameter"
+                    "recorded-shaft": "recorded shaft diameter"
                 };
 
-                const place = (id, x, y, radius, basis, assembly) => {
+                const place = (id, x, y, fitRadius, fitBasis, assembly) => {
                     const device = diagram.devices.get(id);
-                    if (!device || !NeuroToolChecks.isDiameter(radius)) return;
+                    if (!device || !NeuroToolChecks.isDiameter(fitRadius)) return;
+                    const profile = NeuroToolChecks.diagramProfile(device, fitRadius, fitBasis);
+                    const radius = profile.outerRadius;
+                    if (radius === null) return;
+                    const basis = fitBasis === "delivery-clearance" ? "recorded-shaft" : fitBasis;
                     drawn.add(id);
                     const packing = diagram.packings.get(id);
-                    const profile = NeuroToolChecks.diagramProfile(device, radius, basis);
                     const notes = packing && !packing.fits ? [...profile.notes, "Packing too wide"] : profile.notes;
-                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, profile, notes, style: classes[basis],
+                    assembly.push({id, name: device.name, x, y, radius, kind: "footprint", basis, profile, notes, style: "diagram-device",
                         title: `${device.name} - ${labels[basis]} ${(2 * radius).toFixed(4)} in`});
 
                     if (packing) {
@@ -350,21 +348,11 @@
                         wall.setAttribute("data-device-id", item.id);
                         group.appendChild(wall);
                     }
-                    const sameWireRadius = item.profile?.wire && item.profile.outerRadius === item.radius;
-                    if (item.profile?.wire && !sameWireRadius) {
-                        const shaft = document.createElementNS(ns, "circle");
-                        shaft.setAttribute("cx", item.x);
-                        shaft.setAttribute("cy", item.y);
-                        shaft.setAttribute("r", item.profile.outerRadius);
-                        shaft.setAttribute("class", "diagram-device diagram-wire");
-                        shaft.setAttribute("vector-effect", "non-scaling-stroke");
-                        group.appendChild(shaft);
-                    }
                     const circle = document.createElementNS(ns, "circle");
                     circle.setAttribute("cx", item.x);
                     circle.setAttribute("cy", item.y);
                     circle.setAttribute("r", item.radius);
-                    circle.setAttribute("class", item.style + (sameWireRadius ? " diagram-wire" : ""));
+                    circle.setAttribute("class", item.style + (item.profile?.wire ? " diagram-wire" : ""));
                     circle.setAttribute("vector-effect", "non-scaling-stroke");
                     circle.setAttribute("data-device-id", item.id);
                     circle.setAttribute("data-kind", item.kind);
@@ -915,7 +903,7 @@
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
-                    pass: ["", "The recorded dimensions pass the fit check."]
+                    pass: ["", "Everything fits ok."]
                 };
                 const [badge, label] = labels[status];
                 document.getElementById("fit-card").dataset.status = status;

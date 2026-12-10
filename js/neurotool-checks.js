@@ -255,8 +255,8 @@
     function diagramProfile(device, footprintRadius, basis) {
         const type = String(device?.type || "").trim().toLowerCase();
         const clearance = basis === "delivery-clearance";
-        // A delivery requirement is not a shaft. Only fill a separately recorded
-        // profile if it fits within the solver's displayed footprint.
+        // Keep the solver coordinates, but never draw a delivery requirement
+        // as if it were a physical shaft.
         const outerRadius = clearance ? recordedShaftDiameter(device) / 2 : footprintRadius;
         const validOutline = isDiameter(outerRadius) && outerRadius <= footprintRadius;
         const innerRadius = isDiameter(device.minid) ? device.minid / 2 : null;
@@ -266,10 +266,7 @@
             innerRadius,
             wall: catheter && validOutline && innerRadius !== null && innerRadius < outerRadius,
             wire: type === "wire" && validOutline,
-            notes: [
-                ...(clearance ? ["Delivery clearance"] : []),
-                ...(catheter && innerRadius === null ? ["Lumen not recorded"] : [])
-            ]
+            notes: catheter && innerRadius === null ? ["Lumen not recorded"] : []
         };
     }
 
