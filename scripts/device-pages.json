@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "excelsior": ["Stryker Excelsior instructions for use, Japan", "https://www.stryker.com/content/dam/stryker/ja/ja/neurotechnology/neurovascular/dfu/03_Excelsior%20SL-10%20Microcatheter_1.pdf#page=2"],
+    "echelon": ["Medtronic Echelon microcatheter brochure", "https://www.linnc.com/content/download/125102/2591571/version/1/file/Echelon%2BBrochure.pdf#page=2"],
+    "phenom": ["Medtronic Phenom ordering information", "https://www.medtronic.com/en-gb/healthcare-professionals/products/neurological/neurovascular/catheters/micro-catheters/phenom-catheter.html"],
+    "headway": ["MicroVention Headway instructions for use", "https://assets.ctfassets.net/ka7vsj9fzri4/2UmANaKzHoZ9OtqN4Y4cnx/e06483d028e4ada69268b28130bb262e/Headway_Wedge_IFU100305X2.pdf"],
+    "penumbra": ["Penumbra neurovascular catheter specifications", "https://www.penumbrainc.com/pdf/penumbra-system-catheter-portfolio-wall-chart-17788/"]
+  },
+  "devices": [
+    {"record":"Excelsior SL 10","slug":"stryker-excelsior-sl-10","name":"Stryker Excelsior SL-10","group":"Microcatheters","type":"microcatheter","source":"excelsior","verified":{"minid":0.0165,"length":"150"},"length_label":"Working length"},
+    {"record":"Excelsior 1018","slug":"stryker-excelsior-1018","name":"Stryker Excelsior 1018","group":"Microcatheters","type":"microcatheter","source":"excelsior","verified":{"minid":0.019,"length":"150"},"length_label":"Working length"},
+    {"record":"Echelon 10","slug":"medtronic-echelon-10","name":"Medtronic Echelon 10","group":"Microcatheters","type":"microcatheter","source":"echelon","verified":{"minid":0.017,"length":"150"},"length_label":"Usable length"},
+    {"record":"Echelon 14","slug":"medtronic-echelon-14","name":"Medtronic Echelon 14","group":"Microcatheters","type":"microcatheter","source":"echelon","verified":{"minid":0.017,"length":"150"},"length_label":"Usable length"},
+    {"record":"Phenom 021","slug":"medtronic-phenom-21","name":"Medtronic Phenom 21","group":"Microcatheters","type":"microcatheter","source":"phenom","verified":{"minid":0.021,"length":"150 / 160"},"length_label":"Working length"},
+    {"record":"Phenom 027","slug":"medtronic-phenom-27","name":"Medtronic Phenom 27","group":"Microcatheters","type":"microcatheter","source":"phenom","verified":{"minid":0.027,"length":"150"},"length_label":"Working length"},
+    {"record":"Headway-17","slug":"microvention-headway-17","name":"MicroVention Headway 17","group":"Microcatheters","type":"microcatheter","source":"headway","verified":{"minid":0.017,"length":"150"},"length_label":"Working length"},
+    {"record":"Headway-21","slug":"microvention-headway-21","name":"MicroVention Headway 21","group":"Microcatheters","type":"microcatheter","source":"headway","verified":{"minid":0.021,"length":"150"},"length_label":"Working length"},
+    {"record":"Headway-27","slug":"microvention-headway-27","name":"MicroVention Headway 27","group":"Microcatheters","type":"microcatheter","source":"headway","verified":{"minid":0.027,"length":"150"},"length_label":"Working length"},
+    {"record":"Velocity","slug":"penumbra-velocity","name":"Penumbra Velocity","group":"Microcatheters","type":"delivery microcatheter","source":"penumbra","verified":{"minid":0.025,"maxod":0.0387,"length":"160"},"od_label":"Proximal outer diameter","length_label":"Overall length"},
+    {"record":"Neuron Max 088","slug":"penumbra-neuron-max-088","name":"Penumbra Neuron MAX 088","group":"Access catheters and guide sheaths","type":"guide sheath","source":"penumbra","verified":{"minid":0.088,"maxod":0.112,"length":"80 / 90"}},
+    {"record":"Benchmark BMX 81","slug":"penumbra-benchmark-bmx81","name":"Penumbra BENCHMARK BMX81","group":"Access catheters and guide sheaths","type":"access catheter","source":"penumbra","verified":{"minid":0.081,"maxod":0.097,"length":"95 / 105 / 115"}},
+    {"record":"BMX 96","slug":"penumbra-benchmark-bmx96","name":"Penumbra BENCHMARK BMX96","group":"Access catheters and guide sheaths","type":"guide sheath","source":"penumbra","verified":{"minid":0.096,"maxod":0.109,"length":"80 / 90 / 100"}},
+    {"record":"RED 43 Reperfusion","slug":"penumbra-red-43","name":"Penumbra RED 43","group":"Reperfusion catheters","type":"reperfusion catheter","source":"penumbra","verified":{"minid":0.043,"maxod":0.06,"length":"160 /138"},"length_label":"Overall length"},
+    {"record":"RED 62 Reperfusion","slug":"penumbra-red-62","name":"Penumbra RED 62","group":"Reperfusion catheters","type":"reperfusion catheter","source":"penumbra","verified":{"minid":0.062,"maxod":0.076,"length":138},"length_label":"Overall length"},
+    {"record":"RED 68 Reperfusion","slug":"penumbra-red-68","name":"Penumbra RED 68","group":"Reperfusion catheters","type":"reperfusion catheter","source":"penumbra","verified":{"minid":0.068,"maxod":0.084,"length":132},"length_label":"Overall length"},
+    {"record":"RED 72 Reperfusion","slug":"penumbra-red-72","name":"Penumbra RED 72","group":"Reperfusion catheters","type":"reperfusion catheter","source":"penumbra","verified":{"minid":0.072,"maxod":0.085,"length":132},"length_label":"Overall length"}
+  ]
+}

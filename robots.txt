@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://www.neurotool.org/sitemap.xml
-
+Sitemap: https://www.neurotool.org/sitemap.xml
