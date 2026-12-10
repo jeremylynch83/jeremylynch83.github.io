@@ -33,6 +33,22 @@ test('the compact catalogue preserves every fit field and recovers every origina
     assert.doesNotMatch(read('index.html'), /src="deviceList\.js"/);
 });
 
+test('the sizer registers its BootstrapVue controls and leaves the calculator bundle unchanged', () => {
+    const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
+    const page = read('index.html');
+    const entry = read('scripts/bootstrap-vue-sizer/entry.mjs');
+    assert.match(page, /src="js\/bootstrap-vue-sizer\.min\.js"/);
+    assert.doesNotMatch(page, /src="js\/bootstrap-vue\.min\.js"/);
+    assert.match(read('calc.html'), /src="js\/bootstrap-vue\.min\.js"/);
+    for (const tag of new Set(Array.from(page.matchAll(/<(b-[a-z][\w-]*)\b/g), m => m[1]))) {
+        if (tag === 'b-modal') assert.match(entry, /Vue\.use\(ModalPlugin\)/);
+        else assert.ok(entry.includes(`"${tag}":`), `Missing ${tag} in the sizer bundle`);
+    }
+    assert.doesNotMatch(page, /<script[^>]*src=["'][^"']*googletagmanager/);
+    assert.ok(gzipSync(read('js/bootstrap-vue-sizer.min.js')).length <
+        gzipSync(read('js/bootstrap-vue.min.js')).length * 0.6);
+});
+
 test('parse numeric, decimal and slash-separated lengths without inventing missing values', () => {
     assert.deepEqual(parseLengths(150), [150]);
     assert.deepEqual(parseLengths(' 105 / 95 / 105 / 90.5 '), [90.5, 95, 105]);
