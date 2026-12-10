@@ -169,10 +169,6 @@
                 <div class="fit-card-body">
                     <div class="fit-card-summary">
                         <div id="result" role="status" aria-live="polite"></div>
-                        <section id="fit-stack" class="fit-stack" aria-labelledby="fit-stack-title" hidden>
-                            <h3 id="fit-stack-title">Device stack</h3>
-                            <ul id="fit-stack-list"></ul>
-                        </section>
                     </div>
 
                     <figure class="fit-diagram" aria-labelledby="fit-diagram-heading">
@@ -196,9 +192,8 @@
                         </figcaption>
                         <p id="diagram-missing" class="fit-diagram-note" hidden>Some devices are omitted because their positions could not be calculated from the available diameters.</p>
                     </figure>
+                    <div id="fit-angiography" class="fit-angiography" hidden></div>
                 </div>
-
-                <div id="fit-angiography" class="fit-angiography" hidden></div>
                 <footer class="fit-card-actions">
                     <b-button size="sm" variant="outline-secondary" v-b-modal.feedback_modal>Report an issue</b-button>
                     <b-button size="sm" variant="outline-secondary" href="/">Reset</b-button>

@@ -840,7 +840,7 @@
                     conditional: ["Length-dependent", "Estimated fit depends on the device lengths. Check the exact variants together."],
                     missing: ["Insufficient data", "Fit could not be confirmed from the available device data."],
                     incomplete: ["Awaiting devices", "Select all devices to complete the fit check."],
-                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check. Verify manufacturer compatibility for the exact devices."]
+                    pass: ["Dimensions pass", "The recorded dimensions pass the fit check."]
                 };
                 const [badge, label] = labels[status];
                 document.getElementById("fit-card").dataset.status = status;
@@ -850,15 +850,6 @@
                 if (result.sizes) details += `<div class="fit-result-details">${result.sizes}</div>`;
                 if (result.stent_note) details += `<p class="fit-advisory">${result.stent_note}</p>`;
                 document.getElementById("result").innerHTML = details;
-
-                const stack = document.getElementById("fit-stack");
-                stack.hidden = !result.diagram.devices.size;
-                document.getElementById("fit-stack-list").innerHTML = Array.from(result.diagram.devices, ([id, device]) => {
-                    const parentId = tree.getElementById(id)?.parentNode?.id;
-                    const parent = result.diagram.devices.get(parentId);
-                    const position = parent ? `Inside ${escapeResultText(parent.name)}` : "Outer device";
-                    return `<li><strong>${escapeResultText(device.name)}</strong><span>${position}</span></li>`;
-                }).join("");
 
                 const angio = document.getElementById("fit-angiography");
                 angio.hidden = !result.openLumens.length;
@@ -872,8 +863,7 @@
                     angio.innerHTML = '<section id="angiography-planning" aria-labelledby="angiography-planning-title">' +
                         '<h3 id="angiography-planning-title">Angiography planning</h3>' +
                         '<p>Comparable catheters and sheaths, ranked by estimated open lumen area.</p>' +
-                        `<ol>${entries}</ol>` +
-                        '<p class="small">Geometry only. This comparison does not predict contrast flow, injection pressure or suitability for angiography. Check the manufacturer’s Instructions for Use for the exact setup.</p></section>';
+                        `<ol>${entries}</ol></section>`;
                 }
 
                 const rootData = tree.getElementById("device0")?.getAttribute("data");
