@@ -18,26 +18,36 @@
     <link href="css/VueBootstrapTypeahead.css" rel="stylesheet" />
     <link type="text/css" rel="stylesheet" href="css/my.css" />
     <script defer src="js/vue.min.js"></script>
-    <script defer src="js/bootstrap-vue.min.js"></script>
+    <script defer src="js/bootstrap-vue-sizer.min.js"></script>
     <script defer src="js/VueBootstrapTypeahead.umd.min.js"></script>
     <script defer src="js/d3-hierarchy.min.js"></script>
     <script defer src="js/device-fit.js"></script>
     <script defer src="js/neurotool-checks.js"></script>
     <script defer src="js/sizer.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-DG3Q62GTQ3');
+
+        // Keep analytics off the Sizer's initial load path.
+        function loadSizerAnalytics() {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DG3Q62GTQ3';
+            document.head.appendChild(script);
+        }
+        window.addEventListener('load', () => {
+            window.setTimeout(() => {
+                if (typeof window.requestIdleCallback === 'function') {
+                    window.requestIdleCallback(loadSizerAnalytics, {timeout: 3000});
+                } else {
+                    loadSizerAnalytics();
+                }
+            }, 1500);
+        }, {once: true});
+    </script>
 </head>
-
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DG3Q62GTQ3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DG3Q62GTQ3');
-</script>
-
-
 <body>
     <div id="app">
         <b-navbar v-cloak type="dark" variant="info">
@@ -65,11 +75,10 @@
             <p></p>
             <div id="intro_text" v-show="deviceInputs.length ==1 && deviceInputs[0].active == null" style="background-color:rgb(241, 247, 255); padding: 20px; border-radius: 5px">
                 <h1>Neurointerventional device compatibility and sizing</h1>
-                <p>Look up catheter, wire, stent and other device dimensions. Select devices in the sizer below to estimate whether they fit together.</p>
+                <p>Compare device dimensions and check whether they fit together.</p>
                 <p><a href="/devices/">Browse device specifications</a> · <a href="/how-it-works/">How NeuroTool works</a> · <a href="/primer.html">Device primer</a></p>
-                <p>Get the latest research updates on interventional neuroradiology <a style="text-decoration: underline; text-decoration-color: blue;" href="https://www.drbulletin.com/Interventional%20neuroradiology" >at our news site DrBulletin</a>. </p>
+                <p class="mb-0">Explore the <a href="https://www.neurovascularatlas.com/">Neurovascular Atlas</a> or read our book, <cite><a href="https://global.oup.com/academic/product/neurointervention-9780198889717?cc=gb&amp;lang=en">Neurointervention</a></cite> (Oxford University Press).</p>
                 <!--<p>Add to your home screen for offline usage.</p>-->
-                <p></p>
             </div>
             <template v-for="n in deviceInputs">
                 <p></p>

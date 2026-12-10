@@ -1,0 +1,13 @@
+{
+  "name": "neurotool-bootstrap-vue-sizer",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "bootstrap-vue": "2.21.2",
+    "esbuild": "0.25.12",
+    "vue": "2.6.12"
+  }
+}
