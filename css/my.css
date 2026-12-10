@@ -145,3 +145,6 @@ circle {
   opacity: 0.3;
   stroke: black;
 }
+
+/* Hide Vue-only markup until the deferred sizer has mounted. */
+#app [v-cloak] { display: none; }

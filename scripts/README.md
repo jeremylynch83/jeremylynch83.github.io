@@ -7,3 +7,9 @@ This site publishes plain HTML through GitHub Pages. Device pages, the directory
 - Run `python3 scripts/build-device-pages.py` and commit the generated changes. Run `python3 scripts/build-device-pages.py --check` to detect missing or stale output. The generator requires Python 3.9 or later.
 - Serve the repo at the root of a local server with `python3 -m http.server 8000` and check the device page and its sizer link. For any published slug change, preserve the old URL with a redirect.
 - After deployment, submit `https://www.neurotool.org/sitemap.xml` in Google Search Console. Inspect the homepage and a sample of device pages, then review impressions and clicks for device queries after six to eight weeks.
+
+## Device sizer checks
+
+Run `node --test scripts/test-neurotool.cjs` with Node 18 or later to check length parsing, verdict priority and model-name matching. Before deployment, also open a deep link from the device directory and check the Help dialog, unit converter, calculator and a side-by-side sizing example.
+
+The sizer and calculator use the production distributions of Vue 2.6.12 and BootstrapVue 2.21.2. The sizer uses only D3 Hierarchy 3.1.2 for the existing circle-packing calculation. The versioned licences are in `licenses/`. The larger legacy files remain available to pages that still reference them.
