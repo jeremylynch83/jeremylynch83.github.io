@@ -1,7 +1,3 @@
-life_exp_males = [79.04, 79.37, 79.39, 79.4, 79.41, 79.42, 79.42, 79.43, 79.43, 79.44, 79.44, 79.45, 79.45, 79.46, 79.47, 79.48, 79.49, 79.5, 79.52, 79.54, 79.57, 79.6, 79.63, 79.66, 79.69, 79.72, 79.75, 79.78, 79.82, 79.85, 79.89, 79.93, 79.97, 80.01, 80.05, 80.1, 80.15, 80.2, 80.26, 80.31, 80.37, 80.43, 80.5, 80.57, 80.65, 80.73, 80.81, 80.9, 81, 81.09, 81.2, 81.31, 81.42, 81.54, 81.66, 81.79, 81.93, 82.07, 82.22, 82.38, 82.55, 82.72, 82.91, 83.1, 83.31, 83.53, 83.75, 84, 84.24, 84.5, 84.78, 85.06, 85.35, 85.65, 85.97, 86.31, 86.67, 87.04, 87.44, 87.87, 88.31, 88.77, 89.26, 89.76, 90.28, 90.84, 91.41, 92.02, 92.65, 93.32, 94.02, 94.7, 95.42, 96.16, 96.92, 97.7, 98.51, 99.34, 100.18, 101.02, 101.91]
-
-life_exp_females = [82.86, 83.15, 83.17, 83.18, 83.18, 83.19, 83.19, 83.2, 83.2, 83.21, 83.21, 83.22, 83.22, 83.22, 83.23, 83.24, 83.24, 83.25, 83.26, 83.28, 83.29, 83.3, 83.32, 83.33, 83.34, 83.36, 83.37, 83.39, 83.4, 83.42, 83.44, 83.46, 83.48, 83.5, 83.53, 83.56, 83.59, 83.62, 83.65, 83.69, 83.73, 83.77, 83.81, 83.86, 83.91, 83.96, 84.02, 84.08, 84.14, 84.21, 84.28, 84.36, 84.44, 84.52, 84.61, 84.7, 84.79, 84.9, 85, 85.12, 85.24, 85.37, 85.51, 85.66, 85.81, 85.97, 86.13, 86.31, 86.49, 86.68, 86.88, 87.1, 87.31, 87.54, 87.79, 88.06, 88.34, 88.63, 88.95, 89.29, 89.66, 90.03, 90.44, 90.86, 91.3, 91.78, 92.28, 92.81, 93.37, 93.96, 94.58, 95.22, 95.9, 96.6, 97.32, 98.06, 98.83, 99.62, 100.43, 101.26, 102.09]
-
 var scores = [];
 
 //////////////
@@ -195,7 +191,7 @@ aneurysm_risk = {
                     text: 'Other'
                 }
             ],
-            text: "Patient ethnicity",
+            text: "Population used for scoring",
             selected: null,
             phases_score: function() {
                 var total = 0;
@@ -238,28 +234,8 @@ aneurysm_risk = {
             }
         },
         {
-            name: "gender",
-            score: "PHASES/UIATS",
-            options: [{
-                value: 'Male',
-                text: 'Male'
-            }, {
-                value: 'Female',
-                text: 'Female'
-            }],
-            type: "radio",
-            text: "Gender",
-            selected: null,
-            phases_score: function() {
-                return 0;
-            },
-            uiats_score: function() {
-                return 0;
-            }
-        },
-        {
             name: "Age",
-            score: "PHASES/UIATS/ISUIA",
+            score: "PHASES/UIATS",
             type: "number",
             text: "Patient age (years)",
             selected: null,
@@ -584,7 +560,6 @@ aneurysm_risk = {
                     value: 'over 10 years',
                     text: 'over 10 years'
                 },
-                ,
                 {
                     value: 'not applicable',
                     text: 'not applicable'
@@ -739,25 +714,12 @@ aneurysm_risk = {
 
     calculate: function() {
         this.results = [];
-        var text = "PHASES score ";
-        var years_left = null;
-        var life_exp = null;
-        var age = get_var("Age", this.variables).selected;
-        var gender = get_var("gender", this.variables).selected;
-
-        if (age !== null && age !== "") {
-            age = Number(age);
-
-            if (gender == "Male" && age >= 0 && age < life_exp_males.length) {
-                life_exp = life_exp_males[age];
-                years_left = life_exp - age;
-            }
-
-            if (gender == "Female" && age >= 0 && age < life_exp_females.length) {
-                life_exp = life_exp_females[age];
-                years_left = life_exp - age;
-            }
-        }
+        const issue = score => this.selected.includes(score) ?
+            NeuroToolChecks.aneurysmInputIssue(score, this.variables) : "";
+        const phasesIssue = issue("PHASES");
+        const isuiaIssue = issue("ISUIA");
+        const uiatsIssue = issue("UIATS");
+        var text = phasesIssue;
 
         /////////
         // PHASES
@@ -784,35 +746,16 @@ aneurysm_risk = {
         }
         var risk = null;
 
-        if (get_var("site", this.variables).phases_score() != -1 && this.selected.includes("PHASES")) {
-
+        if (this.selected.includes("PHASES") && !phasesIssue) {
             if (total >= 12) risk = "17.8% (15.2–20.7%)";
             else risk = phases_table[total];
-            text = text + total.toString() + ". " + risk + " 5-year risk of rupture. ";
-            if (years_left) {
-                var risk_num = parseFloat(risk.split("%")[0].replace("·", "."));
-                var risk_text = (risk_num * (years_left / 5)).toFixed(1);
-                var risk_values = risk.replaceAll("·", ".").match(/\((\d+\.\d+)–(\d+\.\d+)%\)/);
-
-                if (risk_values) {
-                    var risk_low = parseFloat(risk_values[1]);
-                    var risk_high = parseFloat(risk_values[2]);
-
-                    var lifetime_risk_low = (risk_low * (years_left / 5)).toFixed(1);
-                    var lifetime_risk_high = (risk_high * (years_left / 5)).toFixed(1);
-                    if (risk_text < 50) text = text + risk_text + "% (" + lifetime_risk_low + "%–" + lifetime_risk_high + "%)" + " lifetime risk (life expectancy of " + life_exp + ").";
-                    else text = text + "Very high lifetime risk. ";
-                }
-            }
-
-        } else {
-            text = "";
+            text = "PHASES score " + total + ". " + risk + " estimated 5-year risk of rupture.";
         }
 
         this.results.push({
             name: "PHASES",
             visible: false,
-            ref: "(1) Greving JP, Wermer MJ, Brown RD Jr, et al. Development of the PHASES score for prediction of risk of rupture of intracranial aneurysms: a pooled analysis of six prospective cohort studies. Lancet Neurol. 2014 Jan;13(1):59-66. doi: 10.1016/S1474-4422(13)70263-1. (2) UK National life tables, Office of National Statistics.",
+            ref: "(1) Greving JP, Wermer MJ, Brown RD Jr, et al. Development of the PHASES score for prediction of risk of rupture of intracranial aneurysms: a pooled analysis of six prospective cohort studies. Lancet Neurol. 2014 Jan;13(1):59-66. doi: 10.1016/S1474-4422(13)70263-1.",
             summary: text,
             body: "",
             image: 'phases.svg'
@@ -822,7 +765,7 @@ aneurysm_risk = {
         /////////
         // ISUIA
         /////////
-        var text = ""
+        text = isuiaIssue;
         total = 0;
         risk = null;
         // Size 7mm
@@ -860,20 +803,14 @@ aneurysm_risk = {
                 .isuia_score()
             ];
         }
-        if (this.selected.includes("ISUIA")) {
-            text = text + risk + " 5-year risk of rupture. ";
-            if (years_left) {
-                risk_num = parseFloat(risk.split("%")[0]);
-                risk_text = (risk_num * (years_left / 5)).toFixed(1);
-                if (risk_text < 50) text = text + risk_text + "% lifetime risk (life expectancy of " + life_exp + ").";
-                else text = text + "Very high lifetime risk. ";
-            }
+        if (this.selected.includes("ISUIA") && !isuiaIssue) {
+            text = risk + " estimated 5-year risk of rupture.";
         }
 
         this.results.push({
             name: "ISUIA",
             visible: false,
-            ref: "(1) Wiebers DO, Whisnant JP, Huston J 3rd, et al. International Study of Unruptured Intracranial Aneurysms Investigators. Unruptured intracranial aneurysms: natural history, clinical outcome, and risks of surgical and endovascular treatment. Lancet. 2003 Jul 12;362(9378):103-10. doi: 10.1016/s0140-6736(03)13860-3. (2) UK National life tables, Office of National Statistics. ",
+            ref: "(1) Wiebers DO, Whisnant JP, Huston J 3rd, et al. International Study of Unruptured Intracranial Aneurysms Investigators. Unruptured intracranial aneurysms: natural history, clinical outcome, and risks of surgical and endovascular treatment. Lancet. 2003 Jul 12;362(9378):103-10. doi: 10.1016/s0140-6736(03)13860-3. ",
             summary: text,
             image: 'isuia.jpg'
         });
@@ -882,7 +819,7 @@ aneurysm_risk = {
         /////////
         // UIATS
         /////////
-        var text = "";
+        text = uiatsIssue;
         var repair = 0;
         var conserv = 0;
         repair = get_var("Age", this.variables)
@@ -916,7 +853,7 @@ aneurysm_risk = {
             .uiats_score_rx() + get_var("treatment_risk", this.variables)
             .uiats_score() + get_var("size", this.variables)
             .uiats_score_rx() + 5;
-        if (this.selected.includes("UIATS")) {
+        if (this.selected.includes("UIATS") && !uiatsIssue) {
             if ((repair - conserv) > 0) {
                 text = text + "In favour of intervention ";
             } else if ((repair - conserv) == 0) {

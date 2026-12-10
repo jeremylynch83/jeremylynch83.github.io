@@ -79,5 +79,55 @@
         return matches.length === 1 ? matches[0] : -1;
     }
 
-    return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex};
+    function listedIncompatibility(parent, child) {
+        const namesMatch = (rules, other) => {
+            const name = searchKey(other.name);
+            return name && typeof rules === "string" && rules.split("/").some(rule => {
+                const key = searchKey(rule);
+                return key && name.includes(key);
+            });
+        };
+        return Boolean(namesMatch(parent.incompatibility, child) || namesMatch(child.incompatibility, parent));
+    }
+
+    function dmsoStatus(value) {
+        const answer = String(value ?? "").trim().toLowerCase();
+        if (answer === "yes" || answer === "y") return "yes";
+        if (answer === "no" || answer === "n") return "no";
+        return "unknown";
+    }
+
+    function aneurysmInputIssue(score, variables) {
+        const fields = new Map(variables.map(field => [field.name, field]));
+        const required = {
+            PHASES: ["size", "site", "ethnicity", "hypertension", "Age", "other_sah"],
+            ISUIA: ["size", "site", "other_sah"],
+            UIATS: variables.filter(field => field.score?.split("/").includes("UIATS")).map(field => field.name)
+        }[score];
+        const missing = required.filter(name => {
+            const field = fields.get(name);
+            if (!field) return true;
+            const value = field.selected;
+            if (value == null || (typeof value === "string" && !value.trim())) return true;
+            if (field.type === "number") {
+                if (typeof value !== "number" && typeof value !== "string") return true;
+                const number = Number(value);
+                return !Number.isFinite(number) || number <= 0 || (name === "Age" && !Number.isInteger(number));
+            }
+            return !field.options?.some(option => option?.value === value);
+        });
+        if (missing.length) {
+            return "Complete these fields before calculating: " + missing.map(name => fields.get(name)?.text || name).join(", ") + ".";
+        }
+        if (score === "PHASES") {
+            if (fields.get("site").selected === "cavernous") return "PHASES is not calculated for a cavernous ICA aneurysm.";
+            if (!["american", "japanese", "finnish"].includes(fields.get("ethnicity").selected)) {
+                return "No PHASES estimate is available for the selected population.";
+            }
+        }
+        return "";
+    }
+
+    return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
+        listedIncompatibility, dmsoStatus, aneurysmInputIssue};
 }));

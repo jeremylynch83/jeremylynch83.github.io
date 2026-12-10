@@ -1,5 +1,4 @@
     /* GENERIC FUNCTIONS */
-    const pi = 3.14159;
 
 
     function toTitleCase(str) {
@@ -85,66 +84,22 @@
 
 
     function check_compatibility(parent, child) {
-        var comment = "";
-
-        parent_str = format_name(parent.name);
-        child_str = format_name(child.name);
-
-        // Names incompatibilities
-
-        var parent_incompat = [];
-        var child_incompat = [];
-
-        if (parent.incompatibility != null) {
-            parent_incompat = parent.incompatibility.split(/\//);
-            for (var n = 0; n < parent_incompat.length; n++) {
-                parent_incompat[n] = format_name(parent_incompat[n]);
-            }
+        const issues = [];
+        const unknown = [];
+        if (NeuroToolChecks.listedIncompatibility(parent, child)) {
+            issues.push(`A recorded incompatibility was found between ${parent.name} and ${child.name}.`);
         }
-
-        if (child.incompatibility != null) {
-            child_incompat = child.incompatibility.split(/\//);
-            for (var n = 0; n < parent_incompat.length; n++) {
-                parent_incompat[n] = format_name(parent_incompat[n]);
-            }
+        const required = child.recommendedParentId;
+        if (typeof required === "number" && required > 0 && parent.minid > 0 && parent.minid < required) {
+            issues.push(`The listed minimum inner diameter for delivering ${child.name} exceeds the inner diameter of ${parent.name}.`);
         }
-
-        for (var x = 0; x < parent_incompat.length; x++) {
-            if (child_str.includes(parent_incompat[x])) {
-                comment = comment + "There is a possible incompatibility between the " + parent.name + " and the " +
-                    child.name + ". ";
-            }
+        const childName = format_name(child.name);
+        if (["onyx", "phil", "squid"].some(name => childName.includes(name))) {
+            const dmso = NeuroToolChecks.dmsoStatus(parent.dmso);
+            if (dmso === "no") issues.push(`${parent.name} is listed as incompatible with DMSO.`);
+            if (dmso === "unknown") unknown.push(`DMSO compatibility is not recorded for ${parent.name}.`);
         }
-
-        for (var x = 0; x < child_incompat.length; x++) {
-            if (parent_incompat.includes(child_incompat[x])) {
-                comment = comment + "There is a possible incompatibility between the " + parent.name + " and the " +
-                    child.name + ". ";
-            }
-        }
-
-        // Parent sizes
-
-        if (parent.minid < child.recommendedparentid) {
-            comment += "The manufacturer recommends that " + child.name +
-                " requires a larger inner diameter than that of " + parent.name + ". ";
-
-        }
-
-
-        //DMSO
-
-        if (child_str.search("onyx") != -1 || child_str.search("phil") != -1 || child_str.search("squid") != -1) {
-            if (parent.dmso != null) {
-                if (parent.dmso != "yes") {
-                    comment += parent.name + " is not DMSO compatible. ";
-                }
-            } else {
-                comment += parent.name + " is not DMSO compatible. ";
-            }
-        }
-
-        return comment;
+        return {issues, unknown};
     }
 
     /* GLOBAL VARIABLES */
@@ -476,15 +431,14 @@ drawDiagram: function() {
 
 
             updateInfo: function(deviceInfo) {
-                this.infoModal.device = deviceInfo;
-                this.infoModal.device.type = this.infoModal.device.type.toLowerCase();
+                this.infoModal.device = deviceInfo ? {...deviceInfo, type: deviceInfo.type.toLowerCase()} : {name: "", type: "", manufacturer: ""};
 
                 this.info_table = [];
                 this.sizes_table = [];
                 this.tablecaption = "";
 
 
-                if (deviceInfo.type != "liquid embolic") {
+                if (deviceInfo && deviceInfo.type.toLowerCase() !== "liquid embolic") {
                     this.info_table = [{
                         'Maximum outer diameter': in_to_all(deviceInfo.maxod),
                         ...(deviceInfo.minid != 0 && {
@@ -498,7 +452,7 @@ drawDiagram: function() {
 
                 var info_extra = "";
 
-                for (let prop in deviceInfo) {
+                for (let prop in (deviceInfo || {})) {
                     if (prop != "name" && prop != "type" && prop != "minid" && prop != "maxod" && prop !=
                         "length" && prop != "name_man" && prop != "manufacturer") {
                         switch (prop) {
@@ -523,7 +477,9 @@ drawDiagram: function() {
 
                                 break;
                             case "dmso":
-                                info_extra += "<p><b>DMSO Compatibility: </b> Yes</p>";
+                                const dmso = NeuroToolChecks.dmsoStatus(deviceInfo[prop]);
+                                const dmsoLabel = {yes: "Yes", no: "No", unknown: "Not recorded"};
+                                info_extra += "<p><b>DMSO compatibility: </b>" + dmsoLabel[dmso] + "</p>";
                                 break;
                             case "vesselDiameters":
                                 info_extra += "<p><b>Vessel diameters: </b>" + deviceInfo[prop] + "</p>";
@@ -583,7 +539,7 @@ drawDiagram: function() {
                 this.similarModal.n = 0;
                 this.similarModal.table = [];
 
-                this.similarUpdateTable(first_device);
+                if (first_device) this.similarUpdateTable(first_device);
             },
 
             info: function(index) {
@@ -751,11 +707,9 @@ drawDiagram: function() {
                             maxod: d.maxod.toFixed(3),
                             Lengths: d.length + " cm"
                         });
-                        this.fitModal.n++;
                     } else if (required_id < d.minid && dmso_compat_needed == true) {
 
-                        if (d.dmso != null && (d.dmso == "yes" || d.dmso == "Yes" || d.dmso == "y" ||
-                                d.dmso == "Y")) {
+                        if (NeuroToolChecks.dmsoStatus(d.dmso) === "yes") {
 
                             this.fitModal.table.push({
                                 Name: d.name + " (" + d.manufacturer + ")",
@@ -769,6 +723,7 @@ drawDiagram: function() {
                     }
                 });
 
+                this.fitModal.n = this.fitModal.table.length;
                 this.fitModal.table.sort(function(a, b) {
                     return b[2] - a[2]
                 });
@@ -778,9 +733,6 @@ drawDiagram: function() {
             },
 
             checkSizes: function() {
-                const minimum_run_area = 0;
-                const five_fr = 0.0012566370614;
-
                 var summary = {
                     blocked: false,
                     missing: false,
@@ -788,8 +740,6 @@ drawDiagram: function() {
                     incomplete: false,
                     pairs: 0,
                     sizes: "",
-                    contrast_runs: [],
-                    contrast_text: "",
                     stent_used: false,   // true for stent or intrasaccular
                     stent_note: ""
                 };
@@ -835,24 +785,14 @@ drawDiagram: function() {
                         console.log("I have changed it");
                     }
 
-                    var parent_area = pi * (parent_data.minid / 2) * (parent_data.minid / 2);
-
-                    if (!parent.hasChildNodes() && parent_area > minimum_run_area &&
-                        parent_data.type.toLowerCase() != "microcatheter" &&
-                        parent_data.type.toLowerCase() != "balloon" &&
-                        parent_data.type.toLowerCase() != "stent") {
-                        summary.contrast_runs.push([ parent_data.name, parent_area ]);
-                    }
-
                     if (parent.hasChildNodes() && !parent_data) summary.incomplete = true;
 
                     if (parent.hasChildNodes() && parent_data) {
                         const children = parent.childNodes;
-                        var child_total_od = 0;
                         var child_list = [];
-                        var length_txt = "";
+                        var detailText = "";
                         var child_str = "";
-                        var compat_str = "";
+                        const compatibilityIssues = [];
                         let missingDiameter = false;
                         const isDiameter = value => typeof value === "number" && Number.isFinite(value) && value > 0;
 
@@ -877,8 +817,7 @@ drawDiagram: function() {
                                 } else {
                                     child_od = (child_data.maxod_cat !== undefined) ? child_data.maxod_cat : child_data.maxod;
                                 }
-                                if (isDiameter(child_od)) child_total_od += child_od;
-                                else missingDiameter = true;
+                                if (!isDiameter(child_od)) missingDiameter = true;
                                 child_list.push({ name: child_data.name, r: child_od });
                                 summary.pairs++;
 
@@ -887,19 +826,24 @@ drawDiagram: function() {
                                 const parentName = escapeResultText(parent_data.name);
                                 if (length.status === "too-short") {
                                     summary.blocked = true;
-                                    length_txt += `<p>Every listed length for ${childName} is too short for ${parentName}.</p>`;
+                                    detailText += `<p>Every listed length for ${childName} is too short for ${parentName}.</p>`;
                                 } else if (length.status === "conditional") {
                                     summary.conditional = true;
                                     const allowed = length.allowed.map(({outer, inner}) =>
                                         `${parentName} ${outer} cm with ${childName} ${inner} cm`);
-                                    length_txt += `<p>Length options that pass for this pair: ${allowed.join("; ")}.</p>`;
+                                    detailText += `<p>Length options that pass for this pair: ${allowed.join("; ")}.</p>`;
                                 } else if (length.status === "missing") {
                                     summary.missing = true;
                                     const missing = [length.parentMissing && parentName, length.childMissing && childName].filter(Boolean);
-                                    length_txt += `<p>Length could not be assessed for ${childName} inside ${parentName}. Missing or unrecognised length for ${missing.join(" and ")}.</p>`;
+                                    detailText += `<p>Length could not be assessed for ${childName} inside ${parentName}. Missing or unrecognised length for ${missing.join(" and ")}.</p>`;
                                 }
 
-                                compat_str = compat_str + check_compatibility(parent_data, child_data);
+                                const compatibility = check_compatibility(parent_data, child_data);
+                                compatibilityIssues.push(...compatibility.issues);
+                                if (compatibility.unknown.length) {
+                                    summary.missing = true;
+                                    detailText += compatibility.unknown.map(text => "<p>" + escapeResultText(text) + "</p>").join("");
+                                }
                             } else summary.incomplete = true;
                         });
 
@@ -909,7 +853,7 @@ drawDiagram: function() {
                             summary.missing = true;
                             summary.sizes += `<p>Diameter could not be assessed for the devices inside ${escapeResultText(parent_data.name)}.</p>`;
                         }
-                        summary.sizes += length_txt;
+                        summary.sizes += detailText;
                         const diameterFails = !missingDiameter && !check_multi_device(parent_data.minid, child_list);
                         if (diameterFails) {
                             summary.blocked = true;
@@ -932,60 +876,12 @@ drawDiagram: function() {
                             summary.sizes += "<p style=\"color:#a02424\">" + escapeResultText(child_str) +
                                 " does not fit inside " + escapeResultText(parent_data.name) + " by diameter.</p>";
                         }
-                        if (compat_str) {
+                        if (compatibilityIssues.length) {
                             summary.blocked = true;
-                            summary.sizes += "<p>" + compat_str + "</p>";
-                        }
-
-                        // Calculate space left
-                        var children_area = pi * (child_total_od / 2) * (child_total_od / 2);
-                        var dif_area = parent_area - children_area;
-                        if (!missingDiameter && dif_area > minimum_run_area &&
-                            parent_data.type.toLowerCase() != "microcatheter" &&
-                            parent_data.type.toLowerCase() != "balloon" &&
-                            parent_data.type.toLowerCase() != "stent") {
-                            summary.contrast_runs.push([ parent_data.name, dif_area ]);
+                            summary.sizes += compatibilityIssues.map(text => "<p>" + escapeResultText(text) + "</p>").join("");
                         }
                     }
-
                 });
-
-                function strength_calc(area) {
-                    var strength = "";
-                    ratio = parseInt((area / five_fr) * 100);
-                    if (ratio < 20) {
-                        strength = " (very little space)";
-                    } else if (ratio >= 20 && ratio < 30) {
-                        strength = " (not much space)";
-                    } else if (ratio >= 30 && ratio < 75) {
-                        strength = " (some space)";
-                    } else if (ratio >= 75) {
-                        strength = " (lots of space)";
-                    }
-                    return strength;
-                }
-
-                if (summary.contrast_runs.length != 0) {
-                    summary.contrast_runs.sort(function(a, b) {
-                        if (a[1] < b[1]) return 1;
-                        if (a[1] > b[1]) return -1;
-                    });
-
-                    if (summary.contrast_runs.length == 1) {
-                        summary.contrast_text += "You can do cerebral angiography through the " +
-                            summary.contrast_runs[0][0] + strength_calc(summary.contrast_runs[0][1]) + ".";
-                    } else {
-                        summary.contrast_text += "The best device for cerebral angiography is the " +
-                            summary.contrast_runs[0][0] + strength_calc(summary.contrast_runs[0][1]) + ". ";
-                        summary.contrast_text += "Angiography strength through the remaining catheters is as follows: ";
-                        for (var n = 1; n < summary.contrast_runs.length; n++) {
-                            summary.contrast_text += summary.contrast_runs[n][0] + strength_calc(summary.contrast_runs[n][1]);
-                            if (n < (summary.contrast_runs.length - 1)) summary.contrast_text += ", ";
-                            else summary.contrast_text += ".";
-                        }
-                    }
-                } else {
-                }
 
                 // Add advisory only if needed
                 if (summary.stent_used) {
@@ -1004,21 +900,21 @@ drawDiagram: function() {
                 const labels = {
                     fail: ["#a02424", "Fit check failed. See the details below."],
                     conditional: ["#745600", "Estimated fit depends on the device lengths. Check the exact variants together."],
-                    missing: ["#745600", "Fit could not be confirmed from the available dimensions."],
+                    missing: ["#745600", "Fit could not be confirmed from the available device data."],
                     incomplete: ["#415663", "Select all devices to complete the fit check."],
                     pass: ["#176236", "The recorded dimensions pass the fit check. Verify manufacturer compatibility for the exact devices."]
                 };
                 const [colour, label] = labels[status];
                 result_text = `<p style="color:${colour}"><strong>${label}</strong></p>`;
                 result_text += result.sizes;
-                result_text += "<p style=\"font-size: medium\">" + result.contrast_text + "</p>";
 
                 if (result.stent_note) {
                     result_text += "<p style=\"font-size: medium; color:#8a6d3b\">" + result.stent_note + "</p>";
                 }
 
                 document.getElementById("result").innerHTML = result_text;
-                this.updateInfo(JSON.parse(tree.getElementById("device0").getAttribute("data")));
+                const rootData = tree.getElementById("device0")?.getAttribute("data");
+                this.updateInfo(rootData ? JSON.parse(rootData) : null);
                 this.drawDiagram();
             },
 
@@ -1116,22 +1012,27 @@ drawDiagram: function() {
                 return id;
             },
             removeInput: function(id) {
-
-                if (id != "device0") {
-                    tree.getElementById(id).remove();
-                    var index = deviceInputs.findIndex(
-                        function(i) {
-                            return i.id == id;
-                        }
-                    );
-                    deviceInputs.splice(index, 1);
-                    this.updateSizer();
-                } else if (id == "device0") {
-                    this.$refs.device0[0].inputValue = "";
-                    this.updateSizer();
-
+                const node = tree.getElementById(id);
+                if (!node) return;
+                const removed = new Set(Array.from(node.querySelectorAll("device"), child => child.id));
+                if (id === "device0") {
+                    node.replaceChildren();
+                    node.setAttribute("data", "");
+                    const root = deviceInputs[0];
+                    root.input_text = "";
+                    root.display_info = "";
+                    root.active = null;
+                    const input = this.$refs.device0?.[0];
+                    if (input) input.inputValue = "";
+                    this.access = "Access (optional)";
+                } else {
+                    removed.add(id);
+                    node.remove();
                 }
-
+                for (let i = deviceInputs.length - 1; i >= 0; i--) {
+                    if (removed.has(deviceInputs[i].id)) deviceInputs.splice(i, 1);
+                }
+                this.updateSizer();
             }
         },
 
