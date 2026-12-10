@@ -1,6 +1,37 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
+const {readFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {gzipSync} = require('node:zlib');
 const {parseLengths, compareLengths, fitStatus} = require('../js/neurotool-checks.js');
+
+test('the compact catalogue preserves every fit field and recovers every original device detail', () => {
+    const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
+    const source = read('deviceList.js');
+    const compact = read('js/device-fit.js');
+    const original = JSON.parse(source.match(/^\s*deviceList\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)[1]);
+    const fit = JSON.parse(compact.match(/window\.NeuroToolCatalogue=(.*);/)[1]).devices;
+    const required = ['name', 'manufacturer', 'type', 'minid', 'minid_empirical', 'maxod', 'maxod_cat',
+        'length', 'recommendedParentId', 'recommended', 'incompatibility', 'dmso'];
+    const detailGroups = new Map();
+    assert.equal(fit.length, original.length);
+    for (const [i, {detailKey, ...record}] of fit.entries()) {
+        const entry = original[i];
+        assert.deepEqual(record, Object.fromEntries(required.filter(key => Object.hasOwn(entry, key))
+            .map(key => [key, entry[key]])), entry.name);
+        let details = {};
+        if (detailKey) {
+            assert.match(detailKey, /^[0-9a-f]{16}$/);
+            const prefix = detailKey[0];
+            if (!detailGroups.has(prefix)) detailGroups.set(prefix, JSON.parse(read(`data/device-details/${prefix}.json`)));
+            details = detailGroups.get(prefix)[detailKey];
+            assert.ok(details, entry.name);
+        }
+        assert.deepEqual({...details, ...record}, entry, entry.name);
+    }
+    assert.ok(gzipSync(compact).length < gzipSync(source).length / 3);
+    assert.doesNotMatch(read('index.html'), /src="deviceList\.js"/);
+});
 
 test('parse numeric, decimal and slash-separated lengths without inventing missing values', () => {
     assert.deepEqual(parseLengths(150), [150]);
