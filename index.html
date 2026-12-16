@@ -121,7 +121,7 @@
                                 <b-dropdown-item class="btn btn-sm  py-0" variant="outline-secondary" class="btn btn-sm  py-0" @click="info(n.id)">Device info</b-dropdown-item>
                                 <b-dropdown-item class="btn btn-sm  py-0" variant="outline-secondary" class="btn btn-sm  py-0" @click="compareLaunch(n.id)">Compare with ...
                                 </b-dropdown-item>
-                                <b-dropdown-item class="btn btn-sm  py-0" variant="outline-secondary" class="btn btn-sm  py-0" @click="similarLaunch(n.id)">Similar devices
+                                <b-dropdown-item v-if="n.similarAvailable" class="btn btn-sm  py-0" variant="outline-secondary" @click="similarLaunch(n.id)">Similar devices
                                 </b-dropdown-item>
                             </b-dropdown>
                         </b-button-group>
@@ -151,8 +151,8 @@
                 <b-table small :items="sizes_table" style="font-size: 0.9em; " responsive caption-top head-variant="light" v-show="sizes_table.length != 0">
                     <template #table-caption><b>{{tablecaption}}<b></template>
                 </b-table>
-                <p><b>Similar devices:</b></p>
-                <div>
+                <div v-if="similarModal.table.length > 0">
+                    <p><b>Similar devices:</b></p>
                     <b-table small :items="similarModal.table" :fields="similarModal.fields" class="align-left" style="font-size: 0.8em; font-family:Arial Narrow, sans-serif-condensed" head-variant="light" :sort-by.sync="similarModal.sortBy" :sort-desc.sync="similarModal.sortDesc">
                         <template #cell(Name)="row">
                             <b-button :href="row.item.url" variant="link">
@@ -264,10 +264,8 @@
             </div>
         </b-modal>
         <b-modal v-cloak :id="similarModal.id" :title="similarModal.title" ok-only>
-            <p>Similar devices ({{similarModal.n}} items): </p>
-            <p></p>
-            <p></p>
-            <div>
+            <div v-if="similarModal.table.length > 0">
+                <p>Similar devices ({{similarModal.n}} items): </p>
                 <b-table sticky-header small :items="similarModal.table" :fields="similarModal.fields" style="font-size: 0.8em; font-family:Arial Narrow, sans-serif-condensed" head-variant="light" :sort-by.sync="similarModal.sortBy" :sort-desc.sync="similarModal.sortDesc" class="align-left">
                     <template #cell(Name)="row">
                         <b-button :href="row.item.url" variant="link">

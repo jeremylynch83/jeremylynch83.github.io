@@ -278,6 +278,7 @@
                     .length +
                     " cm";
                 deviceInputs[index].active = "true";
+                deviceInputs[index].similarAvailable = NeuroToolChecks.similarDevices(deviceList, e).length > 0;
 
                 var xmlText = new XMLSerializer().serializeToString(tree);
 
@@ -621,102 +622,31 @@
             },
 
             similarUpdateTable: function(first_device) {
-
-                deviceList.forEach(d => {
-                    var required_id = null;
-
-                    switch (d.type) {
-                        case "Microcatheter":
-                        case "Guide Catheter":
-                        case "Long Sheath":
-                        case "Catheter":
-                        case "Intermediate Catheter":
-                        case "Balloon":
-                        case "Sheath":
-
-                            if (d.minid < (first_device.minid * 1.05) &&
-                                d.minid > (first_device.minid * 0.95) &&
-                                d.type.toLowerCase() == first_device.type.toLowerCase()
-                            ) {
-
-                                this.similarModal.table.push({
-                                    Name: d.name_man,
-                                    minid: d.minid.toFixed(4),
-                                    maxod: d.maxod.toFixed(4),
-                                    Lengths: d.length + " cm",
-                                    url: "/?search=" + encodeURIComponent(d.name)
-                                });
-                                this.similarModal.n++;
-
-                            }
-                            break;
-                        case "Stent":
-                        case "Coil":
-                        case "Select Catheter":
-                        case "Wire":
-                        case "Stent Retriever":
-                        case "Protection Device":
-                            if (d.maxod < (first_device.maxod * 1.05) &&
-                                d.maxod > (first_device.maxod * 0.95) &&
-                                d.type.toLowerCase() == first_device.type.toLowerCase()
-                            ) {
-                                this.similarModal.table.push({
-                                    Name: d.name_man,
-                                    minid: d.minid.toFixed(3),
-                                    maxod: d.maxod.toFixed(3),
-                                    Lengths: d.length + " cm",
-                                    url: "/?search=" + encodeURIComponent(d.name)
-                                });
-                                this.similarModal.n++;
-                            }
-                            break;
-                        case "Liquid Embolic":
-                            if (
-                                d.type.toLowerCase() == first_device.type.toLowerCase()) {
-
-                                this.similarModal.table.push({
-                                    Name: d.name_man,
-                                    url: "/?search=" + encodeURIComponent(d.name)
-                                });
-                                this.similarModal.n++;
-                            }
-                            break;
-                        case "Intrasaccular Device":
-                            if (
-                                d.type.toLowerCase() == first_device.type.toLowerCase()) {
-
-                                this.similarModal.table.push({
-                                    Name: d.name_man,
-                                    minid: d.minid.toFixed(3),
-                                    maxod: d.maxod.toFixed(3),
-                                    Lengths: d.length + " cm",
-                                    url: "/?search=" + encodeURIComponent(d.name)
-                                });
-                                this.similarModal.n++;
-                            }
-                            break;
-                        default:
-                            break
+                const matches = NeuroToolChecks.similarDevices(deviceList, first_device);
+                this.similarModal.table = matches.map(d => {
+                    const row = {
+                        Name: d.name_man,
+                        url: "/?search=" + encodeURIComponent(d.name)
+                    };
+                    if (d.type !== "Liquid Embolic") {
+                        const precision = ["Microcatheter", "Guide Catheter", "Long Sheath",
+                            "Catheter", "Intermediate Catheter", "Balloon", "Sheath"].includes(d.type) ? 4 : 3;
+                        row.minid = typeof d.minid === "number" ? d.minid.toFixed(precision) : "N/A";
+                        row.maxod = typeof d.maxod === "number" ? d.maxod.toFixed(precision) : "N/A";
+                        row.Lengths = d.length + " cm";
                     }
+                    return row;
                 });
-
-                this.similarModal.table.sort(function(a, b) {
-                    return b[2] - a[2]
-                });
-
+                this.similarModal.n = this.similarModal.table.length;
             },
 
             similarLaunch: function(index) {
                 this.similarModal.first_device = JSON.parse(tree.getElementById(index).getAttribute(
                     "data"));
-                var first_device = this.similarModal.first_device;
-                this.similarModal.n = 0;
-                this.similarModal.table = [];
-
-                this.similarUpdateTable(first_device);
-
-                this.$root.$emit('bv::show::modal', this.similarModal.id);
-
+                this.similarUpdateTable(this.similarModal.first_device);
+                if (this.similarModal.n > 0) {
+                    this.$root.$emit('bv::show::modal', this.similarModal.id);
+                }
             },
 
             fitLaunch: function(index) {
@@ -1012,7 +942,8 @@
                     'hierarchy_text': '',
                     'display_info': "",
                     'input_text': "",
-                    active: null
+                    active: null,
+                    similarAvailable: false
                 };
 
                 // Set up data structure
@@ -1097,6 +1028,7 @@
                     root.input_text = "";
                     root.display_info = "";
                     root.active = null;
+                    root.similarAvailable = false;
                     const input = this.$refs.device0?.[0];
                     if (input) input.inputValue = "";
                     this.access = "Access (optional)";

@@ -104,6 +104,43 @@ test('old device links take precedence and normalised links must be unambiguous'
     assert.equal(findDeviceIndex(devices, 'missing'), -1);
 });
 
+const {similarDevices} = require('../js/neurotool-checks.js');
+
+test('similar devices exclude the selected model and equivalent copies, but retain different models', () => {
+    const selected = {name: 'Aristotle 24', manufacturer: 'Medtronic', type: 'Wire', maxod: 0.024, minid: 0};
+    const duplicate = {...selected, name: ' ARISTOTLE-24 ', manufacturer: 'MEDTRONIC'};
+    const alternative = {...selected, name: 'Other wire', maxod: 0.025};
+    const outside = {...selected, name: 'Aristotle 18', maxod: 0.018};
+    const differentType = {...selected, name: 'Other device', type: 'Catheter'};
+    assert.deepEqual(similarDevices([selected, duplicate, alternative, outside, differentType], {...selected}), [alternative]);
+    assert.deepEqual(similarDevices([selected, duplicate, outside], selected), []);
+    assert.deepEqual(similarDevices([alternative], null), []);
+});
+
+test('similar devices preserve the existing diameter and category rules for all supported device types', () => {
+    const inner = ['Microcatheter', 'Guide Catheter', 'Long Sheath', 'Catheter',
+        'Intermediate Catheter', 'Balloon', 'Sheath'];
+    const outer = ['Stent', 'Coil', 'Select Catheter', 'Wire', 'Stent Retriever', 'Protection Device'];
+    for (const type of [...inner, ...outer, 'Liquid Embolic', 'Intrasaccular Device']) {
+        const selected = {name:'Selected', manufacturer:'Maker', type, minid:0.05, maxod:0.06};
+        const alternative = {...selected, name:'Alternative'};
+        const differentType = {...alternative, type:'Other'};
+        const outside = {...selected, name:'Outside diameter range', minid:0.09, maxod:0.09};
+        const expected = inner.includes(type) || outer.includes(type) ? [alternative] : [alternative, outside];
+        assert.deepEqual(similarDevices([selected, alternative, differentType, outside], {...selected}), expected, type);
+        assert.deepEqual(similarDevices([selected], selected), [], type);
+    }
+});
+
+test('Aristotle 24 returns no similar devices in the actual catalogue', () => {
+    const compact = readFileSync(join(__dirname, '../js/device-fit.js'), 'utf8');
+    const devices = JSON.parse(compact.match(/window\.NeuroToolCatalogue=(.*);/)[1]).devices;
+    const selected = devices.find(device => device.name.trim() === 'Aristotle 24');
+    assert.ok(selected);
+    assert.deepEqual(similarDevices(devices, {...selected}), []);
+    for (const device of devices) assert.ok(!similarDevices(devices, {...device}).includes(device), device.name);
+});
+
 const {listedIncompatibility, dmsoStatus, aneurysmInputIssue} = require('../js/neurotool-checks.js');
 const fs = require('node:fs');
 const path = require('node:path');

@@ -79,6 +79,31 @@
         return matches.length === 1 ? matches[0] : -1;
     }
 
+    function similarDevices(devices, selected) {
+        if (!selected) return [];
+        const type = String(selected.type || "").trim().toLowerCase();
+        const name = searchKey(selected.name);
+        const manufacturer = searchKey(selected.manufacturer);
+        const byInnerDiameter = ["microcatheter", "guide catheter", "long sheath",
+            "catheter", "intermediate catheter", "balloon", "sheath"];
+        const byOuterDiameter = ["stent", "coil", "select catheter", "wire",
+            "stent retriever", "protection device"];
+        const diameterField = byInnerDiameter.includes(type) ? "minid"
+            : byOuterDiameter.includes(type) ? "maxod" : null;
+
+        return devices.filter(candidate => {
+            if (String(candidate.type || "").trim().toLowerCase() !== type) return false;
+            // Selected devices may be copies read back from the sizing tree.
+            if (searchKey(candidate.name) === name &&
+                searchKey(candidate.manufacturer) === manufacturer) return false;
+            if (type === "liquid embolic" || type === "intrasaccular device") return true;
+            if (!diameterField) return false;
+            const reference = selected[diameterField];
+            const diameter = candidate[diameterField];
+            return diameter > reference * 0.95 && diameter < reference * 1.05;
+        });
+    }
+
     function listedIncompatibility(parent, child) {
         const namesMatch = (rules, other) => {
             const name = searchKey(other.name);
@@ -298,7 +323,7 @@
         }).sort((a, b) => b.areaMm2 - a.areaMm2);
     }
 
-    return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex,
+    return {parseLengths, compareLengths, fitStatus, rankDeviceMatches, findDeviceIndex, similarDevices,
         listedIncompatibility, dmsoStatus, aneurysmInputIssue, isDiameter, fitFootprint, packFit, canCompareLumen, rankOpenLumens,
         angioReference, percentOfAngioReference, diagramLabelLayout, diagramProfile};
 }));
