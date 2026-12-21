@@ -5,9 +5,6 @@
     <loc>https://www.neurotool.org/</loc>
   </url>
   <url>
-    <loc>https://www.neurotool.org/calc.html</loc>
-  </url>
-  <url>
     <loc>https://www.neurotool.org/primer.html</loc>
   </url>
   <url>
@@ -15,6 +12,57 @@
   </url>
   <url>
     <loc>https://www.neurotool.org/devices/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/phases/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/isuia/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/uiats/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/unruptured-aneurysm/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/cognard/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/borden/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/zipfel/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/dural-arteriovenous-fistula/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/spetzler-martin/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/pollock-flickinger/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/buffalo/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/willinsky/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/feliciano/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/arteriovenous-malformation/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/nascet/</loc>
+  </url>
+  <url>
+    <loc>https://www.neurotool.org/prediction/bern/</loc>
   </url>
   <url>
     <loc>https://www.neurotool.org/devices/stryker-excelsior-sl-10/</loc>

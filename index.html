@@ -60,11 +60,12 @@
                     <b-dropdown-item v-b-modal.help_modal>About</b-dropdown-item>
                 </b-nav-item-dropdown>
                 <b-nav-item-dropdown id="dropdown-offset" text="Prediction" right>
-                    <b-dropdown-item href="calc.html?search=Unruptured aneurysm">Unruptured aneurysm</b-dropdown-item>
-                    <b-dropdown-item href="calc.html?search=Dural Arteriovenous Fistula">DAVF</b-dropdown-item>
-                    <b-dropdown-item href="calc.html?search=Arteriovenous Malformation">AVM</b-dropdown-item>
-                    <b-dropdown-item href="calc.html?search=Carotid stenosis">Carotid Stenosis</b-dropdown-item>
-                    <b-dropdown-item href="calc.html?search=Intracranial hypotension">Intracranial Hypotension
+                    <b-dropdown-item href="/prediction/">All prediction tools</b-dropdown-item>
+                    <b-dropdown-item href="/prediction/unruptured-aneurysm/">Unruptured aneurysm</b-dropdown-item>
+                    <b-dropdown-item href="/prediction/dural-arteriovenous-fistula/">DAVF</b-dropdown-item>
+                    <b-dropdown-item href="/prediction/arteriovenous-malformation/">AVM</b-dropdown-item>
+                    <b-dropdown-item href="/prediction/nascet/">Carotid Stenosis</b-dropdown-item>
+                    <b-dropdown-item href="/prediction/bern/">Intracranial Hypotension
                     </b-dropdown-item>
                 </b-nav-item-dropdown>
                 <b-nav-item v-b-modal.help_modal>Help</b-nav-item>
@@ -348,7 +349,7 @@
                                 <a v-b-modal.conversion_modal style="color: rgb(35, 57, 119)">Unit Converter</a>
                             </p>
                             <p>
-                                <a href="calc.html?search=Unruptured aneurysm">Clinical Prediction</a>
+                                <a href="/prediction/">Clinical Prediction</a>
                             </p>
                             <p>
                                 <a href="Neurotool.pdf">How this tool works</a>

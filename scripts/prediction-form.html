@@ -1,0 +1,42 @@
+    <noscript><p>The interactive calculator requires JavaScript. The original publications and related tools remain available below.</p></noscript>
+    <div id="prediction-app" v-cloak>
+      <div v-if="comparison" class="mb-3">
+        <b-form-group label="Select scores to compare">
+          <b-form-checkbox-group v-model="score.selected" :options="score.types" @change="change"></b-form-checkbox-group>
+        </b-form-group>
+      </div>
+      <form @submit.prevent="calculate" autocomplete="off">
+        <div class="card bg-light mb-3">
+          <div class="card-body">
+            <div class="form-group row mb-3" v-for="(field, index) in fields" :key="field.name">
+              <label :for="'field-'+index" class="col-sm-5 col-form-label">{{ field.text }}</label>
+              <div class="col-sm-7">
+                <b-form-input v-if="field.type === 'number' || field.type === 'text'" :id="'field-'+index" :type="field.type" :step="field.type === 'number' ? 'any' : undefined" v-model="field.selected" @input="change"></b-form-input>
+                <b-form-select v-else-if="field.type === 'select'" :id="'field-'+index" v-model="field.selected" :options="field.options" @change="change"></b-form-select>
+                <b-form-radio-group v-else-if="field.type === 'radio'" :id="'field-'+index" :name="'field-'+index" :aria-label="field.text" v-model="field.selected" :options="field.options" @change="change"></b-form-radio-group>
+              </div>
+            </div>
+            <p v-if="!fields.length" class="mb-0">Select a score above.</p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success" :disabled="!score.selected.length">Calculate</button>
+        <button type="button" class="btn btn-outline-secondary ml-2" @click="reset">Reset</button>
+      </form>
+      <section class="mt-3 mb-3" v-if="showResults" aria-label="Calculation results" aria-live="polite">
+        <div v-if="messages.length" class="alert alert-info">
+          <div v-for="message in messages" :key="message">{{ message }}</div>
+        </div>
+        <article v-for="result in score.results" :key="result.name" class="card mb-2">
+          <div class="card-body">
+            <h2 class="h5">{{ displayName(result.name) }}</h2>
+            <p class="mb-2">{{ displayName(result.summary) }}</p>
+            <details v-if="result.body || result.ref || result.image">
+              <summary>More information</summary>
+              <p v-if="result.body">{{ result.body }}</p>
+              <img v-if="result.image" class="img-fluid" :src="'/'+result.image" :alt="displayName(result.name)+' reference figure'">
+              <p v-if="result.ref" class="small"><strong>Reference</strong> {{ result.ref }}</p>
+            </details>
+          </div>
+        </article>
+      </section>
+    </div>

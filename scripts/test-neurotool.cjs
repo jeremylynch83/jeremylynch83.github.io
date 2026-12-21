@@ -39,7 +39,7 @@ test('the sizer registers its BootstrapVue controls and leaves the calculator bu
     const entry = read('scripts/bootstrap-vue-sizer/entry.mjs');
     assert.match(page, /src="js\/bootstrap-vue-sizer\.min\.js"/);
     assert.doesNotMatch(page, /src="js\/bootstrap-vue\.min\.js"/);
-    assert.match(read('calc.html'), /src="js\/bootstrap-vue\.min\.js"/);
+    assert.match(read('prediction/phases/index.html'), /src="\/js\/bootstrap-vue\.min\.js"/);
     for (const tag of new Set(Array.from(page.matchAll(/<(b-[a-z][\w-]*)\b/g), m => m[1]))) {
         if (tag === 'b-modal') assert.match(entry, /Vue\.use\(ModalPlugin\)/);
         else assert.ok(entry.includes(`"${tag}":`), `Missing ${tag} in the sizer bundle`);

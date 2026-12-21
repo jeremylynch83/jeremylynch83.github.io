@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
+from prediction_pages import build_prediction, MARKER as PREDICTION_MARKER
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.neurotool.org"
@@ -44,6 +45,7 @@ def page(title, description, path, content):
       <a href="/devices/">Browse devices</a>
       <a href="/primer.html">Device primer</a>
       <a href="/how-it-works/">How it works</a>
+      <a href="/prediction/">Prediction tools</a>
     </nav>
   </header>
   <main id="main">
@@ -219,7 +221,10 @@ def build():
     records = read_device_records()
     outputs = sizing_assets(records)
     groups = defaultdict(list)
-    paths = ["/", "/calc.html", "/primer.html", "/how-it-works/", "/devices/"]
+    paths = ["/", "/primer.html", "/how-it-works/", "/devices/"]
+    prediction_outputs, prediction_urls = build_prediction()
+    outputs.update(prediction_outputs)
+    paths.extend(prediction_urls)
     for item, record, source_title, source_url in catalogue(records):
         path, html = device_page(item, record, source_title, source_url)
         outputs[path.strip("/") + "/index.html"] = html
@@ -254,6 +259,12 @@ def main():
             path.write_text(content, encoding="utf-8")
     for path in (ROOT / "devices").glob("*/index.html"):
         if path.relative_to(ROOT).as_posix() not in outputs and MARKER in path.read_text(encoding="utf-8"):
+            if args.check:
+                problems.append(f"Remove the retired generated page: {path.relative_to(ROOT)}")
+            else:
+                path.unlink()
+    for path in (ROOT / "prediction").glob("*/index.html"):
+        if path.relative_to(ROOT).as_posix() not in outputs and PREDICTION_MARKER in path.read_text(encoding="utf-8"):
             if args.check:
                 problems.append(f"Remove the retired generated page: {path.relative_to(ROOT)}")
             else:
