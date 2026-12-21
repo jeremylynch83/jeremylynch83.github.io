@@ -253,14 +253,25 @@
   function compare(data,c) {
     if(data.sha256!==evidenceSHA) throw Error('Evidence snapshot has changed; review row mappings before use');
     const hasTarget=has(c.site)&&ALL.includes(c.site)&&c.confirmed==='confirmed'&&has(c.age)&&c.age>=18;
-    const result={activeTarget:hasTarget};
+    // Incomplete details can be used to browse adult source criteria by anatomy.
+    // An unknown age or target status is never treated as adult/confirmed.
+    const canBrowse=has(c.site)&&ALL.includes(c.site)&&
+      (!has(c.confirmed)||c.confirmed==='confirmed')&&(!has(c.age)||c.age>=18);
+    const result={activeTarget:hasTarget,contextOnly:canBrowse&&!hasTarget};
     for(const s of data.sheets) {
       if(!maps[s.id]) continue;
       result[s.id]=s.rows.map(row=>({row,...review(s.id,row.row,c)})).filter(r=>{
         if(!r.related) return false;
-        if(['guide','trial','ongoing'].includes(s.id)) return hasTarget;
+        if(['guide','trial','ongoing'].includes(s.id)) return canBrowse;
         return r.status!=='different'; // other scenarios remain browsable in the full library
       });
+    }
+    if(result.contextOnly) {
+      const missing=[!has(c.age)&&'Age not entered; adult source criteria',!has(c.confirmed)&&'Persistent occlusion not confirmed'].filter(Boolean);
+      for(const kind of ['guide','trial','ongoing'])for(const entry of result[kind]){
+        if(entry.status==='consistent')entry.status='check';
+        entry.checks.push(...missing.map(label=>({status:'check',label})));
+      }
     }
     // Keep all relevant adult guideline and trial rows even if a known field
     // differs: opposing, historical and overlapping grades must remain visible.

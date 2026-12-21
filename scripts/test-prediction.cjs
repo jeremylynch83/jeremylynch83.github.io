@@ -34,7 +34,7 @@ test('every calculator and comparison has a distinct canonical route and static 
         if (route === '/prediction/') continue;
         if (route === '/prediction/mechanical-thrombectomy/') {
             assert.ok(directory.includes('href="'+route+'"'));
-            assert.match(html, /Complete evidence library/);
+            assert.doesNotMatch(html, /Complete evidence library/);
             assert.match(html, /mt-evidence-engine.js/);
             continue;
         }

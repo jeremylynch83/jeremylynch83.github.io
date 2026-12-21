@@ -4,6 +4,7 @@ const engine=require('../js/mt-evidence-engine.js');
 const sheets=Object.fromEntries(data.sheets.map(s=>[s.id,s]));
 const path='/prediction/mechanical-thrombectomy/';
 const html=fs.readFileSync(__dirname+'/..'+path+'index.html','utf8');
+const archive=fs.readFileSync(__dirname+'/..'+path+'sources/index.html','utf8');
 const base={site:'m1',confirmed:'confirmed',age:65,nihss:15,mrs:0,hours:4,startClock:'onset',endClock:'presentation',aspects:8,mass:'no',flags:[]};
 const result=c=>engine.compare(data,{...base,...c});
 const status=(kind,i,c)=>engine.review(kind,i,{...base,...c}).status;
@@ -20,8 +21,8 @@ test('all nine workbook sheets, 291 source rows and 342 hyperlinks are preserved
   for(const row of s.rows){
    rows++;assert(!ids.has(row.id));ids.add(row.id);
    assert.deepEqual(Object.keys(row.values),s.headers);
-   assert.ok(html.includes('id="'+row.id+'"'));
-   assert.ok(html.includes('workbook row '+row.row));
+   assert.ok(archive.includes('id="'+row.id+'"'));
+   assert.ok(archive.includes('workbook row '+row.row));
    for(const key of Object.keys(row.links)){
     links++;assert.ok(row.links[key].startsWith('https://'));
     assert.ok(row.values[key]!==null);
@@ -30,14 +31,17 @@ test('all nine workbook sheets, 291 source rows and 342 hyperlinks are preserved
   }
  }
  assert.equal(rows,291);assert.equal(links,342);
- assert.equal((html.match(/data-row="/g)||[]).length,291);
+ assert.equal((archive.match(/data-row="/g)||[]).length,291);
  const quotes=new Set(sheets.gquote.rows.map(r=>r.values['Quote ID']));
  for(const r of sheets.guide.rows)for(const id of r.values['Quote IDs'].split(' + '))assert.ok(quotes.has(id),id);
  for(const r of sheets.trial.rows){
   assert.ok(sheets.result.rows.some(x=>x.values['Trial paper']===r.values['Trial paper']));
   assert.ok(sheets.tquote.rows.some(x=>x.values['Trial paper']===r.values['Trial paper']));
  }
- assert.ok(html.includes('Draft for independent clinical review'));
+ assert.ok(!html.includes('Draft for independent clinical review'));
+ assert.ok(!html.includes('Complete evidence library'));
+ assert.equal((html.match(/data-row="/g)||[]).length,0);
+ assert.ok(archive.includes('name="robots" content="noindex"'));
  assert.ok(html.includes('href="https://www.neurotool.org'+path+'"'));
  assert.ok(!html.includes('google-analytics'));
 });
@@ -138,9 +142,14 @@ test('late window LATE-MT, very large core, mismatch and age/disability',()=>{
  assert.ok(has(result({age:85}),'guide',56));
  assert.ok(has(result({core:150}),'edge',35));assert.ok(has(result({core:150}),'extra',8));
 });
-test('recanalised, suspected, unidentified, missing age and child do not run adult comparison',()=>{
- for(const c of [{confirmed:'resolved'},{confirmed:'suspected'},{site:'none'},{site:'multi'},{age:null},{age:5}]){
+test('recanalised, suspected, unidentified, child do not run adult comparison; incomplete entries browse source criteria',()=>{
+ for(const c of [{confirmed:'resolved'},{confirmed:'suspected'},{site:'none'},{site:'multi'},{age:5}]){
   const r=result(c);assert.equal(r.activeTarget,false);assert.equal(r.guide.length,0);assert.equal(r.trial.length,0);
+ }
+ for(const c of [{age:null},{confirmed:null},{age:null,confirmed:null}]){
+   const r=result(c);assert.equal(r.activeTarget,false);assert.equal(r.contextOnly,true);
+   assert.ok(r.guide.length>0);assert.ok(r.trial.length>0);
+   for(const kind of ['guide','trial','ongoing']) assert.ok(r[kind].every(x=>x.status!=='consistent'));
  }
  const noTarget=result({site:'none',confirmed:'resolved',flags:['improved']});
  assert.ok(has(noTarget,'edge',53));assert.ok(has(noTarget,'extra',19));assert.ok(has(noTarget,'edge',52));

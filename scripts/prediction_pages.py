@@ -132,10 +132,12 @@ def build_prediction():
             path, html = render_tool(group, tool)
             outputs[path.strip("/") + "/index.html"] = html
             urls.append(path)
-    from mt_page import build_mt, TITLE as MT_TITLE
+    from mt_page import build_mt, build_mt_archive, TITLE as MT_TITLE
     mt_path, mt_html = build_mt(page)
     paths_slug = mt_path.strip("/") + "/index.html"
     outputs[paths_slug] = mt_html
+    archive_path, archive_html = build_mt_archive(page)
+    outputs[archive_path.strip("/") + "/index.html"] = archive_html
     urls.append(mt_path)
     sections.append(f'<section class="prediction-group"><h2>Acute ischaemic stroke</h2><ul><li><a href="{mt_path}">{e(MT_TITLE)}</a></li></ul></section>')
     desc = "Browse NeuroTool clinical prediction scores and neurovascular classification calculators."
