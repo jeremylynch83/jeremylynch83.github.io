@@ -172,3 +172,33 @@ test('different clock or missing values never become agreement',()=>{
  assert.equal(status('trial',8,{age:80,nihss:10,core:21,hours:12,startClock:'lkw',endClock:'randomisation',imaging:'ctp'}),'different');
  assert.equal(status('trial',8,{age:80,nihss:10,core:20.99,hours:12,startClock:'lkw',endClock:'randomisation',imaging:'ctp'}),'consistent');
 });
+
+test('reviewed original passage links cover all guidelines, trial selectors, trial papers and context records',()=>{
+ const passages=require('../data/mt/passages.json');
+ assert.equal(passages.version,1);
+ let n=0,trialQuotes=0;
+ const bySource=new Map();
+ for(const id of ['guide','edge','trial','gquote','tquote','extra','ongoing']){
+  for(const row of sheets[id].rows){
+   const p=passages.records[row.id];
+   assert.ok(p,row.id);n++;
+   assert.ok(p.url.startsWith('https://'),row.id);
+   assert.ok(p.location,row.id);
+   for(const extra of p.additionalLinks||[])assert.ok(extra.url.startsWith('https://'));
+   const q=p.quotation;
+   if(id==='tquote'){assert.ok(q,row.id);trialQuotes++;}
+   if(!q)continue;
+   assert.ok(q.text.endsWith('.'),row.id);
+   assert.ok(q.emphasis.length>0,row.id);
+   for(const phrase of q.emphasis)assert.ok(q.text.includes(phrase),row.id);
+   assert.ok(q.url.startsWith('https://'),row.id);
+   assert.ok(q.location,row.id);
+   if(!bySource.has(q.source))bySource.set(q.source,new Set());
+   bySource.get(q.source).add(q.text);
+  }
+ }
+ assert.equal(n,240);assert.equal(trialQuotes,20);
+ for(const [source,quotes] of bySource){
+  assert.ok([...quotes].join(' ').split(/\s+/).length<=25,source);
+ }
+});

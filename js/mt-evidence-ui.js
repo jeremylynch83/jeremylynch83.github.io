@@ -122,16 +122,38 @@
     if(location)p.append(document.createTextNode(' · '+location));
     parent.append(p);
   }
-  function quote(row,sourceHeader){
-    if(!row)return el('div');
-    const q=el('div',null,'mt-quote');
-    const v=row.values;
-    // The saved evidence contains excerpts. Never turn indexed criteria into a quotation.
-    q.append(el('span','Direct excerpt','mt-quote-label'),el('strong',v['Direct quotation']||''));
-    const name=v[sourceHeader]||v['Original source']||'Original publication';
-    const url=row.links[sourceHeader]||row.links['Original source']||row.links.DOI||row.links['Quotation source'];
-    sourceLink(q,'Read full passage: '+name,url,v.Location);
-    return q;
+  let passages;
+  function emphasise(parent,quotation){
+    // Emphasis is stored as exact substrings of the verified source text.
+    // Construct text nodes, not HTML, so the quotation is never altered.
+    const text=quotation.text;
+    const spans=quotation.emphasis.flatMap(part=>{
+      const i=text.indexOf(part);
+      return i<0?[]:[{start:i,end:i+part.length}];
+    }).sort((a,b)=>a.start-b.start||b.end-a.end);
+    let i=0;
+    parent.append(document.createTextNode('“'));
+    for(const span of spans){
+      if(span.start<i)continue;
+      if(span.start>i)parent.append(document.createTextNode(text.slice(i,span.start)));
+      parent.append(el('strong',text.slice(span.start,span.end)));
+      i=span.end;
+    }
+    parent.append(document.createTextNode(text.slice(i)+'”'));
+  }
+  function passage(parent,row,label='Read full original passage'){
+    const p=passages[row.id];
+    if(!p)throw Error('Missing original source passage: '+row.id);
+    if(p.quotation){
+      const q=el('blockquote',null,'mt-quote');
+      q.append(el('span','Direct quotation · '+p.quotation.location,'mt-quote-label'));
+      const body=el('p',null,'mt-quote-text');
+      emphasise(body,p.quotation);q.append(body);
+      sourceLink(q,'Quotation source',p.quotation.url);
+      parent.append(q);
+    }
+    sourceLink(parent,label,p.url,p.location);
+    for(const extra of p.additionalLinks||[])sourceLink(parent,extra.label,extra.url);
   }
   const fieldLabels={'Hours':'Time window (hours)','Clock':'Time measured from and to','NIHSS or deficit':'NIHSS / deficit','Pre-mRS':'Prestroke mRS','Age (y)':'Age (years)','Other criteria and scope':'Other criteria and qualifications','Indexed criteria and context':'Criteria and context'};
   function fields(row,keys){
@@ -179,28 +201,18 @@
   }
   const guideKeys=['Hours','Clock','NIHSS or deficit','Pre-mRS','Age (y)','ASPECTS','Other criteria and scope'];
   const trialKeys=['Anatomy','Hours','Clock','NIHSS or deficit','Pre-mRS','Age (y)','ASPECTS','Imaging and scope','Selection source'];
-  function guidelineEdge(m,lookup){
+  function guidelineEdge(m){
     const row=m.row,v=row.values;
     const card=el('article',null,'mt-record');
     card.append(el('h3',v.Topic+' · '+v['Anatomy or setting']));
     appendGrade(card,v['Grade or design']);
     card.append(el('span','Guideline context','mt-status'),fields(row,['Indexed criteria and context']));
-    sourceLink(card,'Read full guideline',row.links['Original source'],v.Location);
-    // Explicit excerpt IDs only, from the same named guideline.
-    // Cross-references may point to other populations; they aren't quotations of this row.
-    if(!v['Grade or design'].startsWith('Historical')){
-      const ids=v['Grade or design'].match(/\b[A-Z]\d+\b/g)||[];
-      for(const id of new Set(ids)){
-        const q=lookup.get(id);
-        if(q&&q.values['Original guideline']===v['Original source'])card.append(quote(q,'Original guideline'));
-      }
-    }
+    passage(card,row,'Read full guideline passage');
     appendChecks(card,m);sourceRecord(card,row);return card;
   }
   function renderGuidelines(comp,data,edges){
     if(!comp.guide.length&&!edges.length)return null;
     const s=section('Guideline recommendations','mt-guidelines');
-    const lookup=new Map(data.gquote.rows.map(q=>[q.values['Quote ID'],q]));
     const guides=by(sorted(comp.guide),'Guideline'),contexts=by(sorted(edges),'Original source');
     for(const source of new Set([...guides.keys(),...contexts.keys()])){
       const d=details(source,true);
@@ -210,10 +222,10 @@
         card.append(el('h3',v.Anatomy+' · '+v.Location));
         appendGrade(card,v['Class / evidence']);
         card.append(displayStatus(m),el('h4','Full indexed recommendation criteria','mt-subheading'),fields(row,guideKeys));
-        for(const id of v['Quote IDs'].split(' + '))card.append(quote(lookup.get(id),'Original guideline'));
+        passage(card,row,'Read full guideline recommendation');
         appendChecks(card,m);sourceRecord(card,row);d.append(card);
       }
-      for(const m of contexts.get(source)||[])d.append(guidelineEdge(m,lookup));
+      for(const m of contexts.get(source)||[])d.append(guidelineEdge(m));
       s.append(d);
     }
     return s;
@@ -232,14 +244,14 @@
         const row=m.row,v=row.values;
         const card=el('article',null,'mt-record');
         card.append(el('h3',v.Group),displayStatus(m),fields(row,trialKeys));
-        sourceLink(card,'Original trial paper',row.links['Trial paper']);
+        passage(card,row,'Read full trial selection criteria');
         appendChecks(card,m);sourceRecord(card,row);d.append(card);
       }
       for(const result of outcomes){
         const card=record(result,['N','EVT / control','Measure','Estimate','95% CI or CrI','P or Pr','Mortality','sICH','Analysis and safety'],result.values.Outcome);
         sourceLink(card,'Original trial results',result.links['Trial paper']);d.append(card);
       }
-      for(const q of extracts)d.append(quote(q,'Trial paper'));
+      for(const q of extracts){const card=el('article',null,'mt-record');passage(card,q,'Read the complete trial paper');d.append(card);}
       for(const m of contextRows)d.append(contextCard(m));
       s.append(d);
     }
@@ -252,14 +264,13 @@
     appendGrade(card,v['Grade or design']||v.Design);
     if(v['Indexed criteria and context']){
       card.append(fields(row,['Indexed criteria and context']));
-      sourceLink(card,v['Original source'],row.links['Original source'],v.Location);
+      passage(card,row);
     }else if(row.id.startsWith('extra-')){
       card.append(fields(row,['Population','Effect or location']));
-      if(v['Direct quotation'])card.append(quote(row,'Original source'));
-      else sourceLink(card,v['Original source'],row.links['Original source']);
+      passage(card,row,'Read full original study');
     }else{
       card.append(fields(row,['Registration','Recruitment status','Target N','Territory','Time window','Age and prestroke mRS','NIHSS','Other selected criteria','Primary efficacy endpoint']));
-      if(v['Direct quotation'])card.append(quote(row,'Quotation source'));
+      passage(card,row,'Read protocol or registry entry');
     }
     appendChecks(card,m);sourceRecord(card,row);return card;
   }
@@ -276,8 +287,18 @@
   let dataPromise;
   let revision=0;
   function loadData(){
-    if(!dataPromise)dataPromise=fetch('/data/mt/evidence.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}).then(x=>{
+    if(!dataPromise)dataPromise=Promise.all([
+      '/data/mt/evidence.json','/data/mt/passages.json?v=1'
+    ].map(url=>fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}))).then(([x,review])=>{
       const map=Object.fromEntries(x.sheets.map(s=>[s.id,s]));
+      if(review.version!==1||!review.records)throw Error('Source passage review unavailable');
+      for(const kind of ['guide','trial','edge','tquote','extra','ongoing']){
+        for(const row of map[kind].rows){
+          const record=review.records[row.id];
+          if(!record||typeof record.url!=='string'||!record.url.startsWith('https://'))throw Error('Missing source passage '+row.id);
+        }
+      }
+      passages=review.records;
       return {raw:x,map};
     }).catch(e=>{dataPromise=null;throw e;});
     return dataPromise;

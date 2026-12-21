@@ -1,0 +1,1662 @@
+{
+  "version": 1,
+  "reviewDate": "2026-12-21",
+  "records": {
+    "guide-7": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Patients%20with%20acute%20anterior%20circulation%20ischaemic%20stroke%2C%20who%20were%20previously%20independent",
+      "location": "§3.5 G"
+    },
+    "guide-8": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Patients%20with%20acute%20anterior%20circulation%20ischaemic%20stroke%20and%20a%20contraindication",
+      "location": "§3.5 H"
+    },
+    "guide-9": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Patients%20with%20acute%20anterior%20circulation%20ischaemic%20stroke%20and%20a%20proximal%20intracranial%20large%20artery%20occlusion",
+      "location": "§3.5 I"
+    },
+    "guide-10": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=perfusion%20mismatch%20of%20greater%20than%2015%20mL",
+      "location": "§3.5 I"
+    },
+    "guide-11": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Patients%20with%20acute%20ischaemic%20stroke%20in%20the%20posterior%20circulation%20within%2012%20hours%20of%20onset",
+      "location": "§3.5 K"
+    },
+    "guide-12": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Caution%20should%20be%20exercised%20when%20considering%20mechanical%20thrombectomy",
+      "location": "§3.5 K",
+      "quotation": {
+        "text": "All three Chinese trials had much lower intravenous thrombolysis rates than was seen in BASICS.",
+        "emphasis": [
+          "much lower intravenous thrombolysis rates"
+        ],
+        "source": "https://www.strokeguideline.org/chapter/acute-care/",
+        "location": "Evidence discussion, posterior circulation",
+        "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=All%20three%20Chinese%20trials%20had%20much%20lower%20intravenous%20thrombolysis%20rates"
+      }
+    },
+    "guide-13": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
+      "location": "§1.4.5 + 8",
+      "additionalLinks": [
+        {
+          "label": "Additional selection factors (§1.4.8)",
+          "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
+        }
+      ]
+    },
+    "guide-14": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
+      "location": "§1.4.6 + 8",
+      "additionalLinks": [
+        {
+          "label": "Additional selection factors (§1.4.8)",
+          "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
+        }
+      ]
+    },
+    "guide-15": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
+      "location": "§1.4.7 + 8",
+      "quotation": {
+        "text": "Take into account the person's overall clinical status and the extent of established infarction on initial brain imaging to inform decisions about thrombectomy.",
+        "emphasis": [
+          "overall clinical status",
+          "extent of established infarction"
+        ],
+        "source": "https://www.nice.org.uk/guidance/NG128/chapter/recommendations",
+        "location": "§1.4.8",
+        "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
+      }
+    },
+    "guide-16": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
+      "location": "§4.7.2 • 1"
+    },
+    "guide-17": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
+      "location": "§4.7.2 • 2"
+    },
+    "guide-18": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 3*"
+    },
+    "guide-19": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 4†"
+    },
+    "guide-20": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 5"
+    },
+    "guide-21": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 6"
+    },
+    "guide-22": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 7"
+    },
+    "guide-23": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 8"
+    },
+    "guide-24": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=57",
+      "location": "§4.7.3 • 1"
+    },
+    "guide-25": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=57",
+      "location": "§4.7.3 • 2",
+      "quotation": {
+        "text": "Therefore, future investigation of EVT in patients with an NIHSS stroke severity score of 6 to 9 at presentation is warranted.",
+        "emphasis": [
+          "NIHSS stroke severity score of 6 to 9",
+          "is warranted"
+        ],
+        "source": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+        "location": "§4.7.3, supporting text (recommendation 2)",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58"
+      }
+    },
+    "guide-26": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+      "location": "§4.7.4 • 5"
+    },
+    "guide-27": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+      "location": "§4.7.4 • 6"
+    },
+    "guide-28": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000530#page=2",
+      "location": "Items 19–20",
+      "quotation": {
+        "text": "Overall, adjunctive CTP or MR perfusion imaging can be useful in the evaluation for EVT when immediately available.",
+        "emphasis": [
+          "adjunctive CTP or MR perfusion imaging",
+          "when immediately available"
+        ],
+        "source": "https://www.ahajournals.org/doi/epdf/10.1161/STR.0000000000000530",
+        "location": "Correction, items 19–20",
+        "url": "https://www.ahajournals.org/doi/epdf/10.1161/STR.0000000000000530"
+      }
+    },
+    "guide-29": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2 (1)"
+    },
+    "guide-30": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2 (2)"
+    },
+    "guide-31": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2 (3)"
+    },
+    "guide-32": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • M2 (1)"
+    },
+    "guide-33": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • M2 (2)"
+    },
+    "guide-34": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • M2 (3)",
+      "quotation": {
+        "text": "Routine EVT for nondominant or low-severity M2 occlusions is not recommended.",
+        "emphasis": [
+          "nondominant or low-severity M2 occlusions",
+          "is not recommended"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+        "location": "Table, M2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7"
+      }
+    },
+    "guide-35": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • MCA"
+    },
+    "guide-36": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • MCA"
+    },
+    "guide-37": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • ACA",
+      "quotation": {
+        "text": "Routine EVT not recommended for isolated distal ACA occlusions.",
+        "emphasis": [
+          "not recommended",
+          "isolated distal ACA occlusions"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+        "location": "Table, ACA",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7"
+      }
+    },
+    "guide-38": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • ACA"
+    },
+    "guide-39": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • PCA"
+    },
+    "guide-40": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • PCA"
+    },
+    "guide-41": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Early table",
+      "quotation": {
+        "text": "All meta‐analyses showed that EVT improved functional outcomes at 90 days, despite an increased risk of sICH post procedure.",
+        "emphasis": [
+          "improved functional outcomes",
+          "increased risk of sICH"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/",
+        "location": "Evidence synthesis, aggregate meta-analyses",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/#:~:text=All%20meta-analyses%20showed%20that%20EVT%20improved%20functional%20outcomes"
+      }
+    },
+    "guide-42": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Late table (1)"
+    },
+    "guide-43": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Late table (2)"
+    },
+    "guide-44": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Late table (3)"
+    },
+    "guide-45": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 2, 4, 5",
+      "quotation": {
+        "text": "The recommendation considers only patients with NIHSS ≥ 10 (please see also PICO 4).",
+        "emphasis": [
+          "only patients with NIHSS ≥ 10"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/",
+        "location": "PICO 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+      }
+    },
+    "guide-46": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 3, 4, 5"
+    },
+    "guide-47": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 4, 5",
+      "quotation": {
+        "text": "We suggest BMT only over EVT+BMT in this group*.",
+        "emphasis": [
+          "BMT only over EVT+BMT"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/",
+        "location": "PICO 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+      }
+    },
+    "guide-48": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 5"
+    },
+    "guide-49": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 5 • vote"
+    },
+    "guide-50": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 6"
+    },
+    "guide-51": {
+      "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment#:~:text=Endovascular%20Thrombectomy%20should%20be%20offered%20to%20all%20patients%20meeting%204%20eligibility%20criteria",
+      "location": "§5.4.1 (5)",
+      "quotation": {
+        "text": "Endovascular Thrombectomy should be offered to all patients meeting 4 eligibility criteria: patient, symptom, occlusion, and brain tissue criteria [Strong Recommendation; High Quality Evidence].",
+        "emphasis": [
+          "all patients meeting 4 eligibility criteria",
+          "patient, symptom, occlusion, and brain tissue criteria"
+        ],
+        "source": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+        "location": "§5.4.1 recommendation 5",
+        "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+      }
+    },
+    "guide-52": {
+      "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment#:~:text=At%20present%2C%20data%20from%20randomized%20clinical%20trials%20do%20not%20support",
+      "location": "§5.4.1 • CC 6"
+    },
+    "guide-53": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=patients%20with%20low%20stroke%20severity%20%28NIHSS%200-5%29",
+      "location": "Low NIHSS",
+      "quotation": {
+        "text": "However, patients with an LVO with low severity (NIHSS scores <6) should be included in clinical trials whenever possible.",
+        "emphasis": [
+          "NIHSS scores <6",
+          "included in clinical trials whenever possible"
+        ],
+        "source": "https://jnis.bmj.com/content/early/2019/02/28/neurintsurg-2018-014569?versioned=true",
+        "location": "Discussion / conclusion",
+        "url": "https://jnis.bmj.com/content/early/2019/02/28/neurintsurg-2018-014569?versioned=true"
+      }
+    },
+    "guide-54": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=In%20patients%20with%20a%20low%20NIHSS%20score",
+      "location": "Expert opinion"
+    },
+    "guide-55": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=we%20did%20not%20reach%20a%20majority%20vote%20to%20suggest%20mechanical%20thrombectomy",
+      "location": "Expert opinion"
+    },
+    "guide-56": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Mechanical%20thrombectomy%20%28MT%29%20should%20not%20be%20withheld%20from%20octogenarians",
+      "location": "Rec. 1"
+    },
+    "guide-57": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20thrombocytopenic%20patients",
+      "location": "Rec. 2",
+      "quotation": {
+        "text": "MT should not be withheld from thrombocytopenic patients.",
+        "emphasis": [
+          "should not be withheld",
+          "thrombocytopenic patients"
+        ],
+        "source": "https://jnis.bmj.com/content/14/10/1033",
+        "location": "Recommendation 2",
+        "url": "https://jnis.bmj.com/content/14/10/1033"
+      }
+    },
+    "guide-58": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=There%20is%20no%20absolute%20minimum%20platelet%20count",
+      "location": "Rec. 3"
+    },
+    "guide-59": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Potential%20benefits%20and%20risks%20of%20MT%20should%20be%20evaluated",
+      "location": "Rec. 7"
+    },
+    "guide-60": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20patients%20who%20have%20recently%20undergone%20surgery",
+      "location": "Rec. 9",
+      "quotation": {
+        "text": "MT should not be withheld from patients who have recently undergone surgery.",
+        "emphasis": [
+          "should not be withheld",
+          "recently undergone surgery"
+        ],
+        "source": "https://jnis.bmj.com/content/14/10/1033",
+        "location": "Recommendation 9",
+        "url": "https://jnis.bmj.com/content/14/10/1033"
+      }
+    },
+    "guide-61": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20patients%20with%20endocarditis",
+      "location": "Rec. 10"
+    },
+    "guide-62": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Endovascular%20thrombectomy%20is%20a%20safe%20and%20feasible%20procedure",
+      "location": "Rec. 11"
+    },
+    "guide-63": {
+      "url": "https://academic.oup.com/esj/article/7/1/I/8273686#:~:text=MT%20should%20not%20prevent%20the%20initiation%20of%20IVT",
+      "location": "Abstract • direct admission",
+      "quotation": {
+        "text": "MT should not prevent the initiation of IVT, nor should IVT delay MT.",
+        "emphasis": [
+          "should not prevent the initiation of IVT",
+          "nor should IVT delay MT"
+        ],
+        "source": "https://academic.oup.com/esj/article/7/1/I/8273686",
+        "location": "Abstract",
+        "url": "https://academic.oup.com/esj/article/7/1/I/8273686"
+      }
+    },
+    "edge-7": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 4†"
+    },
+    "edge-8": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Early table"
+    },
+    "edge-9": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Late table"
+    },
+    "edge-10": {
+      "url": "https://doi.org/10.1056/NEJMoa2213379",
+      "location": "Core route"
+    },
+    "edge-11": {
+      "url": "https://doi.org/10.1161/STROKEAHA.125.054161",
+      "location": "LASTE post hoc"
+    },
+    "edge-12": {
+      "url": "https://doi.org/10.1056/NEJMoa2609149",
+      "location": "Protocol • Box 1"
+    },
+    "edge-13": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=patients%20with%20low%20stroke%20severity%20%28NIHSS%200-5%29",
+      "location": "NIHSS 0–5"
+    },
+    "edge-14": {
+      "url": "https://doi.org/10.1056/NEJMoa2411668",
+      "location": "Protocol • table 1"
+    },
+    "edge-15": {
+      "url": "https://doi.org/10.1056/NEJMoa2408954",
+      "location": "Protocol • table"
+    },
+    "edge-16": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=57",
+      "location": "§4.7.3 • 2"
+    },
+    "edge-17": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 4–5"
+    },
+    "edge-18": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 7"
+    },
+    "edge-19": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2"
+    },
+    "edge-20": {
+      "url": "https://doi.org/10.1056/NEJMoa2514120",
+      "location": "Registry • inclusion"
+    },
+    "edge-21": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 8"
+    },
+    "edge-22": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • MCA"
+    },
+    "edge-23": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • MCA"
+    },
+    "edge-24": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39020409/",
+      "location": "German registry"
+    },
+    "edge-25": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • ACA"
+    },
+    "edge-26": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • PCA"
+    },
+    "edge-27": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11869225/",
+      "location": "ETIICA"
+    },
+    "edge-28": {
+      "url": "https://doi.org/10.1056/NEJMoa2214403",
+      "location": "Methods"
+    },
+    "edge-29": {
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+      "location": "§4.12 • 1"
+    },
+    "edge-30": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+      "location": "§4.7.4 • 6"
+    },
+    "edge-31": {
+      "url": "https://doi.org/10.1001/jama.2024.13933",
+      "location": "NCCT + CTA"
+    },
+    "edge-32": {
+      "url": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+      "location": "NCCT or DWI"
+    },
+    "edge-33": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "Early and late tables"
+    },
+    "edge-34": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/#:~:text=Patients%20with%20acute%20anterior%20circulation%20ischaemic%20stroke%20and%20a%20proximal%20intracranial%20large%20artery%20occlusion",
+      "location": "§3.5 I"
+    },
+    "edge-35": {
+      "url": "https://doi.org/10.1016/S0140-6736(26)00876-7",
+      "location": "ATLAS"
+    },
+    "edge-36": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38324414/",
+      "location": "SELECT2 imaging"
+    },
+    "edge-37": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 5"
+    },
+    "edge-38": {
+      "url": "https://doi.org/10.1056/NEJMoa2207576",
+      "location": "Exclusion criteria"
+    },
+    "edge-39": {
+      "url": "https://doi.org/10.1056/NEJMoa2609362",
+      "location": "Methods and results"
+    },
+    "edge-40": {
+      "url": "https://clinicaltrials.gov/study/NCT05326932",
+      "location": "Eligibility • items 1–5"
+    },
+    "edge-41": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37491381/",
+      "location": "Abstract • methods"
+    },
+    "edge-42": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29622556/",
+      "location": "Background and results"
+    },
+    "edge-43": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • support 7"
+    },
+    "edge-44": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "M2 anatomy • definition"
+    },
+    "edge-45": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 4 • footnote"
+    },
+    "edge-46": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 4 • footnote"
+    },
+    "edge-47": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41583639/",
+      "location": "Methods and results"
+    },
+    "edge-48": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41583639/",
+      "location": "Methods and results"
+    },
+    "edge-49": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/",
+      "location": "Results • prestroke mRS"
+    },
+    "edge-50": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/",
+      "location": "Results • prestroke mRS"
+    },
+    "edge-51": {
+      "url": "https://academic.oup.com/esj/article/7/1/I/8273686#:~:text=MT%20should%20not%20prevent%20the%20initiation%20of%20IVT",
+      "location": "Abstract • direct admission"
+    },
+    "edge-52": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21512176/",
+      "location": "Methods and results"
+    },
+    "edge-53": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33685983/",
+      "location": "Results • transfers"
+    },
+    "edge-54": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38576067/",
+      "location": "Methods and results"
+    },
+    "edge-55": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40249189/",
+      "location": "Results • recurrent LVO"
+    },
+    "edge-56": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33910367/",
+      "location": "Results • recurrence"
+    },
+    "edge-57": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Mechanical%20thrombectomy%20%28MT%29%20should%20not%20be%20withheld%20from%20octogenarians",
+      "location": "Rec. 1"
+    },
+    "edge-58": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20neonates%2C%20infants%2C%20children%2C%20and%20adolescents",
+      "location": "Rec. 4"
+    },
+    "edge-59": {
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513#:~:text=In%20pediatric%20patients%20%E2%89%A56%20years%20with%20acute%20neurological%20symptoms",
+      "location": "§4.7.5"
+    },
+    "edge-60": {
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+      "location": "§4.7.5"
+    },
+    "edge-61": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20thrombocytopenic%20patients",
+      "location": "Rec. 2 and 3"
+    },
+    "edge-62": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Potential%20benefits%20and%20risks%20of%20MT%20should%20be%20evaluated",
+      "location": "Rec. 7"
+    },
+    "edge-63": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20patients%20who%20have%20recently%20undergone%20surgery",
+      "location": "Rec. 9"
+    },
+    "edge-64": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=MT%20should%20not%20be%20withheld%20from%20patients%20with%20endocarditis",
+      "location": "Rec. 10"
+    },
+    "edge-65": {
+      "url": "https://jnis.bmj.com/content/14/10/1033#:~:text=Endovascular%20thrombectomy%20is%20a%20safe%20and%20feasible%20procedure",
+      "location": "Rec. 11 and 12"
+    },
+    "edge-66": {
+      "url": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+      "location": "ESMINT • A324"
+    },
+    "edge-67": {
+      "url": "https://clinicaltrials.gov/study/NCT05152524",
+      "location": "Inclusion 3–10"
+    },
+    "gquote-7": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/",
+      "location": "§3.5 G–I, K"
+    },
+    "gquote-8": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/",
+      "location": "§3.5 I"
+    },
+    "gquote-9": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/",
+      "location": "§3.5 K"
+    },
+    "gquote-10": {
+      "url": "https://www.strokeguideline.org/chapter/acute-care/",
+      "location": "Evidence text • BAOCHE"
+    },
+    "gquote-11": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
+      "location": "§1.4.5–6"
+    },
+    "gquote-12": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
+      "location": "§1.4.7"
+    },
+    "gquote-13": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
+      "location": "§1.4.6–7"
+    },
+    "gquote-14": {
+      "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
+      "location": "§1.4.8"
+    },
+    "gquote-15": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 1–3 and §4.7.3 • 1"
+    },
+    "gquote-16": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 4, 5, 7"
+    },
+    "gquote-17": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 6"
+    },
+    "gquote-18": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 7"
+    },
+    "gquote-19": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+      "location": "§4.7.2 • 8"
+    },
+    "gquote-20": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=57",
+      "location": "§4.7.3 • 2"
+    },
+    "gquote-21": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+      "location": "§4.7.4 • 5"
+    },
+    "gquote-22": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=58",
+      "location": "§4.7.4 • 6"
+    },
+    "gquote-23": {
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000530#page=2",
+      "location": "Correction • imaging"
+    },
+    "gquote-24": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "pp 5 and 7 • M2"
+    },
+    "gquote-25": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2 and p 7"
+    },
+    "gquote-26": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=5",
+      "location": "p 5 • M2 and p 7"
+    },
+    "gquote-27": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • ACA"
+    },
+    "gquote-28": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • M2"
+    },
+    "gquote-29": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • ACA"
+    },
+    "gquote-30": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331429/pdf/#page=7",
+      "location": "p 7 • M2 and PCA"
+    },
+    "gquote-31": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "0–6 h and 6–24 h"
+    },
+    "gquote-32": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/pdf/#page=10",
+      "location": "6–24 h • ASPECTS 0–2"
+    },
+    "gquote-33": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 2–3"
+    },
+    "gquote-34": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 4 • NIHSS <10"
+    },
+    "gquote-35": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 5–6"
+    },
+    "gquote-36": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/pdf/#page=29",
+      "location": "PICO 5 • consensus"
+    },
+    "gquote-37": {
+      "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+      "location": "§5.4.1 • 5"
+    },
+    "gquote-38": {
+      "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+      "location": "Clinical consideration 6"
+    },
+    "gquote-39": {
+      "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+      "location": "Clinical consideration 6"
+    },
+    "gquote-40": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=patients%20with%20low%20stroke%20severity%20%28NIHSS%200-5%29",
+      "location": "NIHSS 0–5 • trials"
+    },
+    "gquote-41": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=patients%20with%20low%20stroke%20severity%20%28NIHSS%200-5%29",
+      "location": "NIHSS 0–5 • opinion"
+    },
+    "gquote-42": {
+      "url": "https://academic.oup.com/esj/article/4/1/6/8275858#:~:text=patients%20with%20low%20stroke%20severity%20%28NIHSS%200-5%29",
+      "location": "Non-disabling • opinion"
+    },
+    "gquote-43": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "1, 2, 4, 9 and 10 • MT"
+    },
+    "gquote-44": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "1, 4 and 7 • individual review"
+    },
+    "gquote-45": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "3 • thrombocytopenia"
+    },
+    "gquote-46": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "3 • <20K • expert panel"
+    },
+    "gquote-47": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "7 • collagen vascular disease"
+    },
+    "gquote-48": {
+      "url": "https://jnis.bmj.com/content/14/10/1033",
+      "location": "11 • pregnancy with ELVO"
+    },
+    "gquote-49": {
+      "url": "https://academic.oup.com/esj/article/7/1/I/8273686#:~:text=MT%20should%20not%20prevent%20the%20initiation%20of%20IVT",
+      "location": "Abstract • direct admission • both treatments eligible"
+    },
+    "tquote-7": {
+      "url": "https://doi.org/10.1056/NEJMoa2609149",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "Symptomatic intracranial hemorrhage within 48 hours occurred in 3 patients in each group. Serious procedure-related complications occurred in 19 patients (13.2%) in the endovascular-therapy group.",
+        "emphasis": [
+          "3 patients in each group",
+          "19 patients (13.2%)"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609149?af=R&rss=currentIssue",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609149?af=R&rss=currentIssue"
+      },
+      "additionalLinks": [
+        {
+          "label": "Read the original selection or analysis passage",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609149#:~:text=a%20small%20infarct%20core%20and%20a%20large%20perfusion-mismatch%20volume"
+        }
+      ]
+    },
+    "tquote-8": {
+      "url": "https://doi.org/10.1056/NEJMoa1706442",
+      "location": "Results, safety",
+      "quotation": {
+        "text": "There were no significant differences between the two treatment groups with respect to safety outcomes, except for neurologic deterioration (P=0.04).",
+        "emphasis": [
+          "no significant differences",
+          "except for neurologic deterioration (P=0.04)"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1706442",
+        "location": "Results, safety",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1706442"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Methods)",
+          "url": "https://doi.org/10.1056/NEJMoa1706442#:~:text=a%20mismatch%20between%20the%20severity%20of%20the%20clinical%20deficit%20and%20the%20infarct%20volume"
+        }
+      ]
+    },
+    "tquote-9": {
+      "url": "https://doi.org/10.1056/NEJMoa1713973",
+      "location": "Discussion",
+      "quotation": {
+        "text": "There was an absolute difference of 28 percentage points in the rate of functional independence at 90 days in favor of the endovascular-therapy group.",
+        "emphasis": [
+          "28 percentage points",
+          "in favor of the endovascular-therapy group"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713973",
+        "location": "Discussion",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713973"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Methods)",
+          "url": "https://doi.org/10.1056/NEJMoa1713973#:~:text=a%20ratio%20of%20volume%20of%20ischemic%20tissue%20to%20initial%20infarct%20volume%20of%201.8%20or%20more"
+        }
+      ]
+    },
+    "tquote-10": {
+      "url": "https://doi.org/10.1016/S0140-6736(23)00575-5",
+      "location": "Abstract, interpretation",
+      "quotation": {
+        "text": "Selection of patients for endovascular treatment in the late window could be primarily based on the presence of collateral flow.",
+        "emphasis": [
+          "late window",
+          "presence of collateral flow"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/37003289/",
+        "location": "Abstract, interpretation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37003289/"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Findings)",
+          "url": "https://doi.org/10.1016/S0140-6736(23)00575-5#:~:text=we%20observed%20a%20shift%20towards%20better%20outcomes%20on%20the%20mRS%20for%20the%20endovascular%20treatment%20group"
+        }
+      ]
+    },
+    "tquote-11": {
+      "url": "https://doi.org/10.1056/NEJMoa2118191",
+      "location": "Results, secondary outcomes",
+      "quotation": {
+        "text": "The shift of modified Rankin scale ordinal categories generally favored the endovascular-therapy group (common odds ratio, 2.42; 95% CI, 1.46 to 4.01) (Figure 2).",
+        "emphasis": [
+          "generally favored the endovascular-therapy group",
+          "common odds ratio, 2.42"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2118191",
+        "location": "Results, secondary outcomes",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2118191"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1056/NEJMoa2118191#:~:text=The%20ordinal%20shift%20across%20the%20range%20of%20modified%20Rankin%20scale%20scores%20generally%20favored%20endovascular%20therapy."
+        }
+      ]
+    },
+    "tquote-12": {
+      "url": "https://doi.org/10.1056/NEJMoa2214403",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "The trial was stopped early for efficacy; 178 patients had been assigned to thrombectomy and 174 to medical care.",
+        "emphasis": [
+          "stopped early for efficacy"
+        ],
+        "source": "https://www.nejm.org/doi/abs/10.1056/NEJMoa2214403",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/abs/10.1056/NEJMoa2214403"
+      },
+      "additionalLinks": [
+        {
+          "label": "Read the original selection or analysis passage",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2214403#:~:text=Patients%20with%20tandem%20occlusions%20or%20isolated%20cervical%20internal%20carotid%20artery%20occlusions"
+        }
+      ]
+    },
+    "tquote-13": {
+      "url": "https://doi.org/10.1056/NEJMoa2213379",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "The trial was stopped early owing to the efficacy of endovascular therapy after the second interim analysis.",
+        "emphasis": [
+          "stopped early owing to the efficacy of endovascular therapy"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2213379",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2213379"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1056/NEJMoa2213379#:~:text=a%20shift%20in%20the%20distribution%20of%20scores%20on%20the%20modified%20Rankin%20scale%20toward%20better%20outcomes%20was%20observed%20in%20favor%20of%20endovascular%20therapy"
+        }
+      ]
+    },
+    "tquote-14": {
+      "url": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+      "location": "Abstract, findings",
+      "quotation": {
+        "text": "The trial was stopped early for efficacy after the first pre-planned interim analysis.",
+        "emphasis": [
+          "stopped early for efficacy"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/37837989/",
+        "location": "Abstract, findings",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37837989/"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Findings)",
+          "url": "https://doi.org/10.1016/S0140-6736(23)02032-9#:~:text=At%2090%20days%2C%20endovascular%20thrombectomy%20was%20associated%20with%20a%20shift%20in%20the%20distribution%20of%20scores%20on%20the%20modified%20Rankin%20Scale%20towards%20better%20outcome"
+        }
+      ]
+    },
+    "tquote-15": {
+      "url": "https://doi.org/10.1056/NEJMoa2314063",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "The trial was stopped early because results of similar trials favored thrombectomy. Approximately 35% of the patients received thrombolysis therapy.",
+        "emphasis": [
+          "results of similar trials favored thrombectomy",
+          "35% of the patients received thrombolysis therapy"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2314063",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2314063"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1056/NEJMoa2314063#:~:text=The%20median%20modified%20Rankin%20scale%20score%20at%2090%20days%20was%204%20in%20the%20thrombectomy%20group%20and%206%20in%20the%20control%20group"
+        }
+      ]
+    },
+    "tquote-16": {
+      "url": "https://doi.org/10.1001/jama.2024.13933",
+      "location": "Abstract, conclusions",
+      "quotation": {
+        "text": "Among patients with a large infarct on noncontrast CT within 24 hours, thrombectomy did not demonstrate improvement in functional outcomes.",
+        "emphasis": [
+          "large infarct on noncontrast CT within 24 hours",
+          "did not demonstrate improvement in functional outcomes"
+        ],
+        "source": "https://doi.org/10.1001/jama.2024.13933",
+        "location": "Abstract, conclusions",
+        "url": "https://doi.org/10.1001/jama.2024.13933"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1001/jama.2024.13933#:~:text=an%20adjusted%20difference%20of%200.63%20%2895%25%20credible%20interval%20%5BCrI%5D%2C%20-0.09%20to%201.34%3B%20posterior%20probability%20for%20superiority%20of%20thrombectomy%2C%20.96%29"
+        }
+      ]
+    },
+    "tquote-17": {
+      "url": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+      "location": "Abstract, interpretation",
+      "quotation": {
+        "text": "There was no evidence of a difference in favourable outcomes of patients receiving endovascular therapy compared with those receiving standard medical therapy alone.",
+        "emphasis": [
+          "no evidence of a difference in favourable outcomes"
+        ],
+        "source": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+        "location": "Abstract, interpretation",
+        "url": "https://doi.org/10.1016/S1474-4422(19)30395-3"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Findings)",
+          "url": "https://doi.org/10.1016/S1474-4422(19)30395-3#:~:text=In%20the%20intention-to-treat%20analysis%2C%20there%20was%20no%20evidence%20of%20a%20difference%20in%20the%20proportion%20of%20participants%20with%20mRS%200-3%20at%2090%20days"
+        }
+      ]
+    },
+    "tquote-18": {
+      "url": "https://doi.org/10.1056/NEJMoa2030297",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "Intravenous thrombolysis was used in 78.6% of the patients in the endovascular group and in 79.5% of those in the medical group.",
+        "emphasis": [
+          "78.6%",
+          "79.5%"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2030297",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2030297"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Methods)",
+          "url": "https://doi.org/10.1056/NEJMoa2030297#:~:text=the%20inclusion%20criteria%20were%20expanded%20to%20allow%20enrollment%20of%20patients%20who%20were%2085%20years%20of%20age%20or%20older"
+        }
+      ]
+    },
+    "tquote-19": {
+      "url": "https://doi.org/10.1056/NEJMoa2206317",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "Mortality at 90 days was 37% in the thrombectomy group and 55% in the control group (adjusted risk ratio, 0.66; 95% CI, 0.52 to 0.82).",
+        "emphasis": [
+          "37%",
+          "55%",
+          "adjusted risk ratio, 0.66"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2206317",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2206317"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Methods • exclusion)",
+          "url": "https://doi.org/10.1056/NEJMoa2206317#:~:text=a%20modified%20Rankin%20scale%20score%20of%20at%20least%201%20among%20those%2080%20years%20of%20age%20or%20older"
+        }
+      ]
+    },
+    "tquote-20": {
+      "url": "https://doi.org/10.1056/NEJMoa2207576",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "Enrollment was halted at a prespecified interim analysis because of the superiority of thrombectomy.",
+        "emphasis": [
+          "superiority of thrombectomy"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2207576",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2207576"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Methods • exclusion)",
+          "url": "https://doi.org/10.1056/NEJMoa2207576#:~:text=a%20large%20infarct%20in%20the%20brain%20stem%2C%20defined%20as%20a%20Pons-Midbrain%20Index%20of%20more%20than%202%20points"
+        }
+      ]
+    },
+    "tquote-21": {
+      "url": "https://doi.org/10.1056/NEJMoa2411668",
+      "location": "Abstract, conclusions",
+      "quotation": {
+        "text": "Endovascular treatment for acute ischemic stroke due to medium-vessel occlusion within 12 hours did not lead to better outcomes at 90 days than usual care.",
+        "emphasis": [
+          "within 12 hours",
+          "did not lead to better outcomes"
+        ],
+        "source": "https://doi.org/10.1056/NEJMoa2411668",
+        "location": "Abstract, conclusions",
+        "url": "https://doi.org/10.1056/NEJMoa2411668"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1056/NEJMoa2411668#:~:text=Mortality%20at%2090%20days%20was%2013.3%25%20in%20the%20EVT%20group%20and%208.4%25%20in%20the%20usual-care%20group"
+        }
+      ]
+    },
+    "tquote-22": {
+      "url": "https://doi.org/10.1056/NEJMoa2408954",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "Intravenous thrombolysis was given to 65.4% of the participants.",
+        "emphasis": [
+          "65.4% of the participants"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/39908430/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39908430/"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1056/NEJMoa2408954#:~:text=no%20significant%20difference%20in%20the%20distribution%20of%20modified%20Rankin%20scale%20scores%20was%20observed%20at%2090%20days"
+        }
+      ]
+    },
+    "tquote-23": {
+      "url": "https://doi.org/10.1001/jama.2026.8977",
+      "location": "Abstract, conclusions",
+      "quotation": {
+        "text": "Hemorrhagic complications were more frequent after thrombectomy.",
+        "emphasis": [
+          "more frequent after thrombectomy"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/42485024/",
+        "location": "Abstract, conclusions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42485024/"
+      },
+      "additionalLinks": [
+        {
+          "label": "Original indexed passage (Results)",
+          "url": "https://doi.org/10.1001/jama.2026.8977#:~:text=100%20of%20the%20123%20patients%20in%20the%20thrombectomy%20group%20%2881%25%29%20received%20thrombectomy"
+        }
+      ]
+    },
+    "tquote-24": {
+      "url": "https://doi.org/10.1056/NEJMoa2514120",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "The incidence of symptomatic intracranial hemorrhage was 4.7% in the thrombectomy group and 2.2% in the control group; 90-day mortality was 11.1% and 10.2%, respectively.",
+        "emphasis": [
+          "4.7%",
+          "2.2%",
+          "11.1% and 10.2%"
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2514120?af=R&rss=currentIssue",
+        "location": "Abstract, results",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2514120?af=R&rss=currentIssue"
+      },
+      "additionalLinks": [
+        {
+          "label": "Read the original selection or analysis passage",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2514120#:~:text=Violation%20of%20the%20proportional-odds%20assumption%20precluded%20the%20use%20of%20shift"
+        }
+      ]
+    },
+    "tquote-25": {
+      "url": "https://doi.org/10.1056/NEJMoa2609362",
+      "location": "Abstract, results",
+      "quotation": {
+        "text": "A total of 336 patients were included in the intention-to-treat population, with 168 assigned to each group.",
+        "emphasis": [
+          "336 patients",
+          "168 assigned to each group"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/42929656/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42929656/"
+      }
+    },
+    "tquote-26": {
+      "url": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+      "location": "Conference abstract, methods",
+      "quotation": {
+        "text": "Clinical efficacy/safety secondary outcomes include 90d disability (mRS shift), EQ-5D, MoCA, mortality and any ICH.",
+        "emphasis": [
+          "secondary outcomes",
+          "90d disability (mRS shift)"
+        ],
+        "source": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+        "location": "Conference abstract, methods",
+        "url": "https://jnis.bmj.com/content/18/Suppl_2/A120.1"
+      }
+    },
+    "extra-7": {
+      "url": "https://doi.org/10.1161/STROKEAHA.125.054161",
+      "location": "Original publication",
+      "quotation": {
+        "text": "Rates of symptomatic intracranial hemorrhage were 12.9% versus 4.5%, respectively (relative risk, 2.85 [95% CI, 0.94-8.60]).",
+        "emphasis": [
+          "12.9% versus 4.5%"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/41979451/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41979451/"
+      }
+    },
+    "extra-8": {
+      "url": "https://doi.org/10.1016/S0140-6736(26)00876-7",
+      "location": "Original publication"
+    },
+    "extra-9": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38324414/",
+      "location": "Original publication"
+    },
+    "extra-10": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34747975/",
+      "location": "Original publication"
+    },
+    "extra-11": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11869225/",
+      "location": "Original publication"
+    },
+    "extra-12": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39020409/",
+      "location": "Original publication"
+    },
+    "extra-13": {
+      "url": "https://doi.org/10.1136/svn-2025-004832",
+      "location": "Original publication"
+    },
+    "extra-14": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37491381/",
+      "location": "Original publication"
+    },
+    "extra-15": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29622556/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "The latter is explained by sluggish or stagnant flow in a patent artery caused by a distal intracranial occlusion.",
+        "emphasis": [
+          "sluggish or stagnant flow in a patent artery",
+          "distal intracranial occlusion"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29622556/",
+        "location": "Abstract, background",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29622556/"
+      }
+    },
+    "extra-16": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41583639/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "Acute MVO was defined as simultaneous occlusions of ≥2 intracranial or extracranial major vessels in either bilateral anterior circulation or anterior plus posterior circulation.",
+        "emphasis": [
+          "simultaneous occlusions of ≥2",
+          "bilateral anterior circulation or anterior plus posterior circulation"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/41583639/",
+        "location": "Abstract, methods",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41583639/"
+      }
+    },
+    "extra-17": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "Furthermore, the probability of returning to baseline function was greatest among those with greater prestroke disability in multivariable modeling.",
+        "emphasis": [
+          "returning to baseline function",
+          "greater prestroke disability"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/",
+        "location": "Discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/"
+      }
+    },
+    "extra-18": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21512176/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "ENI at 2 hours had fair accuracy to diagnose recanalization as derived from receiver operating curve analysis.",
+        "emphasis": [
+          "fair accuracy to diagnose recanalization"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/21512176/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21512176/"
+      }
+    },
+    "extra-19": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33685983/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "Among patients who underwent repeated imaging because of clinical improvement, the LVO had resolved in 50/86 (58%).",
+        "emphasis": [
+          "clinical improvement",
+          "50/86 (58%)"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/33685983/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33685983/"
+      }
+    },
+    "extra-20": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38576067/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "A total of 504 patients were included, of whom 22% experienced inter-hospital improvement, 14% deterioration, and 64% were stable.",
+        "emphasis": [
+          "22% experienced inter-hospital improvement",
+          "14% deterioration"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/38576067/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38576067/"
+      }
+    },
+    "extra-21": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40249189/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "Ten patients (76.9%) who developed recurrent LVO had a thrombus in the same vessel as the initial occlusion.",
+        "emphasis": [
+          "76.9%",
+          "same vessel as the initial occlusion"
+        ],
+        "source": "https://pubmed.ncbi.nlm.nih.gov/40249189/",
+        "location": "Abstract, results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40249189/"
+      }
+    },
+    "extra-22": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33910367/",
+      "location": "Original publication"
+    },
+    "extra-23": {
+      "url": "https://clinicaltrials.gov/study/NCT05326932",
+      "location": "Original publication"
+    },
+    "extra-24": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13145105/",
+      "location": "Original publication",
+      "quotation": {
+        "text": "The primary endpoint, successful reperfusion without sICH, favored the treatment arm, 86.3% vs. 27.7%, p<0.001.",
+        "emphasis": [
+          "successful reperfusion without sICH",
+          "86.3% vs. 27.7%"
+        ],
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13145105/",
+        "location": "Conference abstract, results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13145105/"
+      }
+    },
+    "extra-25": {
+      "url": "https://clinicaltrials.gov/study/NCT05152524",
+      "location": "Original publication"
+    },
+    "ongoing-7": {
+      "url": "https://neuroprecisionlab.org/dusk-synopsis.pdf",
+      "location": "Original publication"
+    },
+    "ongoing-8": {
+      "url": "https://clinicaltrials.gov/study/NCT07323368",
+      "location": "Original publication"
+    },
+    "ongoing-9": {
+      "url": "https://cdn.clinicaltrials.gov/large-docs/97/NCT07843797/Prot_000.pdf",
+      "location": "Original publication"
+    },
+    "ongoing-10": {
+      "url": "https://www.nihstrokenet.org/trials/step-trial/domain-a-synopsis",
+      "location": "Original publication"
+    },
+    "ongoing-11": {
+      "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389533",
+      "location": "Original publication"
+    },
+    "trial-7": {
+      "url": "https://doi.org/10.1056/NEJMoa2609149",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://doi.org/10.1136/svn-2025-004832"
+        }
+      ]
+    },
+    "trial-8": {
+      "url": "https://doi.org/10.1056/NEJMoa1706442",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+        }
+      ]
+    },
+    "trial-9": {
+      "url": "https://doi.org/10.1056/NEJMoa1706442",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+        }
+      ]
+    },
+    "trial-10": {
+      "url": "https://doi.org/10.1056/NEJMoa1706442",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+        }
+      ]
+    },
+    "trial-11": {
+      "url": "https://doi.org/10.1056/NEJMoa1713973",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/15/NCT02586415/Prot_001.pdf#page=11"
+        }
+      ]
+    },
+    "trial-12": {
+      "url": "https://doi.org/10.1016/S0140-6736(23)00575-5",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903604/"
+        }
+      ]
+    },
+    "trial-13": {
+      "url": "https://doi.org/10.1056/NEJMoa2118191",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918370/"
+        }
+      ]
+    },
+    "trial-14": {
+      "url": "https://doi.org/10.1056/NEJMoa2118191",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918370/"
+        }
+      ]
+    },
+    "trial-15": {
+      "url": "https://doi.org/10.1056/NEJMoa2214403",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=8"
+        }
+      ]
+    },
+    "trial-16": {
+      "url": "https://doi.org/10.1056/NEJMoa2214403",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=8"
+        }
+      ]
+    },
+    "trial-17": {
+      "url": "https://doi.org/10.1056/NEJMoa2213379",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+        }
+      ]
+    },
+    "trial-18": {
+      "url": "https://doi.org/10.1056/NEJMoa2213379",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+        }
+      ]
+    },
+    "trial-19": {
+      "url": "https://doi.org/10.1056/NEJMoa2213379",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+        }
+      ]
+    },
+    "trial-20": {
+      "url": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1474442224002783"
+        }
+      ]
+    },
+    "trial-21": {
+      "url": "https://doi.org/10.1056/NEJMoa2314063",
+      "location": "Trial paper"
+    },
+    "trial-22": {
+      "url": "https://doi.org/10.1056/NEJMoa2314063",
+      "location": "Trial paper"
+    },
+    "trial-23": {
+      "url": "https://doi.org/10.1056/NEJMoa2314063",
+      "location": "Trial paper"
+    },
+    "trial-24": {
+      "url": "https://doi.org/10.1056/NEJMoa2314063",
+      "location": "Trial paper"
+    },
+    "trial-25": {
+      "url": "https://doi.org/10.1001/jama.2024.13933",
+      "location": "Trial paper"
+    },
+    "trial-26": {
+      "url": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT02441556"
+        }
+      ]
+    },
+    "trial-27": {
+      "url": "https://doi.org/10.1056/NEJMoa2030297",
+      "location": "Trial paper"
+    },
+    "trial-28": {
+      "url": "https://doi.org/10.1056/NEJMoa2030297",
+      "location": "Trial paper"
+    },
+    "trial-29": {
+      "url": "https://doi.org/10.1056/NEJMoa2206317",
+      "location": "Trial paper"
+    },
+    "trial-30": {
+      "url": "https://doi.org/10.1056/NEJMoa2206317",
+      "location": "Trial paper"
+    },
+    "trial-31": {
+      "url": "https://doi.org/10.1056/NEJMoa2207576",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT02737189"
+        }
+      ]
+    },
+    "trial-32": {
+      "url": "https://doi.org/10.1056/NEJMoa2207576",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT02737189"
+        }
+      ]
+    },
+    "trial-33": {
+      "url": "https://doi.org/10.1056/NEJMoa2411668",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11528926/"
+        }
+      ]
+    },
+    "trial-34": {
+      "url": "https://doi.org/10.1056/NEJMoa2408954",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569446/"
+        }
+      ]
+    },
+    "trial-35": {
+      "url": "https://doi.org/10.1056/NEJMoa2408954",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569446/"
+        }
+      ]
+    },
+    "trial-36": {
+      "url": "https://doi.org/10.1001/jama.2026.8977",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT05030142"
+        }
+      ]
+    },
+    "trial-37": {
+      "url": "https://doi.org/10.1001/jama.2026.8977",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT05030142"
+        }
+      ]
+    },
+    "trial-38": {
+      "url": "https://doi.org/10.1056/NEJMoa2514120",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT06146790"
+        }
+      ]
+    },
+    "trial-39": {
+      "url": "https://doi.org/10.1056/NEJMoa2514120",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT06146790"
+        }
+      ]
+    },
+    "trial-40": {
+      "url": "https://doi.org/10.1056/NEJMoa2609362",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT05326932"
+        }
+      ]
+    },
+    "trial-41": {
+      "url": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+      "location": "Trial paper",
+      "additionalLinks": [
+        {
+          "label": "Original selection criteria / protocol",
+          "url": "https://clinicaltrials.gov/study/NCT05152524"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const data=require('../data/mt/evidence.json'),engine=require('../js/mt-evidence-engine.js');
+const review=require('../data/mt/passages.json');
 const ui=fs.readFileSync(__dirname+'/../js/mt-evidence-ui.js','utf8');
 class Element {
  constructor(tag){this.tagName=tag;this.children=[];this.dataset={};this.handlers={};this.hidden=false;this._text='';}
@@ -23,7 +24,7 @@ async function render(values){
  form.closest=()=>workspace;
  const document={getElementById:id=>({'mt-form':form,'mt-case-results':results,'mt-errors':errors})[id],
    createElement:tag=>new Element(tag),createTextNode:t=>{const e=new Element('#text');e.textContent=t;return e;}};
- const context=vm.createContext({document,window:{MTEvidence:engine},console,fetch:async()=>({ok:true,json:async()=>data}),setTimeout});
+ const context=vm.createContext({document,window:{MTEvidence:engine},console,fetch:async(url)=>({ok:true,json:async()=>url.includes('/passages.json')?review:data}),setTimeout});
  vm.runInContext(ui,context);
  await form.handlers.submit({preventDefault(){}});
  assert.equal(errors.hidden,true,errors.textContent);
@@ -36,7 +37,7 @@ test('case results omit legacy headings and group guideline contexts under their
  assert.match(find(results,'mt-guidelines').textContent,/ASPECTS 0/);
  assert.match(find(results,'mt-guidelines').textContent,/Class 2a/);
  assert.match(find(results,'mt-guidelines').textContent,/Moderate-quality randomised evidence/);
- assert.ok(find(results,'mt-guidelines').walk().some(el=>el.tagName==='strong'&&el.textContent.includes('“')));
+ assert.ok(find(results,'mt-guidelines').walk().some(el=>el.tagName==='a'&&el.textContent==='Read full guideline recommendation'&&el.href.includes('#page=')));
  assert.doesNotMatch(results.textContent,/Evidence for selected case|Complete evidence library|Edge cases|• A7/);
  assert.equal(find(results,'mt-ongoing'),undefined);
 });
@@ -45,7 +46,10 @@ test('incomplete basilar search displays source grade meaning without assuming a
  const guide=find(results,'mt-guidelines');
  assert.match(guide.textContent,/Weak recommendation; benefit less certain \(Class 2b\)/);
  assert.match(guide.textContent,/Moderate-quality randomised evidence \(B-R\)/);
- assert.match(guide.textContent,/is not well established/);
+ assert.match(guide.textContent,/future investigation of EVT in patients with an NIHSS stroke severity score of 6 to 9 at presentation is warranted/);
+ assert.ok(guide.walk().some(el=>el.tagName==='strong'&&el.textContent.includes('NIHSS stroke severity score of 6 to 9')));
+ assert.ok(guide.walk().some(el=>el.tagName==='blockquote' && el.textContent.includes('“Therefore, future investigation') && el.textContent.includes('warranted.”')));
+ assert.ok(guide.walk().some(el=>el.tagName==='a'&&el.textContent==='Read full guideline recommendation'&&el.href.endsWith('#page=57')));
  assert.match(results.textContent,/Age not entered/);
  assert.equal(guide.walk().filter(el=>el.dataset.status==='consistent').length,0);
 });
@@ -54,4 +58,18 @@ test('no persistent target omits the randomised trial and ongoing trial headings
  assert.equal(find(results,'mt-trials'),undefined);
  assert.equal(find(results,'mt-ongoing'),undefined);
  assert.doesNotMatch(results.textContent,/comparison withheld|No automated treatment decision/);
+});
+
+test('complete trial quotations use only source text and emphasise relevant phrases',async()=>{
+ const results=await render({site:'m3',confirmed:'confirmed',age:65,nihss:10,aspects:10,mrs:0});
+ const trials=find(results,'mt-trials');
+ const oriental=trials.walk().find(el=>el.tagName==='details'&&el.querySelector('summary').textContent.startsWith('ORIENTAL-MeVO'));
+ assert.ok(oriental);
+ const quotes=oriental.walk().filter(el=>el.tagName==='blockquote');
+ assert.equal(quotes.length,1);
+ const q=review.records['tquote-24'].quotation;
+ assert.ok(quotes[0].textContent.includes('“'+q.text+'”'));
+ for(const phrase of q.emphasis)assert.ok(quotes[0].walk().some(el=>el.tagName==='strong'&&el.textContent===phrase));
+ assert.ok(oriental.walk().some(el=>el.tagName==='a'&&el.textContent==='Read the complete trial paper'));
+ assert.doesNotMatch(results.textContent,/Direct excerpt/);
 });
