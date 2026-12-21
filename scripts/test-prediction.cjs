@@ -18,7 +18,7 @@ function config(page) {
     return JSON.parse(page.match(/<script id="prediction-config" type="application\/json">(.*?)<\/script>/s)[1]);
 }
 test('every calculator and comparison has a distinct canonical route and static source links', () => {
-    assert.equal(paths.length, 17);
+    assert.equal(paths.length, 18);
     const titles = new Set();
     const keys = new Set();
     const directory = read('prediction/index.html');
@@ -32,6 +32,12 @@ test('every calculator and comparison has a distinct canonical route and static 
         assert.match(html, /<meta name="description" content="[^"]+"/);
         assert.equal((html.match(/<h1>/g) || []).length, 1);
         if (route === '/prediction/') continue;
+        if (route === '/prediction/mechanical-thrombectomy/') {
+            assert.ok(directory.includes('href="'+route+'"'));
+            assert.match(html, /Complete evidence library/);
+            assert.match(html, /mt-evidence-engine.js/);
+            continue;
+        }
         assert.ok(directory.includes('href="'+route+'"'));
         assert.match(html, /Original publications/);
         assert.match(html, /https:\/\/(doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)\//);
@@ -59,7 +65,7 @@ test('legacy URL mapping targets canonical comparison or calculator pages', () =
     assert.ok(!read('sitemap.xml').includes('/calc.html'));
 });
 test('shared UI computes each complete single score identically to scores.js', () => {
-    for (const route of paths.filter(route=>route !== '/prediction/')) {
+    for (const route of paths.filter(route=>route !== '/prediction/' && route !== '/prediction/mechanical-thrombectomy/')) {
         const c = config(read(route.slice(1)+'index.html'));
         if (!c.score) continue;
         const base = engine();

@@ -15,7 +15,7 @@ const paths = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\
    assert.equal(resp.status(),200,route);
    assert.equal(await page.locator('h1').count(),1);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,route+' horizontal overflow');
-   if(route==='/prediction/')continue;
+   if(route==='/prediction/'||route==='/prediction/mechanical-thrombectomy/')continue;
    await page.waitForFunction(()=>window.predictionApp && !document.getElementById('prediction-app').hasAttribute('v-cloak'));
    await page.getByRole('button',{name:'Calculate',exact:true}).click();
    assert.ok(!(await page.locator('section[aria-label="Calculation results"]').innerText()).includes('NaN'),route+' blank');

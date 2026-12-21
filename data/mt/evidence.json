@@ -1,0 +1,5198 @@
+{
+  "source": "NeuroTool_MT_Evidence.xlsx",
+  "reviewed": "2026-12-21",
+  "sha256": "a4667831f0d88d19a7741f956adb22eb9bde845d156bf4123f31acc2f9ab140c",
+  "sheets": [
+    {
+      "id": "edge",
+      "name": "Edge cases",
+      "description": "NeuroTool   •   21 December 2026   •   Source index for clinical review. Each blue link opens the source. Read the complete criteria before applying an excerpt.",
+      "headers": [
+        "Topic",
+        "Anatomy or setting",
+        "Original source",
+        "Location",
+        "Indexed criteria and context",
+        "Grade or design",
+        "Cross-reference"
+      ],
+      "rows": [
+        {
+          "id": "edge-7",
+          "row": 7,
+          "values": {
+            "Topic": "ASPECTS 0",
+            "Anatomy or setting": "ICA/M1 • ≤6 h",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 4†",
+            "Indexed criteria and context": "0–2 • age <80 • NIHSS ≥6 • mRS 0–1 • no significant mass effect",
+            "Grade or design": "2a / B-R • A2",
+            "Cross-reference": "Z1 • grouped 0–2 only"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-8",
+          "row": 8,
+          "values": {
+            "Topic": "ASPECTS 0",
+            "Anatomy or setting": "ICA/M1 • 0–6 h",
+            "Original source": "SVIN 2025",
+            "Location": "Early table",
+            "Indexed criteria and context": "NCCT or MRI • 0–5 • age 18–80 • mRS 0–1",
+            "Grade or design": "1 / A • L1",
+            "Cross-reference": "LASTE • known vs unknown onset"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "edge-9",
+          "row": 9,
+          "values": {
+            "Topic": "ASPECTS 0",
+            "Anatomy or setting": "ICA/M1 • 6–24 h",
+            "Original source": "SVIN 2025",
+            "Location": "Late table",
+            "Indexed criteria and context": "NCCT or MRI • 0–2 • age 18–80 • mRS 0–1",
+            "Grade or design": "2b / B-R • L2",
+            "Cross-reference": "Separate CTP row in Guidelines"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "edge-10",
+          "row": 10,
+          "values": {
+            "Topic": "ASPECTS 0",
+            "Anatomy or setting": "ICA/M1 • ≤24 h",
+            "Original source": "ANGEL-ASPECT",
+            "Location": "Core route",
+            "Indexed criteria and context": "ASPECTS <3 • core 70–100 mL • see Trial selection",
+            "Grade or design": "Trial criteria",
+            "Cross-reference": "Z1 • no zero-only effect estimate"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2213379"
+          }
+        },
+        {
+          "id": "edge-11",
+          "row": 11,
+          "values": {
+            "Topic": "ASPECTS 0",
+            "Anatomy or setting": "ICA/M1 • population",
+            "Original source": "LASTE subgroup",
+            "Location": "LASTE post hoc",
+            "Indexed criteria and context": "ASPECTS 0–2 combined • n = 181",
+            "Grade or design": "Subgroup",
+            "Cross-reference": "See Further evidence"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1161/STROKEAHA.125.054161"
+          }
+        },
+        {
+          "id": "edge-12",
+          "row": 12,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "Anterior LVO • 0–5",
+            "Original source": "MILD-MT",
+            "Location": "Protocol • Box 1",
+            "Indexed criteria and context": "Age 18–80 • mRS 0 • ASPECTS ≥6 • core ≤50 mL AND mismatch ≥50 mL",
+            "Grade or design": "RCT • 2026",
+            "Cross-reference": "Results • complications and efficacy"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2609149"
+          }
+        },
+        {
+          "id": "edge-13",
+          "row": 13,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "LVO • disabling / worsening / non-disabling",
+            "Original source": "ESO/ESMINT 2019",
+            "Location": "NIHSS 0–5",
+            "Indexed criteria and context": "Trial availability • disabling deficit • clinical course after IVT",
+            "Grade or design": "Historical • H1–H3",
+            "Cross-reference": "Predates MILD-MT"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "edge-14",
+          "row": 14,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "M2–3, A2–3, P2–3",
+            "Original source": "ESCAPE-MeVO",
+            "Location": "Protocol • table 1",
+            "Indexed criteria and context": "NIHSS 3–5 + disabling • <12 h • salvageable tissue",
+            "Grade or design": "RCT",
+            "Cross-reference": "Overall endpoint mRS 0–1"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2411668"
+          }
+        },
+        {
+          "id": "edge-15",
+          "row": 15,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "Distal / medium",
+            "Original source": "DISTAL",
+            "Location": "Protocol • table",
+            "Indexed criteria and context": "NIHSS ≥4 OR clearly disabling • late mismatch route",
+            "Grade or design": "RCT",
+            "Cross-reference": "Overall ordinal mRS"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2408954"
+          }
+        },
+        {
+          "id": "edge-16",
+          "row": 16,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "BA • 6–9",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.3 • 2",
+            "Indexed criteria and context": "mRS 0–1 • pc ≥6 • EVT within 24 h",
+            "Grade or design": "2b / B-R • A7",
+            "Cross-reference": "Compare ESO PICO 4"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-17",
+          "row": 17,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "BA • <10",
+            "Original source": "ESO/ESMINT 2024",
+            "Location": "PICO 4–5",
+            "Indexed criteria and context": "pc 7–10 • see severity and BMT caveats",
+            "Grade or design": "Weak / very low • E2",
+            "Cross-reference": "BAOCHE amendment • NIHSS ≥6"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "edge-18",
+          "row": 18,
+          "values": {
+            "Topic": "M2",
+            "Anatomy or setting": "Dominant proximal",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 7",
+            "Indexed criteria and context": "≤6 h • NIHSS ≥6 • mRS 0–1 • ASPECTS ≥6",
+            "Grade or design": "2a / B-NR • A2 + A4",
+            "Cross-reference": "Compare SVIN pp 5, 7"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-19",
+          "row": 19,
+          "values": {
+            "Topic": "M2",
+            "Anatomy or setting": "Proximal codominant",
+            "Original source": "SVIN 2026",
+            "Location": "p 5 • M2",
+            "Indexed criteria and context": "Disabling • proximal and/or dominant • separate codominant row at ≥6",
+            "Grade or design": "IIa and IIb overlap",
+            "Cross-reference": "M1 and M2 excerpt IDs"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-20",
+          "row": 20,
+          "values": {
+            "Topic": "M2",
+            "Anatomy or setting": "Non- or codominant",
+            "Original source": "ORIENTAL-MeVO",
+            "Location": "Registry • inclusion",
+            "Indexed criteria and context": "M2 diameter ≤2 mm • NIHSS ≥6 • see late imaging criteria",
+            "Grade or design": "RCT",
+            "Cross-reference": "Results • all territories"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2514120"
+          }
+        },
+        {
+          "id": "edge-21",
+          "row": 21,
+          "values": {
+            "Topic": "M3 / M4",
+            "Anatomy or setting": "Distal MCA • 0–6 h",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 8",
+            "Indexed criteria and context": "Functional outcomes • separate device recommendation §4.7.4 • 5",
+            "Grade or design": "3 No benefit / A • A5",
+            "Cross-reference": "See also SVIN p 7"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-22",
+          "row": 22,
+          "values": {
+            "Topic": "M3 / M4",
+            "Anatomy or setting": "Routine",
+            "Original source": "SVIN 2026",
+            "Location": "p 7 • MCA",
+            "Indexed criteria and context": "M3 or M4",
+            "Grade or design": "III / B-R • M3",
+            "Cross-reference": "Separate selected cases below"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-23",
+          "row": 23,
+          "values": {
+            "Topic": "M3 / M4",
+            "Anatomy or setting": "Selected",
+            "Original source": "SVIN 2026",
+            "Location": "p 7 • MCA",
+            "Indexed criteria and context": "Severe deficit + favourable imaging + poor response to IVT",
+            "Grade or design": "IIb / C-LD • M2",
+            "Cross-reference": "ESCAPE-MeVO, DISTAL"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-24",
+          "row": 24,
+          "values": {
+            "Topic": "M3",
+            "Anatomy or setting": "Primary M3",
+            "Original source": "German Stroke Registry",
+            "Location": "German registry",
+            "Indexed criteria and context": "n = 11 • uncontrolled",
+            "Grade or design": "Registry",
+            "Cross-reference": "See Further evidence"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/39020409/"
+          }
+        },
+        {
+          "id": "edge-25",
+          "row": 25,
+          "values": {
+            "Topic": "Distal ACA",
+            "Anatomy or setting": "Isolated A2 / A3",
+            "Original source": "SVIN 2026",
+            "Location": "p 7 • ACA",
+            "Indexed criteria and context": "Routine vs disabling + large territory at risk + favourable imaging + good baseline function",
+            "Grade or design": "III vs IIb • M6, M4",
+            "Cross-reference": "Compare AHA §4.7.2 • 8"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-26",
+          "row": 26,
+          "values": {
+            "Topic": "PCA",
+            "Anatomy or setting": "Isolated P1 / P2 / P3",
+            "Original source": "SVIN 2026",
+            "Location": "p 7 • PCA",
+            "Indexed criteria and context": "Routine vs severe disabling deficit OR inability to receive IVT",
+            "Grade or design": "III vs IIb • M7, M2",
+            "Cross-reference": "NICE §1.4.7 • proximal only"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-27",
+          "row": 27,
+          "values": {
+            "Topic": "Isolated ICA",
+            "Anatomy or setting": "Cervical • no intracranial occlusion",
+            "Original source": "ETIICA",
+            "Location": "ETIICA",
+            "Indexed criteria and context": "998 patients • isolated cervical ICA • ≤24 h",
+            "Grade or design": "Observational",
+            "Cross-reference": "See Further evidence"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11869225/"
+          }
+        },
+        {
+          "id": "edge-28",
+          "row": 28,
+          "values": {
+            "Topic": "Isolated ICA",
+            "Anatomy or setting": "Cervical • no intracranial occlusion",
+            "Original source": "SELECT2",
+            "Location": "Methods",
+            "Indexed criteria and context": "Isolated cervical ICA permitted • large core trial",
+            "Grade or design": "Trial inclusion only",
+            "Cross-reference": "No isolated-ICA estimate here"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2214403"
+          }
+        },
+        {
+          "id": "edge-29",
+          "row": 29,
+          "values": {
+            "Topic": "Isolated ICA",
+            "Anatomy or setting": "Cervical • no intracranial occlusion",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.12 • 1",
+            "Indexed criteria and context": "Emergency CEA within 48 h • procedure-specific",
+            "Grade or design": "CEA only • 3 / B-NR",
+            "Cross-reference": "No MT grade inferred"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-30",
+          "row": 30,
+          "values": {
+            "Topic": "Tandem",
+            "Anatomy or setting": "Extracranial + intracranial",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.4 • 6",
+            "Indexed criteria and context": "Acute treatment of both • includes emergent extracranial stenting",
+            "Grade or design": "2b / B-NR • A9",
+            "Cross-reference": "Distinct from isolated cervical ICA"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-31",
+          "row": 31,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "No CTP or MRI",
+            "Original source": "TESLA",
+            "Location": "NCCT + CTA",
+            "Indexed criteria and context": "ASPECTS 2–5 • ≤24 h",
+            "Grade or design": "RCT",
+            "Cross-reference": "Pr 0.96 • boundary 0.975"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1001/jama.2024.13933"
+          }
+        },
+        {
+          "id": "edge-32",
+          "row": 32,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "No CTP required",
+            "Original source": "TENSION",
+            "Location": "NCCT or DWI",
+            "Indexed criteria and context": "ASPECTS 3–5 • ≤11 h randomisation • ≤12 h expected completion",
+            "Grade or design": "RCT",
+            "Cross-reference": "See final cohort methods"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1016/S0140-6736(23)02032-9"
+          }
+        },
+        {
+          "id": "edge-33",
+          "row": 33,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "No CTP required",
+            "Original source": "SVIN 2025",
+            "Location": "Early and late tables",
+            "Indexed criteria and context": "NCCT/MRI • 0–5 early • 3–5 late • separate 0–2 late",
+            "Grade or design": "L1 and L2",
+            "Cross-reference": "See age and mRS fields"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "edge-34",
+          "row": 34,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "No perfusion • 6–12 h vs 12–24 h",
+            "Original source": "UK & Ireland 2023",
+            "Location": "§3.5 I",
+            "Indexed criteria and context": "ASPECTS ≥3 • 12–24 h additional CT/MR mismatch >15 mL",
+            "Grade or design": "U1 and U2",
+            "Cross-reference": "Compare DEFUSE 3 ≥15 mL"
+          },
+          "links": {
+            "Original source": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "edge-35",
+          "row": 35,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "≥150 mL • beyond 6 h",
+            "Original source": "ATLAS",
+            "Location": "ATLAS",
+            "Indexed criteria and context": "Individual patient meta-analysis • see qualification",
+            "Grade or design": "Z2",
+            "Cross-reference": "See Z3 • mismatch data"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1016/S0140-6736(26)00876-7"
+          }
+        },
+        {
+          "id": "edge-36",
+          "row": 36,
+          "values": {
+            "Topic": "Large core",
+            "Anatomy or setting": "Absent mismatch",
+            "Original source": "SELECT2 imaging",
+            "Location": "SELECT2 imaging",
+            "Indexed criteria and context": "Measured mismatch status vs unavailable imaging",
+            "Grade or design": "Exploratory",
+            "Cross-reference": "See Further evidence"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/38324414/"
+          }
+        },
+        {
+          "id": "edge-37",
+          "row": 37,
+          "values": {
+            "Topic": "Posterior",
+            "Anatomy or setting": "Low pc-ASPECTS",
+            "Original source": "ESO/ESMINT 2024",
+            "Location": "PICO 5",
+            "Indexed criteria and context": "pc 0–6 vs very extensive bilateral and/or brainstem lesions",
+            "Grade or design": "E3 and E4",
+            "Cross-reference": "Separate consensus vote"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "edge-38",
+          "row": 38,
+          "values": {
+            "Topic": "Posterior",
+            "Anatomy or setting": "PMI • conflicting text",
+            "Original source": "BAOCHE",
+            "Location": "Exclusion criteria",
+            "Indexed criteria and context": "UK evidence text U4 vs BAOCHE methods • UK §3.5 K qualitative",
+            "Grade or design": "PMI >2 excluded in trial",
+            "Cross-reference": "See both original sources"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2207576"
+          }
+        },
+        {
+          "id": "edge-39",
+          "row": 39,
+          "values": {
+            "Topic": "Very late window",
+            "Anatomy or setting": "Anterior LVO • 24–72 h",
+            "Original source": "LATE-MT",
+            "Location": "Methods and results",
+            "Indexed criteria and context": "Selected patients with salvageable tissue • 336 in ITT • functional outcome and safety",
+            "Grade or design": "Randomised trial",
+            "Cross-reference": "Trial selection • Results • Z17"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1056/NEJMoa2609362"
+          }
+        },
+        {
+          "id": "edge-40",
+          "row": 40,
+          "values": {
+            "Topic": "Very late window",
+            "Anatomy or setting": "LATE-MT • selection",
+            "Original source": "NCT05326932",
+            "Location": "Eligibility • items 1–5",
+            "Indexed criteria and context": "Presentation 24–72 h after onset or LSW • NIHSS ≥6 at randomisation • CTP criteria",
+            "Grade or design": "Registry • trial only",
+            "Cross-reference": "Z17 • Notes, item 1"
+          },
+          "links": {
+            "Original source": "https://clinicaltrials.gov/study/NCT05326932"
+          }
+        },
+        {
+          "id": "edge-41",
+          "row": 41,
+          "values": {
+            "Topic": "Isolated ICA",
+            "Anatomy or setting": "Subterminal intracranial ICA-I",
+            "Original source": "German Stroke Registry",
+            "Location": "Abstract • methods",
+            "Indexed criteria and context": "Patent terminus • no MCA or ACA extension • ICA-I vs ICA-E vs ICA-T",
+            "Grade or design": "EVT registry • no medical control",
+            "Cross-reference": "Z8 • definitions in Notes"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/37491381/"
+          }
+        },
+        {
+          "id": "edge-42",
+          "row": 42,
+          "values": {
+            "Topic": "Carotid anatomy",
+            "Anatomy or setting": "Cervical ICA pseudo-occlusion",
+            "Original source": "MR CLEAN substudy",
+            "Location": "Background and results",
+            "Indexed criteria and context": "Patent cervical ICA • distal intracranial culprit • 17/46 with DSA in substudy",
+            "Grade or design": "MR CLEAN substudy",
+            "Cross-reference": "Z9 • see also Tandem and Isolated ICA"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/29622556/"
+          }
+        },
+        {
+          "id": "edge-43",
+          "row": 43,
+          "values": {
+            "Topic": "M2",
+            "Anatomy or setting": "Exactly 50% of MCA territory",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.2 • support 7",
+            "Indexed criteria and context": "Dominant branch definition ≥50% • arterial territory, independent of hemisphere",
+            "Grade or design": "Definition • no separate grade",
+            "Cross-reference": "Review proximal M2 criteria • A2 + A4"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-44",
+          "row": 44,
+          "values": {
+            "Topic": "M2",
+            "Anatomy or setting": "Exactly 50% of MCA territory",
+            "Original source": "SVIN 2026",
+            "Location": "M2 anatomy • definition",
+            "Indexed criteria and context": "Typical dominant branch definition >50% • review proximal and codominant categories separately",
+            "Grade or design": "Descriptive definition",
+            "Cross-reference": "Compare AHA §4.7.2 • 7 and SVIN pp 5, 7"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "edge-45",
+          "row": 45,
+          "values": {
+            "Topic": "Posterior",
+            "Anatomy or setting": "Proximal or middle BA",
+            "Original source": "ESO/ESMINT 2024",
+            "Location": "PICO 4 • footnote",
+            "Indexed criteria and context": "NIHSS ≥10 • stronger treatment effect in proximal and middle locations vs distal BA",
+            "Grade or design": "Subgroup • weak / very low",
+            "Cross-reference": "E1 • PICO 2–5"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "edge-46",
+          "row": 46,
+          "values": {
+            "Topic": "Posterior",
+            "Anatomy or setting": "Distal BA",
+            "Original source": "ESO/ESMINT 2024",
+            "Location": "PICO 4 • footnote",
+            "Indexed criteria and context": "Distal BA • effect modification by location • NIHSS ≥10 and <10 indexed separately",
+            "Grade or design": "Subgroup • weak / very low",
+            "Cross-reference": "E1 and E2 • no site-only exclusion"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "edge-47",
+          "row": 47,
+          "values": {
+            "Topic": "Multiple occlusions",
+            "Anatomy or setting": "Bilateral anterior circulation",
+            "Original source": "Multivessel cohort",
+            "Location": "Methods and results",
+            "Indexed criteria and context": "Bilateral ICA or bilateral MCA • simultaneous • target order",
+            "Grade or design": "EVT cohort",
+            "Cross-reference": "Z10 • evidence insufficient for target order"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/41583639/"
+          }
+        },
+        {
+          "id": "edge-48",
+          "row": 48,
+          "values": {
+            "Topic": "Multiple occlusions",
+            "Anatomy or setting": "Anterior and posterior circulation",
+            "Original source": "Multivessel cohort",
+            "Location": "Methods and results",
+            "Indexed criteria and context": "VA + distal MCA or ICA + distal PCA • simultaneous • target order",
+            "Grade or design": "EVT cohort",
+            "Cross-reference": "Z10 • evidence insufficient for target order"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/41583639/"
+          }
+        },
+        {
+          "id": "edge-49",
+          "row": 49,
+          "values": {
+            "Topic": "Prestroke mRS 3",
+            "Anatomy or setting": "Anterior LVO • 6–24 h",
+            "Original source": "CLEAR + RESCUE-Japan",
+            "Location": "Results • prestroke mRS",
+            "Indexed criteria and context": "205 with mRS 3 • 90-day return to baseline • treatment estimate pooled across mRS 2–4",
+            "Grade or design": "Observational • Class III",
+            "Cross-reference": "Z11 • early window in AHA §4.7.2 • 6"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/"
+          }
+        },
+        {
+          "id": "edge-50",
+          "row": 50,
+          "values": {
+            "Topic": "Prestroke mRS 4",
+            "Anatomy or setting": "Anterior LVO • 6–24 h",
+            "Original source": "CLEAR + RESCUE-Japan",
+            "Location": "Results • prestroke mRS",
+            "Indexed criteria and context": "73 with mRS 4 • 90-day return to baseline • treatment estimate pooled across mRS 2–4",
+            "Grade or design": "Observational • Class III",
+            "Cross-reference": "Z11 • evidence insufficient for a separate trial estimate"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/"
+          }
+        },
+        {
+          "id": "edge-51",
+          "row": 51,
+          "values": {
+            "Topic": "IVT and MT",
+            "Anatomy or setting": "Both treatments indicated",
+            "Original source": "ESO/ESMINT 2022",
+            "Location": "Abstract • direct admission",
+            "Indexed criteria and context": "Anterior LVO • admission to MT centre within 4.5 h • IVT and MT timing",
+            "Grade or design": "Strong / moderate",
+            "Cross-reference": "B1 • see Guidelines"
+          },
+          "links": {
+            "Original source": "https://academic.oup.com/esj/article/7/1/I/8273686"
+          }
+        },
+        {
+          "id": "edge-52",
+          "row": 52,
+          "values": {
+            "Topic": "Improvement",
+            "Anatomy or setting": "After IVT • persistent LVO",
+            "Original source": "Kharitonova et al.",
+            "Location": "Methods and results",
+            "Indexed criteria and context": "NIHSS improvement vs vessel patency • record current deficit and confirmed residual occlusion separately",
+            "Grade or design": "IVT registry • no MT comparison",
+            "Cross-reference": "Z12 • B1 • Low NIHSS"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/21512176/"
+          }
+        },
+        {
+          "id": "edge-53",
+          "row": 53,
+          "values": {
+            "Topic": "Improvement",
+            "Anatomy or setting": "Documented recanalisation",
+            "Original source": "Transfer cohort",
+            "Location": "Results • transfers",
+            "Indexed criteria and context": "Index LVO resolved • 50/86 transfers reassessed after improvement • selected cohort",
+            "Grade or design": "Observational • no IVT-only estimate",
+            "Cross-reference": "Z13 • separate from persistent LVO"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/33685983/"
+          }
+        },
+        {
+          "id": "edge-54",
+          "row": 54,
+          "values": {
+            "Topic": "Deterioration",
+            "Anatomy or setting": "During transfer for MT",
+            "Original source": "Change in NIHSS",
+            "Location": "Methods and results",
+            "Indexed criteria and context": "Referring vs arrival NIHSS • increase ≥4 points and ≥25% • study definition only",
+            "Grade or design": "Observational • 504 patients",
+            "Cross-reference": "Z14 • no MT threshold inferred"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/38576067/"
+          }
+        },
+        {
+          "id": "edge-55",
+          "row": 55,
+          "values": {
+            "Topic": "Re-occlusion",
+            "Anatomy or setting": "After successful MT",
+            "Original source": "Recurrence after MT",
+            "Location": "Results • recurrent LVO",
+            "Indexed criteria and context": "Same vessel vs new vessel • 10/13 same vessel • 8/13 within 24 h",
+            "Grade or design": "Observational",
+            "Cross-reference": "Z15 • recurrence and repeat MT separate"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/40249189/"
+          }
+        },
+        {
+          "id": "edge-56",
+          "row": 56,
+          "values": {
+            "Topic": "Repeat MT",
+            "Anatomy or setting": "Same admission",
+            "Original source": "Six-centre cohort",
+            "Location": "Results • recurrence",
+            "Indexed criteria and context": "Recurrent LVO during index admission in 35/54 analysed repeat MT cases • overall median interval 2 days",
+            "Grade or design": "Retrospective • 6 sites",
+            "Cross-reference": "Z16 • evidence insufficient for a repeat MT rule"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/33910367/"
+          }
+        },
+        {
+          "id": "edge-57",
+          "row": 57,
+          "values": {
+            "Topic": "Older age",
+            "Anatomy or setting": "Octogenarians and nonagenarians",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 1",
+            "Indexed criteria and context": "80–99 years • individual assessment • see age limits in each trial and guideline",
+            "Grade or design": "IIa-b / B-NR and C-LD",
+            "Cross-reference": "S1 + S2"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-58",
+          "row": 58,
+          "values": {
+            "Topic": "Paediatric age",
+            "Anatomy or setting": "Neonates to adolescents",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 4",
+            "Indexed criteria and context": "Paediatric MT • individual assessment • outside adult decision tables",
+            "Grade or design": "IIa-b / B-NR and C-LD",
+            "Cross-reference": "S1 + S2 • AHA §4.7.5"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-59",
+          "row": 59,
+          "values": {
+            "Topic": "Paediatric age",
+            "Anatomy or setting": "LVO • age ≥6 years",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.5",
+            "Indexed criteria and context": "Acute neurological symptoms • ≤6 h with experienced team • 6–24 h with potentially salvageable tissue",
+            "Grade or design": "2a • both windows",
+            "Cross-reference": "Paediatric source only"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-60",
+          "row": 60,
+          "values": {
+            "Topic": "Paediatric age",
+            "Anatomy or setting": "LVO • 28 days to 6 years",
+            "Original source": "AHA/ASA 2026",
+            "Location": "§4.7.5",
+            "Indexed criteria and context": "Acute symptoms including first seizure • ≤24 h • potentially salvageable tissue • paediatric expertise",
+            "Grade or design": "2b",
+            "Cross-reference": "Age 6 • check both source rows"
+          },
+          "links": {
+            "Original source": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "edge-61",
+          "row": 61,
+          "values": {
+            "Topic": "Thrombocytopenia",
+            "Anatomy or setting": "Low platelet count",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 2 and 3",
+            "Indexed criteria and context": "MT • underlying cause • <20 × 10⁹/L is a concern threshold in expert opinion",
+            "Grade or design": "IIb / C-LD and IIb / C-EO",
+            "Cross-reference": "S1 • S3 + S4 • no absolute count exclusion"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-62",
+          "row": 62,
+          "values": {
+            "Topic": "Connective tissue",
+            "Anatomy or setting": "Collagen vascular disease",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 7",
+            "Indexed criteria and context": "MT risks and benefits by specific underlying disorder",
+            "Grade or design": "IIb–III / C-EO",
+            "Cross-reference": "S2 + S5"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-63",
+          "row": 63,
+          "values": {
+            "Topic": "Recent surgery",
+            "Anatomy or setting": "Postoperative stroke",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 9",
+            "Indexed criteria and context": "Recent surgery • MT assessment • separate IVT eligibility",
+            "Grade or design": "IIa / C-LD",
+            "Cross-reference": "S1"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-64",
+          "row": 64,
+          "values": {
+            "Topic": "Endocarditis",
+            "Anatomy or setting": "Infective endocarditis",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 10",
+            "Indexed criteria and context": "Endocarditis • MT assessment • separate IVT eligibility",
+            "Grade or design": "IIb / C-LD",
+            "Cross-reference": "S1"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-65",
+          "row": 65,
+          "values": {
+            "Topic": "Pregnancy",
+            "Anatomy or setting": "Acute ischaemic stroke • ELVO",
+            "Original source": "SNIS 2022",
+            "Location": "Rec. 11 and 12",
+            "Indexed criteria and context": "Usual MT indications • obstetric and anaesthetic consultation in recommendation 12",
+            "Grade or design": "IIa / C-LD and IIb / C-LD",
+            "Cross-reference": "S6 • rec. 11"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "edge-66",
+          "row": 66,
+          "values": {
+            "Topic": "MeVO",
+            "Anatomy or setting": "DISTALS • primary DMVO",
+            "Original source": "DISTALS",
+            "Location": "ESMINT • A324",
+            "Indexed criteria and context": "Tigertriever 13 • IVT-ineligible • 118 randomised plus 31 lead-in • primary endpoint at 24 h",
+            "Grade or design": "RCT • conference abstract",
+            "Cross-reference": "Results • Z18 • separate from DISTAL"
+          },
+          "links": {
+            "Original source": "https://jnis.bmj.com/content/18/Suppl_2/A120.1"
+          }
+        },
+        {
+          "id": "edge-67",
+          "row": 67,
+          "values": {
+            "Topic": "Low NIHSS",
+            "Anatomy or setting": "DISTALS • disabling deficit",
+            "Original source": "NCT05152524",
+            "Location": "Inclusion 3–10",
+            "Indexed criteria and context": "NIHSS 4–24 or 2–24 with aphasia and/or hemianopia • vessel ≥1.5 mm • selected cases",
+            "Grade or design": "Trial eligibility",
+            "Cross-reference": "Z19 • no NIHSS-specific effect estimate"
+          },
+          "links": {
+            "Original source": "https://clinicaltrials.gov/study/NCT05152524"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "name": "Guidelines",
+      "description": "Filters are editorial. Codes refer to Guideline quotes. A dot means no value indexed. Read all overlapping rows, source footnotes and clinical qualifications.",
+      "headers": [
+        "Guideline",
+        "Location",
+        "Anatomy",
+        "Hours",
+        "Clock",
+        "NIHSS or deficit",
+        "Pre-mRS",
+        "Age (y)",
+        "ASPECTS",
+        "Other criteria and scope",
+        "Class / evidence",
+        "Quote IDs"
+      ],
+      "rows": [
+        {
+          "id": "guide-7",
+          "row": 7,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 G",
+            "Anatomy": "Proximal anterior intracranial LVO",
+            "Hours": "≤6",
+            "Clock": "Known onset → start",
+            "NIHSS or deficit": "≥6, disabling",
+            "Pre-mRS": "0–2",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "IVT + extraction",
+            "Class / evidence": "·",
+            "Quote IDs": "U1"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-8",
+          "row": 8,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 H",
+            "Anatomy": "Proximal anterior intracranial LVO",
+            "Hours": "≤6",
+            "Clock": "Known onset → start",
+            "NIHSS or deficit": "≥6, disabling",
+            "Pre-mRS": "0–2",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "IVT contraindication only",
+            "Class / evidence": "·",
+            "Quote IDs": "U1"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-9",
+          "row": 9,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 I",
+            "Anatomy": "ICA and/or M1",
+            "Hours": "6–12",
+            "Clock": "Onset incl. wake-up",
+            "NIHSS or deficit": "≥6, disabling",
+            "Pre-mRS": "0–1",
+            "Age (y)": "·",
+            "ASPECTS": "≥3",
+            "Other criteria and scope": "Any core size • IVT if eligible",
+            "Class / evidence": "·",
+            "Quote IDs": "U1"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-10",
+          "row": 10,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 I",
+            "Anatomy": "ICA and/or M1",
+            "Hours": "12–24",
+            "Clock": "Onset incl. wake-up",
+            "NIHSS or deficit": "≥6, disabling",
+            "Pre-mRS": "0–1",
+            "Age (y)": "·",
+            "ASPECTS": "≥3",
+            "Other criteria and scope": "CT/MR mismatch >15 mL • any core size • IVT if eligible",
+            "Class / evidence": "·",
+            "Quote IDs": "U1 + U2"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-11",
+          "row": 11,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 K",
+            "Anatomy": "Intracranial VA or BA",
+            "Hours": "≤12",
+            "Clock": "Onset",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "·",
+            "Age (y)": "See K",
+            "ASPECTS": "pc favourable",
+            "Other criteria and scope": "PMI favourable • IVT if eligible",
+            "Class / evidence": "·",
+            "Quote IDs": "U1 + U3"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-12",
+          "row": 12,
+          "values": {
+            "Guideline": "UK & Ireland 2023",
+            "Location": "§3.5 K",
+            "Anatomy": "Intracranial VA or BA",
+            "Hours": "12–24 and/or age >80",
+            "Clock": "Onset",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "See time",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Caution • time and/or age",
+            "Class / evidence": "·",
+            "Quote IDs": "U3"
+          },
+          "links": {
+            "Guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "guide-13",
+          "row": 13,
+          "values": {
+            "Guideline": "NICE NG128",
+            "Location": "§1.4.5 + 8",
+            "Anatomy": "Proximal anterior",
+            "Hours": "≤6",
+            "Clock": "Symptom onset",
+            "NIHSS or deficit": ">5",
+            "Pre-mRS": "<3",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "CTA/MRA • IVT if licensed and eligible • clinical status",
+            "Class / evidence": "·",
+            "Quote IDs": "N1 + N4"
+          },
+          "links": {
+            "Guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "guide-14",
+          "row": 14,
+          "values": {
+            "Guideline": "NICE NG128",
+            "Location": "§1.4.6 + 8",
+            "Anatomy": "Proximal anterior",
+            "Hours": "6–24",
+            "Clock": "LKW incl. wake-up",
+            "NIHSS or deficit": ">5",
+            "Pre-mRS": "<3",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "CTA/MRA + salvage potential • limited core • clinical status",
+            "Class / evidence": "·",
+            "Quote IDs": "N1 + N3 + N4"
+          },
+          "links": {
+            "Guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "guide-15",
+          "row": 15,
+          "values": {
+            "Guideline": "NICE NG128",
+            "Location": "§1.4.7 + 8",
+            "Anatomy": "Proximal posterior • BA or PCA",
+            "Hours": "≤24",
+            "Clock": "LKW incl. wake-up",
+            "NIHSS or deficit": ">5",
+            "Pre-mRS": "<3",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "CTA/MRA + salvage potential • IVT if licensed and eligible • clinical status",
+            "Class / evidence": "·",
+            "Quote IDs": "N2 + N3 + N4"
+          },
+          "links": {
+            "Guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "guide-16",
+          "row": 16,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 1",
+            "Anatomy": "ICA or M1",
+            "Hours": "≤6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "Age (y)": "Adult",
+            "ASPECTS": "3–10",
+            "Other criteria and scope": "·",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "A1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-17",
+          "row": 17,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 2",
+            "Anatomy": "ICA or M1",
+            "Hours": "6–24",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "Age (y)": "Adult",
+            "ASPECTS": "≥6",
+            "Other criteria and scope": "See correction C1",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "A1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-18",
+          "row": 18,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 3*",
+            "Anatomy": "ICA or M1",
+            "Hours": "6–24",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "Age (y)": "<80",
+            "ASPECTS": "3–5",
+            "Other criteria and scope": "No significant mass effect • see *",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "A1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-19",
+          "row": 19,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 4†",
+            "Anatomy": "ICA or M1",
+            "Hours": "≤6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "Age (y)": "<80",
+            "ASPECTS": "0–2",
+            "Other criteria and scope": "No significant mass effect • see †",
+            "Class / evidence": "2a / B-R",
+            "Quote IDs": "A2"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-20",
+          "row": 20,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 5",
+            "Anatomy": "ICA or M1",
+            "Hours": "≤6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "2",
+            "Age (y)": "Adult",
+            "ASPECTS": "≥6",
+            "Other criteria and scope": "·",
+            "Class / evidence": "2a / B-NR",
+            "Quote IDs": "A2"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-21",
+          "row": 21,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 6",
+            "Anatomy": "ICA or M1",
+            "Hours": "≤6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "3–4",
+            "Age (y)": "Adult",
+            "ASPECTS": "≥6",
+            "Other criteria and scope": "·",
+            "Class / evidence": "2b / B-NR",
+            "Quote IDs": "A3"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-22",
+          "row": 22,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 7",
+            "Anatomy": "M2 proximal AND dominant",
+            "Hours": "≤6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "Age (y)": "Adult",
+            "ASPECTS": "≥6",
+            "Other criteria and scope": "Both excerpts apply",
+            "Class / evidence": "2a / B-NR",
+            "Quote IDs": "A2 + A4"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-23",
+          "row": 23,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 8",
+            "Anatomy": "M2 proximal non- or codominant, distal MCA, ACA or PCA",
+            "Hours": "0–6",
+            "Clock": "Table heading",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Functional outcomes",
+            "Class / evidence": "3 No benefit / A",
+            "Quote IDs": "A5"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-24",
+          "row": 24,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.3 • 1",
+            "Anatomy": "BA",
+            "Hours": "≤24",
+            "Clock": "Onset → EVT",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–1",
+            "Age (y)": "·",
+            "ASPECTS": "pc ≥6",
+            "Other criteria and scope": "·",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "A1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-25",
+          "row": 25,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.3 • 2",
+            "Anatomy": "BA",
+            "Hours": "≤24",
+            "Clock": "EVT • see text",
+            "NIHSS or deficit": "6–9",
+            "Pre-mRS": "0–1",
+            "Age (y)": "·",
+            "ASPECTS": "pc ≥6",
+            "Other criteria and scope": "·",
+            "Class / evidence": "2b / B-R",
+            "Quote IDs": "A7"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-26",
+          "row": 26,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.4 • 5",
+            "Anatomy": "M2 non- or codominant, M3, ACA or PCA",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Medium/distal • stent retrievers",
+            "Class / evidence": "3 No benefit / A",
+            "Quote IDs": "A8"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-27",
+          "row": 27,
+          "values": {
+            "Guideline": "AHA/ASA 2026",
+            "Location": "§4.7.4 • 6",
+            "Anatomy": "Anterior tandem",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Extracranial + intracranial • acute treatment of both",
+            "Class / evidence": "2b / B-NR",
+            "Quote IDs": "A9"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "guide-28",
+          "row": 28,
+          "values": {
+            "Guideline": "AHA correction",
+            "Location": "Items 19–20",
+            "Anatomy": "Late window",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Adjunctive imaging • supporting text",
+            "Class / evidence": "·",
+            "Quote IDs": "C1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000530"
+          }
+        },
+        {
+          "id": "guide-29",
+          "row": 29,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 5 • M2 (1)",
+            "Anatomy": "M2 proximal AND/OR dominant",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "Disabling",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Emphasis on moderate/severe + salvageable tissue",
+            "Class / evidence": "IIa / B-NR",
+            "Quote IDs": "M1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-30",
+          "row": 30,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 5 • M2 (2)",
+            "Anatomy": "M2 distal OR co- OR nondominant",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "≥6, disabling",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "·",
+            "Class / evidence": "IIb / B-R",
+            "Quote IDs": "M2"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-31",
+          "row": 31,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 5 • M2 (3)",
+            "Anatomy": "M2 distal OR nondominant",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "Low AND non-disabling",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Routine use",
+            "Class / evidence": "III / A",
+            "Quote IDs": "M3"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-32",
+          "row": 32,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • M2 (1)",
+            "Anatomy": "M2 proximal AND/OR dominant",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "Disabling",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Favourable CT, CTP or MRI • compare p 5",
+            "Class / evidence": "IIa / B-NR",
+            "Quote IDs": "M5"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-33",
+          "row": 33,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • M2 (2)",
+            "Anatomy": "M2 non- or codominant OR distal",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Severe • compare p 5",
+            "Class / evidence": "IIb / B-R",
+            "Quote IDs": "M1"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-34",
+          "row": 34,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • M2 (3)",
+            "Anatomy": "M2",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "See context",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Nondominant OR low severity • routine • compare p 5",
+            "Class / evidence": "III / A",
+            "Quote IDs": "M7"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-35",
+          "row": 35,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • MCA",
+            "Anatomy": "M3 or M4",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Routine use",
+            "Class / evidence": "III / B-R",
+            "Quote IDs": "M3"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-36",
+          "row": 36,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • MCA",
+            "Anatomy": "M3 or M4",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "Severe",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Selected • favourable imaging + poor IVT response",
+            "Class / evidence": "IIb / C-LD",
+            "Quote IDs": "M2"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-37",
+          "row": 37,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • ACA",
+            "Anatomy": "A2 or A3",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Isolated • routine use",
+            "Class / evidence": "III / B-NR",
+            "Quote IDs": "M6"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-38",
+          "row": 38,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • ACA",
+            "Anatomy": "A2 or A3",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "Disabling",
+            "Pre-mRS": "Good function",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Large territory at risk + favourable imaging",
+            "Class / evidence": "IIb / B-NR",
+            "Quote IDs": "M4"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-39",
+          "row": 39,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • PCA",
+            "Anatomy": "P1, P2 or P3",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Isolated • routine use",
+            "Class / evidence": "III / B-NR",
+            "Quote IDs": "M7"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-40",
+          "row": 40,
+          "values": {
+            "Guideline": "SVIN 2026",
+            "Location": "p 7 • PCA",
+            "Anatomy": "P1, P2 or P3",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "See context",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Severe disabling deficit OR inability to receive IVT",
+            "Class / evidence": "IIb / B-R",
+            "Quote IDs": "M2"
+          },
+          "links": {
+            "Guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "guide-41",
+          "row": 41,
+          "values": {
+            "Guideline": "SVIN 2025",
+            "Location": "Early table",
+            "Anatomy": "ICA or M1",
+            "Hours": "0–6",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "0–1",
+            "Age (y)": "18–80",
+            "ASPECTS": "0–5",
+            "Other criteria and scope": "NCCT or MRI",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "L1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "guide-42",
+          "row": 42,
+          "values": {
+            "Guideline": "SVIN 2025",
+            "Location": "Late table (1)",
+            "Anatomy": "ICA or M1",
+            "Hours": "6–24",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "0–1",
+            "Age (y)": "18–80",
+            "ASPECTS": "3–5",
+            "Other criteria and scope": "NCCT or MRI",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "L1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "guide-43",
+          "row": 43,
+          "values": {
+            "Guideline": "SVIN 2025",
+            "Location": "Late table (2)",
+            "Anatomy": "ICA or M1",
+            "Hours": "6–24",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "0–1",
+            "Age (y)": "18–80",
+            "ASPECTS": "·",
+            "Other criteria and scope": "CTP • SELECT2 and ANGEL-ASPECT criteria",
+            "Class / evidence": "1 / A",
+            "Quote IDs": "L1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "guide-44",
+          "row": 44,
+          "values": {
+            "Guideline": "SVIN 2025",
+            "Location": "Late table (3)",
+            "Anatomy": "ICA or M1",
+            "Hours": "6–24",
+            "Clock": "Onset → presentation",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "0–1",
+            "Age (y)": "18–80",
+            "ASPECTS": "0–2",
+            "Other criteria and scope": "NCCT or MRI",
+            "Class / evidence": "2b / B-R",
+            "Quote IDs": "L2"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "guide-45",
+          "row": 45,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 2, 4, 5",
+            "Anatomy": "BA",
+            "Hours": "≤6",
+            "Clock": "Last seen well → presentation",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "pc 7–10",
+            "Other criteria and scope": "BMT comparator • see IVT and ICAD caveats*",
+            "Class / evidence": "Weak / very low",
+            "Quote IDs": "E1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-46",
+          "row": 46,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 3, 4, 5",
+            "Anatomy": "BA",
+            "Hours": "6–24",
+            "Clock": "LKW → presentation",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "pc 7–10",
+            "Other criteria and scope": "BMT comparator • see IVT and ICAD caveats*",
+            "Class / evidence": "Weak / very low",
+            "Quote IDs": "E1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-47",
+          "row": 47,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 4, 5",
+            "Anatomy": "BA",
+            "Hours": "·",
+            "Clock": "See PICO 2–3",
+            "NIHSS or deficit": "<10",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "pc 7–10",
+            "Other criteria and scope": "BMT comparator • see PICO 4*",
+            "Class / evidence": "Weak / very low",
+            "Quote IDs": "E2"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-48",
+          "row": 48,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 5",
+            "Anatomy": "BA",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "pc 0–6",
+            "Other criteria and scope": "Reperfusion • consensus on age, frailty, disability",
+            "Class / evidence": "Evidence gap",
+            "Quote IDs": "E3"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-49",
+          "row": 49,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 5 • vote",
+            "Anatomy": "BA",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Very extensive bilateral and/or brainstem lesions",
+            "Class / evidence": "Consensus 7/10",
+            "Quote IDs": "E4"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-50",
+          "row": 50,
+          "values": {
+            "Guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 6",
+            "Anatomy": "BA",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Advanced imaging selection • see separate consensus",
+            "Class / evidence": "Evidence gap",
+            "Quote IDs": "E3"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "guide-51",
+          "row": 51,
+          "values": {
+            "Guideline": "Canada 2025",
+            "Location": "§5.4.1 (5)",
+            "Anatomy": "Intracranial anterior LVO or BA",
+            "Hours": "≤24",
+            "Clock": "LKW",
+            "NIHSS or deficit": "Disabling, e.g. >5",
+            "Pre-mRS": "Independent",
+            "Age (y)": ">18",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Accessible + tissue assessment • see all four criteria",
+            "Class / evidence": "Strong / high",
+            "Quote IDs": "K1"
+          },
+          "links": {
+            "Guideline": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+          }
+        },
+        {
+          "id": "guide-52",
+          "row": 52,
+          "values": {
+            "Guideline": "Canada 2025",
+            "Location": "§5.4.1 • CC 6",
+            "Anatomy": "M2, A2 or P2",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "·",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Uniform use vs individual review • otherwise eligible + stroke/INR consultation",
+            "Class / evidence": "Consideration",
+            "Quote IDs": "K2 + K3"
+          },
+          "links": {
+            "Guideline": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+          }
+        },
+        {
+          "id": "guide-53",
+          "row": 53,
+          "values": {
+            "Guideline": "ESO/ESMINT 2019",
+            "Location": "Low NIHSS",
+            "Anatomy": "LVO",
+            "Hours": "≤24",
+            "Clock": "LKW",
+            "NIHSS or deficit": "0–5",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Trial participation • 2019",
+            "Class / evidence": "Very low",
+            "Quote IDs": "H1"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "guide-54",
+          "row": 54,
+          "values": {
+            "Guideline": "ESO/ESMINT 2019",
+            "Location": "Expert opinion",
+            "Anatomy": "LVO",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "0–5",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Trial-ineligible • disabling OR worsening despite IVT • separate votes",
+            "Class / evidence": "9/11 each",
+            "Quote IDs": "H2"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "guide-55",
+          "row": 55,
+          "values": {
+            "Guideline": "ESO/ESMINT 2019",
+            "Location": "Expert opinion",
+            "Anatomy": "LVO",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "0–5",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Trial-ineligible • non-disabling",
+            "Class / evidence": "5/11",
+            "Quote IDs": "H3"
+          },
+          "links": {
+            "Guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "guide-56",
+          "row": 56,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 1",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "80–99",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Octogenarians and nonagenarians • individual assessment",
+            "Class / evidence": "IIa-b / B-NR and C-LD",
+            "Quote IDs": "S1 + S2"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-57",
+          "row": 57,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 2",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Thrombocytopenia • see also recommendation 3",
+            "Class / evidence": "IIb / C-LD",
+            "Quote IDs": "S1"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-58",
+          "row": 58,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 3",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Platelets <20 × 10⁹/L • expert concern • haematology input • see S3",
+            "Class / evidence": "IIb / C-EO",
+            "Quote IDs": "S3 + S4"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-59",
+          "row": 59,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 7",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Collagen vascular disease • subtype-specific risks and benefits",
+            "Class / evidence": "IIb–III / C-EO",
+            "Quote IDs": "S2 + S5"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-60",
+          "row": 60,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 9",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Recent surgery • MT recommendation only",
+            "Class / evidence": "IIa / C-LD",
+            "Quote IDs": "S1"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-61",
+          "row": 61,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 10",
+            "Anatomy": "MT • special population",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Endocarditis • MT recommendation only",
+            "Class / evidence": "IIb / C-LD",
+            "Quote IDs": "S1"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-62",
+          "row": 62,
+          "values": {
+            "Guideline": "SNIS 2022",
+            "Location": "Rec. 11",
+            "Anatomy": "ELVO",
+            "Hours": "·",
+            "Clock": "·",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Pregnancy • usual indications • see also recommendation 12 on obstetric and anaesthetic input",
+            "Class / evidence": "IIa / C-LD",
+            "Quote IDs": "S6"
+          },
+          "links": {
+            "Guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "guide-63",
+          "row": 63,
+          "values": {
+            "Guideline": "ESO/ESMINT 2022",
+            "Location": "Abstract • direct admission",
+            "Anatomy": "Anterior circulation LVO",
+            "Hours": "≤4.5",
+            "Clock": "Symptom onset → admission",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "·",
+            "Age (y)": "Adult",
+            "ASPECTS": "·",
+            "Other criteria and scope": "Direct admission to MT centre • eligible for both IVT and MT",
+            "Class / evidence": "Strong / moderate",
+            "Quote IDs": "B1"
+          },
+          "links": {
+            "Guideline": "https://academic.oup.com/esj/article/7/1/I/8273686"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gquote",
+      "name": "Guideline quotes",
+      "description": "Read each fragment with its linked section. UK U4 is explanatory text. Check BAOCHE exclusions in Trial quotes. The grading systems differ between organisations.",
+      "headers": [
+        "Quote ID",
+        "Original guideline",
+        "Location",
+        "Direct quotation",
+        "Publication"
+      ],
+      "rows": [
+        {
+          "id": "gquote-7",
+          "row": 7,
+          "values": {
+            "Quote ID": "U1",
+            "Original guideline": "UK & Ireland 2023",
+            "Location": "§3.5 G–I, K",
+            "Direct quotation": "“should be considered”",
+            "Publication": "National Clinical Guideline for Stroke"
+          },
+          "links": {
+            "Original guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "gquote-8",
+          "row": 8,
+          "values": {
+            "Quote ID": "U2",
+            "Original guideline": "UK & Ireland 2023",
+            "Location": "§3.5 I",
+            "Direct quotation": "“perfusion mismatch of greater than 15 mL”",
+            "Publication": "National Clinical Guideline for Stroke"
+          },
+          "links": {
+            "Original guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "gquote-9",
+          "row": 9,
+          "values": {
+            "Quote ID": "U3",
+            "Original guideline": "UK & Ireland 2023",
+            "Location": "§3.5 K",
+            "Direct quotation": "“Caution should be exercised”",
+            "Publication": "National Clinical Guideline for Stroke"
+          },
+          "links": {
+            "Original guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "gquote-10",
+          "row": 10,
+          "values": {
+            "Quote ID": "U4",
+            "Original guideline": "UK & Ireland 2023",
+            "Location": "Evidence text • BAOCHE",
+            "Direct quotation": "“Pons-Midbrain Index was 2 or more”",
+            "Publication": "National Clinical Guideline for Stroke"
+          },
+          "links": {
+            "Original guideline": "https://www.strokeguideline.org/chapter/acute-care/"
+          }
+        },
+        {
+          "id": "gquote-11",
+          "row": 11,
+          "values": {
+            "Quote ID": "N1",
+            "Original guideline": "NICE NG128",
+            "Location": "§1.4.5–6",
+            "Direct quotation": "“Offer thrombectomy as soon as possible”",
+            "Publication": "NICE • 2019 recommendations"
+          },
+          "links": {
+            "Original guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "gquote-12",
+          "row": 12,
+          "values": {
+            "Quote ID": "N2",
+            "Original guideline": "NICE NG128",
+            "Location": "§1.4.7",
+            "Direct quotation": "“Consider thrombectomy”",
+            "Publication": "NICE • 2019 recommendations"
+          },
+          "links": {
+            "Original guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "gquote-13",
+          "row": 13,
+          "values": {
+            "Quote ID": "N3",
+            "Original guideline": "NICE NG128",
+            "Location": "§1.4.6–7",
+            "Direct quotation": "“if there is the potential to salvage brain tissue”",
+            "Publication": "NICE • 2019 recommendations"
+          },
+          "links": {
+            "Original guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "gquote-14",
+          "row": 14,
+          "values": {
+            "Quote ID": "N4",
+            "Original guideline": "NICE NG128",
+            "Location": "§1.4.8",
+            "Direct quotation": "“extent of established infarction”",
+            "Publication": "NICE • 2019 recommendations"
+          },
+          "links": {
+            "Original guideline": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations#thrombectomy-for-people-with-acute-ischaemic-stroke"
+          }
+        },
+        {
+          "id": "gquote-15",
+          "row": 15,
+          "values": {
+            "Quote ID": "A1",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 1–3 and §4.7.3 • 1",
+            "Direct quotation": "“is recommended”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-16",
+          "row": 16,
+          "values": {
+            "Quote ID": "A2",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 4, 5, 7",
+            "Direct quotation": "“is reasonable”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-17",
+          "row": 17,
+          "values": {
+            "Quote ID": "A3",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 6",
+            "Direct quotation": "“might be reasonable”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-18",
+          "row": 18,
+          "values": {
+            "Quote ID": "A4",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 7",
+            "Direct quotation": "“benefits are uncertain”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-19",
+          "row": 19,
+          "values": {
+            "Quote ID": "A5",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.2 • 8",
+            "Direct quotation": "“is not recommended”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-20",
+          "row": 20,
+          "values": {
+            "Quote ID": "A7",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.3 • 2",
+            "Direct quotation": "“is not well established”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-21",
+          "row": 21,
+          "values": {
+            "Quote ID": "A8",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.4 • 5",
+            "Direct quotation": "“is of no benefit”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-22",
+          "row": 22,
+          "values": {
+            "Quote ID": "A9",
+            "Original guideline": "AHA/ASA 2026",
+            "Location": "§4.7.4 • 6",
+            "Direct quotation": "“may be reasonable”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000513"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+          }
+        },
+        {
+          "id": "gquote-23",
+          "row": 23,
+          "values": {
+            "Quote ID": "C1",
+            "Original guideline": "AHA correction",
+            "Location": "Correction • imaging",
+            "Direct quotation": "“Overall, adjunctive CTP or MR perfusion imaging can be useful in the evaluation for EVT when immediately available.”",
+            "Publication": "Stroke • 10.1161/STR.0000000000000530"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000530"
+          }
+        },
+        {
+          "id": "gquote-24",
+          "row": 24,
+          "values": {
+            "Quote ID": "M1",
+            "Original guideline": "SVIN 2026",
+            "Location": "pp 5 and 7 • M2",
+            "Direct quotation": "“EVT is reasonable”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-25",
+          "row": 25,
+          "values": {
+            "Quote ID": "M2",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 5 • M2 and p 7",
+            "Direct quotation": "“EVT may be considered”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-26",
+          "row": 26,
+          "values": {
+            "Quote ID": "M3",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 5 • M2 and p 7",
+            "Direct quotation": "“Routine EVT is not recommended”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-27",
+          "row": 27,
+          "values": {
+            "Quote ID": "M4",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 7 • ACA",
+            "Direct quotation": "“EVT should be considered”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-28",
+          "row": 28,
+          "values": {
+            "Quote ID": "M5",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 7 • M2",
+            "Direct quotation": "“EVT should be performed”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-29",
+          "row": 29,
+          "values": {
+            "Quote ID": "M6",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 7 • ACA",
+            "Direct quotation": "“EVT not recommended”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-30",
+          "row": 30,
+          "values": {
+            "Quote ID": "M7",
+            "Original guideline": "SVIN 2026",
+            "Location": "p 7 • M2 and PCA",
+            "Direct quotation": "“not recommended”",
+            "Publication": "SVIN • 10.1161/SVIN.125.002314"
+          },
+          "links": {
+            "Original guideline": "https://www.ahajournals.org/doi/10.1161/SVIN.125.002314"
+          }
+        },
+        {
+          "id": "gquote-31",
+          "row": 31,
+          "values": {
+            "Quote ID": "L1",
+            "Original guideline": "SVIN 2025",
+            "Location": "0–6 h and 6–24 h",
+            "Direct quotation": "“EVT is recommended”",
+            "Publication": "SVIN • 10.1161/SVIN.124.001581"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "gquote-32",
+          "row": 32,
+          "values": {
+            "Quote ID": "L2",
+            "Original guideline": "SVIN 2025",
+            "Location": "6–24 h • ASPECTS 0–2",
+            "Direct quotation": "“the benefit of EVT is uncertain.”",
+            "Publication": "SVIN • 10.1161/SVIN.124.001581"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12671639/"
+          }
+        },
+        {
+          "id": "gquote-33",
+          "row": 33,
+          "values": {
+            "Quote ID": "E1",
+            "Original guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 2–3",
+            "Direct quotation": "“we suggest EVT plus BMT over BMT alone”",
+            "Publication": "JNIS • PMC11347260"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "gquote-34",
+          "row": 34,
+          "values": {
+            "Quote ID": "E2",
+            "Original guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 4 • NIHSS <10",
+            "Direct quotation": "“We suggest BMT only over EVT+BMT in this group”",
+            "Publication": "JNIS • PMC11347260"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "gquote-35",
+          "row": 35,
+          "values": {
+            "Quote ID": "E3",
+            "Original guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 5–6",
+            "Direct quotation": "“there are insufficient data”",
+            "Publication": "JNIS • PMC11347260"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "gquote-36",
+          "row": 36,
+          "values": {
+            "Quote ID": "E4",
+            "Original guideline": "ESO/ESMINT 2024",
+            "Location": "PICO 5 • consensus",
+            "Direct quotation": "“suggest no reperfusion therapy”",
+            "Publication": "JNIS • PMC11347260"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347260/"
+          }
+        },
+        {
+          "id": "gquote-37",
+          "row": 37,
+          "values": {
+            "Quote ID": "K1",
+            "Original guideline": "Canada 2025",
+            "Location": "§5.4.1 • 5",
+            "Direct quotation": "“should be offered to all patients meeting 4 eligibility criteria”",
+            "Publication": "Canadian Stroke Best Practices"
+          },
+          "links": {
+            "Original guideline": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+          }
+        },
+        {
+          "id": "gquote-38",
+          "row": 38,
+          "values": {
+            "Quote ID": "K2",
+            "Original guideline": "Canada 2025",
+            "Location": "Clinical consideration 6",
+            "Direct quotation": "“do not support the uniform use of EVT”",
+            "Publication": "Canadian Stroke Best Practices"
+          },
+          "links": {
+            "Original guideline": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+          }
+        },
+        {
+          "id": "gquote-39",
+          "row": 39,
+          "values": {
+            "Quote ID": "K3",
+            "Original guideline": "Canada 2025",
+            "Location": "Clinical consideration 6",
+            "Direct quotation": "“may be considered for EVT”",
+            "Publication": "Canadian Stroke Best Practices"
+          },
+          "links": {
+            "Original guideline": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment"
+          }
+        },
+        {
+          "id": "gquote-40",
+          "row": 40,
+          "values": {
+            "Quote ID": "H1",
+            "Original guideline": "ESO/ESMINT 2019",
+            "Location": "NIHSS 0–5 • trials",
+            "Direct quotation": "“be included in randomized controlled trials”",
+            "Publication": "European Stroke Journal • PMC6533858"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "gquote-41",
+          "row": 41,
+          "values": {
+            "Quote ID": "H2",
+            "Original guideline": "ESO/ESMINT 2019",
+            "Location": "NIHSS 0–5 • opinion",
+            "Direct quotation": "“may be reasonable”",
+            "Publication": "European Stroke Journal • PMC6533858"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "gquote-42",
+          "row": 42,
+          "values": {
+            "Quote ID": "H3",
+            "Original guideline": "ESO/ESMINT 2019",
+            "Location": "Non-disabling • opinion",
+            "Direct quotation": "“we did not reach a majority vote to suggest mechanical thrombectomy”",
+            "Publication": "European Stroke Journal • PMC6533858"
+          },
+          "links": {
+            "Original guideline": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533858/"
+          }
+        },
+        {
+          "id": "gquote-43",
+          "row": 43,
+          "values": {
+            "Quote ID": "S1",
+            "Original guideline": "SNIS 2022",
+            "Location": "1, 2, 4, 9 and 10 • MT",
+            "Direct quotation": "“should not be withheld”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-44",
+          "row": 44,
+          "values": {
+            "Quote ID": "S2",
+            "Original guideline": "SNIS 2022",
+            "Location": "1, 4 and 7 • individual review",
+            "Direct quotation": "“on a case-by-case basis”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-45",
+          "row": 45,
+          "values": {
+            "Quote ID": "S3",
+            "Original guideline": "SNIS 2022",
+            "Location": "3 • thrombocytopenia",
+            "Direct quotation": "“no absolute minimum platelet count”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-46",
+          "row": 46,
+          "values": {
+            "Quote ID": "S4",
+            "Original guideline": "SNIS 2022",
+            "Location": "3 • <20K • expert panel",
+            "Direct quotation": "“very concerning”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-47",
+          "row": 47,
+          "values": {
+            "Quote ID": "S5",
+            "Original guideline": "SNIS 2022",
+            "Location": "7 • collagen vascular disease",
+            "Direct quotation": "“with reference to the specific underlying disease”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-48",
+          "row": 48,
+          "values": {
+            "Quote ID": "S6",
+            "Original guideline": "SNIS 2022",
+            "Location": "11 • pregnancy with ELVO",
+            "Direct quotation": "“should be considered”",
+            "Publication": "JNIS • 2022 • 14:1033 • 10.1136/neurintsurg-2021-017888"
+          },
+          "links": {
+            "Original guideline": "https://jnis.bmj.com/content/14/10/1033"
+          }
+        },
+        {
+          "id": "gquote-49",
+          "row": 49,
+          "values": {
+            "Quote ID": "B1",
+            "Original guideline": "ESO/ESMINT 2022",
+            "Location": "Abstract • direct admission • both treatments eligible",
+            "Direct quotation": "“MT should not prevent the initiation of IVT, nor should IVT delay MT.”",
+            "Publication": "European Stroke Journal • 2022 • 7 • 10.1177/23969873221076968"
+          },
+          "links": {
+            "Original guideline": "https://academic.oup.com/esj/article/7/1/I/8273686"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "name": "Trial selection",
+      "description": "Selected criteria only. Rows show alternative pathways, subgroups or protocol changes. A dot marks an unindexed field. Consult full exclusions and amendments.",
+      "headers": [
+        "Trial paper",
+        "Selection source",
+        "Group",
+        "Anatomy",
+        "Hours",
+        "Clock",
+        "Age (y)",
+        "NIHSS or deficit",
+        "Pre-mRS",
+        "ASPECTS",
+        "Imaging and scope"
+      ],
+      "rows": [
+        {
+          "id": "trial-7",
+          "row": 7,
+          "values": {
+            "Trial paper": "MILD-MT",
+            "Selection source": "Protocol",
+            "Group": "Perfusion protocol",
+            "Anatomy": "Intracranial ICA or M1/M2 ± ipsilateral cervical ICA",
+            "Hours": "≤24",
+            "Clock": "Onset or LKW → randomisation",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "<6 before randomisation",
+            "Pre-mRS": "0",
+            "ASPECTS": "≥6 NCCT",
+            "Imaging and scope": "Core ≤50 mL AND mismatch ≥50 mL • see protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609149",
+            "Selection source": "https://doi.org/10.1136/svn-2025-004832"
+          }
+        },
+        {
+          "id": "trial-8",
+          "row": 8,
+          "values": {
+            "Trial paper": "DAWN",
+            "Selection source": "Protocol",
+            "Group": "A",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "6–24",
+            "Clock": "LKW",
+            "Age (y)": "≥80",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "·",
+            "Imaging and scope": "Core <21 mL • CTP/DWI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+          }
+        },
+        {
+          "id": "trial-9",
+          "row": 9,
+          "values": {
+            "Trial paper": "DAWN",
+            "Selection source": "Protocol",
+            "Group": "B",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "6–24",
+            "Clock": "LKW",
+            "Age (y)": "18 to <80",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "·",
+            "Imaging and scope": "Core <31 mL • CTP/DWI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+          }
+        },
+        {
+          "id": "trial-10",
+          "row": 10,
+          "values": {
+            "Trial paper": "DAWN",
+            "Selection source": "Protocol",
+            "Group": "C",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "6–24",
+            "Clock": "LKW",
+            "Age (y)": "18 to <80",
+            "NIHSS or deficit": "≥20",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "·",
+            "Imaging and scope": "31 ≤ core <51 mL • CTP/DWI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+          }
+        },
+        {
+          "id": "trial-11",
+          "row": 11,
+          "values": {
+            "Trial paper": "DEFUSE 3",
+            "Selection source": "Protocol",
+            "Group": "Target mismatch",
+            "Anatomy": "ICA cervical/intracranial or M1",
+            "Hours": "6–16",
+            "Clock": "Onset/LKW → puncture",
+            "Age (y)": "18–90",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "≥6 if CTP",
+            "Imaging and scope": "Core <70 mL • ratio ≥1.8 AND mismatch ≥15 mL • see protocol alternatives"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1713973",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/15/NCT02586415/Prot_001.pdf#page=11"
+          }
+        },
+        {
+          "id": "trial-12",
+          "row": 12,
+          "values": {
+            "Trial paper": "MR CLEAN-LATE",
+            "Selection source": "Protocol",
+            "Group": "Collaterals",
+            "Anatomy": "Distal intracranial ICA, M1 or M2",
+            "Hours": "6–24",
+            "Clock": "Onset/LSW → puncture",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥2",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "·",
+            "Imaging and scope": "CTA collaterals • see protocol exclusions 4 and 5 for hypodensity and Dutch pathway"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)00575-5",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903604/"
+          }
+        },
+        {
+          "id": "trial-13",
+          "row": 13,
+          "values": {
+            "Trial paper": "RESCUE-Japan LIMIT",
+            "Selection source": "Protocol",
+            "Group": "Early",
+            "Anatomy": "Extra-/intracranial ICA or M1",
+            "Hours": "≤6",
+            "Clock": "LKW → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "3–5",
+            "Imaging and scope": "NCCT/DWI • EVT start ≤60 min after randomisation"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2118191",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918370/"
+          }
+        },
+        {
+          "id": "trial-14",
+          "row": 14,
+          "values": {
+            "Trial paper": "RESCUE-Japan LIMIT",
+            "Selection source": "Protocol",
+            "Group": "Late",
+            "Anatomy": "Extra-/intracranial ICA or M1",
+            "Hours": "6–24",
+            "Clock": "LKW → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "3–5",
+            "Imaging and scope": "NCCT/DWI • no corresponding FLAIR hyperintensity • same 60 min rule"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2118191",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918370/"
+          }
+        },
+        {
+          "id": "trial-15",
+          "row": 15,
+          "values": {
+            "Trial paper": "SELECT2",
+            "Selection source": "Protocol",
+            "Group": "ASPECTS route",
+            "Anatomy": "Cervical/intracranial ICA or M1",
+            "Hours": "≤24",
+            "Clock": "LKW",
+            "Age (y)": "18–85",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "3–5",
+            "Imaging and scope": "NCCT • alternative to core volume criterion"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2214403",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=8"
+          }
+        },
+        {
+          "id": "trial-16",
+          "row": 16,
+          "values": {
+            "Trial paper": "SELECT2",
+            "Selection source": "Protocol",
+            "Group": "Core route",
+            "Anatomy": "Cervical/intracranial ICA or M1",
+            "Hours": "≤24",
+            "Clock": "LKW",
+            "Age (y)": "18–85",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "·",
+            "Imaging and scope": "CTP/DWI core ≥50 mL • alternative to ASPECTS 3–5"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2214403",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=8"
+          }
+        },
+        {
+          "id": "trial-17",
+          "row": 17,
+          "values": {
+            "Trial paper": "ANGEL-ASPECT",
+            "Selection source": "Protocol",
+            "Group": "ASPECTS 3–5",
+            "Anatomy": "ICA terminus or M1",
+            "Hours": "≤24",
+            "Clock": "LKW → randomisation",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "6–30",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "3–5",
+            "Imaging and scope": "NCCT • no core volume restriction"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2213379",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+          }
+        },
+        {
+          "id": "trial-18",
+          "row": 18,
+          "values": {
+            "Trial paper": "ANGEL-ASPECT",
+            "Selection source": "Protocol",
+            "Group": "ASPECTS <3",
+            "Anatomy": "ICA terminus or M1",
+            "Hours": "≤24",
+            "Clock": "LKW → randomisation",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "6–30",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "0–2",
+            "Imaging and scope": "Core 70–100 mL • CTP/DWI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2213379",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+          }
+        },
+        {
+          "id": "trial-19",
+          "row": 19,
+          "values": {
+            "Trial paper": "ANGEL-ASPECT",
+            "Selection source": "Protocol",
+            "Group": "ASPECTS >5",
+            "Anatomy": "ICA terminus or M1",
+            "Hours": "6–24",
+            "Clock": "LKW → randomisation",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "6–30",
+            "Pre-mRS": "0–1",
+            "ASPECTS": ">5",
+            "Imaging and scope": "Core 70–100 mL • CTP/DWI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2213379",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+          }
+        },
+        {
+          "id": "trial-20",
+          "row": 20,
+          "values": {
+            "Trial paper": "TENSION",
+            "Selection source": "Follow-up",
+            "Group": "Final cohort",
+            "Anatomy": "Distal intracranial ICA or M1",
+            "Hours": "≤11 / ≤12",
+            "Clock": "Onset/LSW → randomisation / expected completion",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "<26",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "3–5",
+            "Imaging and scope": "NCCT/DWI • final methods in linked follow-up"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+            "Selection source": "https://www.sciencedirect.com/science/article/pii/S1474442224002783"
+          }
+        },
+        {
+          "id": "trial-21",
+          "row": 21,
+          "values": {
+            "Trial paper": "LASTE",
+            "Selection source": "Methods",
+            "Group": "Known onset",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "≤6.5",
+            "Clock": "Known onset → randomisation",
+            "Age (y)": ">18 to 80",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "0–5",
+            "Imaging and scope": "CT or MRI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "trial-22",
+          "row": 22,
+          "values": {
+            "Trial paper": "LASTE",
+            "Selection source": "Methods",
+            "Group": "Known onset",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "≤6.5",
+            "Clock": "Known onset → randomisation",
+            "Age (y)": ">80",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "4–5",
+            "Imaging and scope": "CT or MRI"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "trial-23",
+          "row": 23,
+          "values": {
+            "Trial paper": "LASTE",
+            "Selection source": "Methods",
+            "Group": "Unknown onset",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "≤24",
+            "Clock": "LKW → presentation",
+            "Age (y)": ">18 to 80",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "0–5",
+            "Imaging and scope": "DWI lesion • no corresponding FLAIR lesion"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "trial-24",
+          "row": 24,
+          "values": {
+            "Trial paper": "LASTE",
+            "Selection source": "Methods",
+            "Group": "Unknown onset",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "≤24",
+            "Clock": "LKW → presentation",
+            "Age (y)": ">80",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "4–5",
+            "Imaging and scope": "DWI lesion • no corresponding FLAIR lesion"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "trial-25",
+          "row": 25,
+          "values": {
+            "Trial paper": "TESLA",
+            "Selection source": "Methods",
+            "Group": "NCCT",
+            "Anatomy": "Intracranial ICA or M1",
+            "Hours": "≤24",
+            "Clock": "Onset/LKW",
+            "Age (y)": "18–85",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "2–5",
+            "Imaging and scope": "NCCT + CTA"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2024.13933",
+            "Selection source": "https://doi.org/10.1001/jama.2024.13933"
+          }
+        },
+        {
+          "id": "trial-26",
+          "row": 26,
+          "values": {
+            "Trial paper": "BEST",
+            "Selection source": "Registry",
+            "Group": "ITT",
+            "Anatomy": "BA or V4 with absent flow to BA",
+            "Hours": "≤8",
+            "Clock": "Estimated occlusion → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "·",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "·",
+            "Imaging and scope": "See CT/MRI exclusions • extensive bilateral brainstem ischaemia, mass effect, hydrocephalus"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+            "Selection source": "https://clinicaltrials.gov/study/NCT02441556"
+          }
+        },
+        {
+          "id": "trial-27",
+          "row": 27,
+          "values": {
+            "Trial paper": "BASICS",
+            "Selection source": "Methods",
+            "Group": "Initial",
+            "Anatomy": "BA",
+            "Hours": "≤6",
+            "Clock": "Estimated BAO → EVT feasible",
+            "Age (y)": "<85",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "·",
+            "Imaging and scope": "CTA/MRA • see brainstem and cerebellar exclusions"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2030297",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2030297"
+          }
+        },
+        {
+          "id": "trial-28",
+          "row": 28,
+          "values": {
+            "Trial paper": "BASICS",
+            "Selection source": "Methods",
+            "Group": "After first 91",
+            "Anatomy": "BA",
+            "Hours": "≤6",
+            "Clock": "Estimated BAO → EVT feasible",
+            "Age (y)": "Adults incl. ≥85",
+            "NIHSS or deficit": "Incl. <10",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "·",
+            "Imaging and scope": "Expansion to IVT contraindication, age ≥85 and NIHSS <10"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2030297",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2030297"
+          }
+        },
+        {
+          "id": "trial-29",
+          "row": 29,
+          "values": {
+            "Trial paper": "ATTENTION",
+            "Selection source": "Methods",
+            "Group": "Younger",
+            "Anatomy": "BA",
+            "Hours": "≤12",
+            "Clock": "Estimated onset • CTA/MRA/DSA",
+            "Age (y)": "Adult <80",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–2",
+            "ASPECTS": "pc ≥6",
+            "Imaging and scope": "NCCT, CTA source or DWI • see definition of onset"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2206317",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2206317"
+          }
+        },
+        {
+          "id": "trial-30",
+          "row": 30,
+          "values": {
+            "Trial paper": "ATTENTION",
+            "Selection source": "Methods",
+            "Group": "Older",
+            "Anatomy": "BA",
+            "Hours": "≤12",
+            "Clock": "Estimated onset • CTA/MRA/DSA",
+            "Age (y)": "≥80",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0",
+            "ASPECTS": "pc ≥8",
+            "Imaging and scope": "NCCT, CTA source or DWI • see definition of onset"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2206317",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2206317"
+          }
+        },
+        {
+          "id": "trial-31",
+          "row": 31,
+          "values": {
+            "Trial paper": "BAOCHE",
+            "Selection source": "Registry",
+            "Group": "Initial",
+            "Anatomy": "BA or bilateral intracranial VA",
+            "Hours": "6–24",
+            "Clock": "Last symptom-free except isolated vertigo → treatment",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "≥10",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "pc ≥6",
+            "Imaging and scope": "PMI ≤2 • see trial exclusion and UK U4"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2207576",
+            "Selection source": "https://clinicaltrials.gov/study/NCT02737189"
+          }
+        },
+        {
+          "id": "trial-32",
+          "row": 32,
+          "values": {
+            "Trial paper": "BAOCHE",
+            "Selection source": "Registry",
+            "Group": "After first 61",
+            "Anatomy": "BA or bilateral intracranial VA",
+            "Hours": "6–24",
+            "Clock": "Last symptom-free except isolated vertigo → treatment",
+            "Age (y)": "18–80",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "0–1",
+            "ASPECTS": "pc ≥6",
+            "Imaging and scope": "PMI ≤2 • see trial exclusion and UK U4"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2207576",
+            "Selection source": "https://clinicaltrials.gov/study/NCT02737189"
+          }
+        },
+        {
+          "id": "trial-33",
+          "row": 33,
+          "values": {
+            "Trial paper": "ESCAPE-MeVO",
+            "Selection source": "Protocol",
+            "Group": "Protocol",
+            "Anatomy": "M2, M3, A2–3, P2–3",
+            "Hours": "<12",
+            "Clock": "Onset/LSW → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": ">5 OR 3–5 disabling",
+            "Pre-mRS": "See protocol",
+            "ASPECTS": ">5",
+            "Imaging and scope": "Salvageable tissue • concordant deficit • daily care exclusions"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2411668",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11528926/"
+          }
+        },
+        {
+          "id": "trial-34",
+          "row": 34,
+          "values": {
+            "Trial paper": "DISTAL",
+            "Selection source": "Protocol",
+            "Group": "Early",
+            "Anatomy": "M2 co-/nondominant, M3–4, A1–3, P1–3",
+            "Hours": "≤6",
+            "Clock": "LSW → puncture",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥4 OR clearly disabling",
+            "Pre-mRS": "See protocol",
+            "ASPECTS": "·",
+            "Imaging and scope": "Isolated • CTA/MRA • excludes bedridden or nursing home"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2408954",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569446/"
+          }
+        },
+        {
+          "id": "trial-35",
+          "row": 35,
+          "values": {
+            "Trial paper": "DISTAL",
+            "Selection source": "Protocol",
+            "Group": "Late",
+            "Anatomy": "M2 co-/nondominant, M3–4, A1–3, P1–3",
+            "Hours": "6–24",
+            "Clock": "LSW → puncture",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥4 OR clearly disabling",
+            "Pre-mRS": "See protocol",
+            "ASPECTS": "·",
+            "Imaging and scope": "Isolated • CT or MRI mismatch • ≥90% criterion in protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2408954",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569446/"
+          }
+        },
+        {
+          "id": "trial-36",
+          "row": 36,
+          "values": {
+            "Trial paper": "DISCOUNT",
+            "Selection source": "Registry",
+            "Group": "Early",
+            "Anatomy": "Distal M2, M3, A1–3, P1–3",
+            "Hours": "≤8",
+            "Clock": "Onset",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥5",
+            "Pre-mRS": "·",
+            "ASPECTS": "·",
+            "Imaging and scope": "Primary MDVO • see final JAMA report"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2026.8977",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05030142"
+          }
+        },
+        {
+          "id": "trial-37",
+          "row": 37,
+          "values": {
+            "Trial paper": "DISCOUNT",
+            "Selection source": "Registry",
+            "Group": "FLAIR",
+            "Anatomy": "Distal M2, M3, A1–3, P1–3",
+            "Hours": "≤24",
+            "Clock": "LSW",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥5",
+            "Pre-mRS": "·",
+            "ASPECTS": "·",
+            "Imaging and scope": "Primary MDVO • no FLAIR hyperintensity"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2026.8977",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05030142"
+          }
+        },
+        {
+          "id": "trial-38",
+          "row": 38,
+          "values": {
+            "Trial paper": "ORIENTAL-MeVO",
+            "Selection source": "Registry",
+            "Group": "Registry • early",
+            "Anatomy": "M2 co-/nondominant ≤2 mm, M3, A1–3, P1–3",
+            "Hours": "≤6",
+            "Clock": "Onset/LSW → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "≤2",
+            "ASPECTS": "·",
+            "Imaging and scope": "Primary occlusion • check registry exclusions"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2514120",
+            "Selection source": "https://clinicaltrials.gov/study/NCT06146790"
+          }
+        },
+        {
+          "id": "trial-39",
+          "row": 39,
+          "values": {
+            "Trial paper": "ORIENTAL-MeVO",
+            "Selection source": "Registry",
+            "Group": "Registry • late",
+            "Anatomy": "M2 co-/nondominant ≤2 mm, M3, A1–3, P1–3",
+            "Hours": ">6 to <24",
+            "Clock": "Onset/LSW → randomisation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥6",
+            "Pre-mRS": "≤2",
+            "ASPECTS": "·",
+            "Imaging and scope": "Territory <50% on CT/DWI OR target mismatch • see registry and paper"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2514120",
+            "Selection source": "https://clinicaltrials.gov/study/NCT06146790"
+          }
+        },
+        {
+          "id": "trial-40",
+          "row": 40,
+          "values": {
+            "Trial paper": "LATE-MT",
+            "Selection source": "Registry",
+            "Group": "Registry",
+            "Anatomy": "Anterior LVO • extracranial ICA through MCA M1/M2",
+            "Hours": "24–72",
+            "Clock": "Onset or LSW → presentation",
+            "Age (y)": "≥18",
+            "NIHSS or deficit": "≥6 at randomisation",
+            "Pre-mRS": "See note 1",
+            "ASPECTS": "·",
+            "Imaging and scope": "CTP • core <50 mL AND ratio ≥1.8 AND mismatch ≥15 mL • see Z17"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609362",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05326932"
+          }
+        },
+        {
+          "id": "trial-41",
+          "row": 41,
+          "values": {
+            "Trial paper": "DISTALS",
+            "Selection source": "Registry",
+            "Group": "Conference • registry criteria",
+            "Anatomy": "Primary non- or codominant M2, M3, ACA or PCA • ≥1.5 mm",
+            "Hours": "≤24",
+            "Clock": "LKW → treatment start",
+            "Age (y)": "18–85",
+            "NIHSS or deficit": "4–24 or 2–24 with aphasia and/or hemianopia • disabling",
+            "Pre-mRS": "≤2",
+            "ASPECTS": "·",
+            "Imaging and scope": "CTP or MR PWI • Tmax >4 s lesion ≥10 mL • core ≤50% of lesion • IVT ineligible per criterion 10 • Z19"
+          },
+          "links": {
+            "Trial paper": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05152524"
+          }
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "name": "Results",
+      "description": "EVT first, control second. Safety figures are percentages unless labelled. N is randomised unless labelled. Repeated rows share a cohort. See Notes for definitions.",
+      "headers": [
+        "Trial paper",
+        "N",
+        "Outcome",
+        "EVT / control",
+        "Measure",
+        "Estimate",
+        "95% CI or CrI",
+        "P or Pr",
+        "Mortality",
+        "sICH",
+        "Analysis and safety"
+      ],
+      "rows": [
+        {
+          "id": "result-7",
+          "row": 7,
+          "values": {
+            "Trial paper": "MILD-MT",
+            "N": 304,
+            "Outcome": "mRS 0–1 • 90 d",
+            "EVT / control": "69.4% / 50.0%",
+            "Measure": "OR",
+            "Estimate": "2.32",
+            "95% CI or CrI": "1.41 to 3.81",
+            "P or Pr": "<0.001",
+            "Mortality": "1 / 0 deaths",
+            "sICH": "3 / 3 cases",
+            "Analysis and safety": "300 mITT • sICH ≤48 h • serious procedural complications 19/144"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609149"
+          }
+        },
+        {
+          "id": "result-8",
+          "row": 8,
+          "values": {
+            "Trial paper": "DAWN",
+            "N": 206,
+            "Outcome": "UW-mRS mean • 90 d",
+            "EVT / control": "5.5 / 3.4",
+            "Measure": "Adjusted Δ",
+            "Estimate": "2.0",
+            "95% CI or CrI": "1.1 to 3.0 CrI",
+            "P or Pr": "Pr >0.999",
+            "Mortality": "19 / 18",
+            "sICH": "6 / 3",
+            "Analysis and safety": "Co-primary 1"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442"
+          }
+        },
+        {
+          "id": "result-9",
+          "row": 9,
+          "values": {
+            "Trial paper": "DAWN",
+            "N": 206,
+            "Outcome": "mRS 0–2 • 90 d",
+            "EVT / control": "49% / 13%",
+            "Measure": "Adjusted Δ (pp)",
+            "Estimate": "33",
+            "95% CI or CrI": "24 to 44 CrI",
+            "P or Pr": "Pr >0.999",
+            "Mortality": "19 / 18",
+            "sICH": "6 / 3",
+            "Analysis and safety": "Co-primary 2 • same cohort"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442"
+          }
+        },
+        {
+          "id": "result-10",
+          "row": 10,
+          "values": {
+            "Trial paper": "DEFUSE 3",
+            "N": 182,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "·",
+            "Measure": "Common OR",
+            "Estimate": "2.77",
+            "95% CI or CrI": "1.63 to 4.70",
+            "P or Pr": "<0.001",
+            "Mortality": "14 / 26",
+            "sICH": "7 / 4",
+            "Analysis and safety": "mRS 0–2 • 45% / 17%"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1713973"
+          }
+        },
+        {
+          "id": "result-11",
+          "row": 11,
+          "values": {
+            "Trial paper": "MR CLEAN-LATE",
+            "N": 535,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "3 / 4 medians",
+            "Measure": "Adj. common OR",
+            "Estimate": "1.67",
+            "95% CI or CrI": "1.20 to 2.32",
+            "P or Pr": "·",
+            "Mortality": "24 / 30",
+            "sICH": "7 / 2",
+            "Analysis and safety": "502 analysed"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)00575-5"
+          }
+        },
+        {
+          "id": "result-12",
+          "row": 12,
+          "values": {
+            "Trial paper": "RESCUE-Japan LIMIT",
+            "N": 203,
+            "Outcome": "mRS 0–3 • 90 d",
+            "EVT / control": "31.0% / 12.7%",
+            "Measure": "RR",
+            "Estimate": "2.43",
+            "95% CI or CrI": "1.35 to 4.37",
+            "P or Pr": "0.002",
+            "Mortality": "18.0 / 23.5",
+            "sICH": "9.0 / 4.9",
+            "Analysis and safety": "sICH ≤48 h"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2118191"
+          }
+        },
+        {
+          "id": "result-13",
+          "row": 13,
+          "values": {
+            "Trial paper": "SELECT2",
+            "N": 352,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "4 / 5 medians",
+            "Measure": "Generalised OR",
+            "Estimate": "1.51",
+            "95% CI or CrI": "1.20 to 1.89",
+            "P or Pr": "<0.001",
+            "Mortality": "38.4 / 41.5",
+            "sICH": "0.6 / 1.1",
+            "Analysis and safety": "sICH ≤24 h"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2214403"
+          }
+        },
+        {
+          "id": "result-14",
+          "row": 14,
+          "values": {
+            "Trial paper": "ANGEL-ASPECT",
+            "N": 456,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "·",
+            "Measure": "Generalised OR",
+            "Estimate": "1.37",
+            "95% CI or CrI": "1.11 to 1.69",
+            "P or Pr": "0.004",
+            "Mortality": "21.7 / 20.0",
+            "sICH": "6.1 / 2.7",
+            "Analysis and safety": "sICH ≤48 h • Heidelberg"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2213379"
+          }
+        },
+        {
+          "id": "result-15",
+          "row": 15,
+          "values": {
+            "Trial paper": "TENSION",
+            "N": 253,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "·",
+            "Measure": "Adj. common OR",
+            "Estimate": "2.58",
+            "95% CI or CrI": "1.60 to 4.15",
+            "P or Pr": "0.0001",
+            "Mortality": "HR 0.67",
+            "sICH": "6 / 5",
+            "Analysis and safety": "Death HR • 95% CI 0.46 to 0.98"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)02032-9"
+          }
+        },
+        {
+          "id": "result-16",
+          "row": 16,
+          "values": {
+            "Trial paper": "LASTE",
+            "N": 333,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "4 / 6 medians",
+            "Measure": "Generalised OR",
+            "Estimate": "1.63",
+            "95% CI or CrI": "1.29 to 2.06",
+            "P or Pr": "<0.001",
+            "Mortality": "36.1 / 55.5",
+            "sICH": "9.6 / 5.7",
+            "Analysis and safety": "324 analysed • abstract sICH"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "result-17",
+          "row": 17,
+          "values": {
+            "Trial paper": "TESLA",
+            "N": 300,
+            "Outcome": "UW-mRS mean • 90 d",
+            "EVT / control": "2.93 / 2.27",
+            "Measure": "Adjusted Δ",
+            "Estimate": "0.63",
+            "95% CI or CrI": "−0.09 to 1.34 CrI",
+            "P or Pr": "Pr 0.96",
+            "Mortality": "35.3 / 33.3",
+            "sICH": "4.0 / 1.3",
+            "Analysis and safety": "Pr threshold ≥0.975 • sICH 24 h"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2024.13933"
+          }
+        },
+        {
+          "id": "result-18",
+          "row": 18,
+          "values": {
+            "Trial paper": "BEST",
+            "N": 131,
+            "Outcome": "mRS 0–3 • 90 d",
+            "EVT / control": "42% / 32%",
+            "Measure": "Adjusted OR",
+            "Estimate": "1.74",
+            "95% CI or CrI": "0.81 to 3.74",
+            "P or Pr": "·",
+            "Mortality": "33 / 38",
+            "sICH": "·",
+            "Analysis and safety": "ITT • crossover"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S1474-4422(19)30395-3"
+          }
+        },
+        {
+          "id": "result-19",
+          "row": 19,
+          "values": {
+            "Trial paper": "BASICS",
+            "N": 300,
+            "Outcome": "mRS 0–3 • 90 d",
+            "EVT / control": "44.2% / 37.7%",
+            "Measure": "RR",
+            "Estimate": "1.18",
+            "95% CI or CrI": "0.92 to 1.50",
+            "P or Pr": "·",
+            "Mortality": "38.3 / 43.2",
+            "sICH": "4.5 / 0.7",
+            "Analysis and safety": "154 / 146 assigned"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2030297"
+          }
+        },
+        {
+          "id": "result-20",
+          "row": 20,
+          "values": {
+            "Trial paper": "ATTENTION",
+            "N": 342,
+            "Outcome": "mRS 0–3 • 90 d",
+            "EVT / control": "46% / 23%",
+            "Measure": "Adj. rate ratio",
+            "Estimate": "2.06",
+            "95% CI or CrI": "1.46 to 2.91",
+            "P or Pr": "<0.001",
+            "Mortality": "37 / 55",
+            "sICH": "5 / 0",
+            "Analysis and safety": "340 analysed • sICH 24–72 h"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2206317"
+          }
+        },
+        {
+          "id": "result-21",
+          "row": 21,
+          "values": {
+            "Trial paper": "BAOCHE",
+            "N": 218,
+            "Outcome": "mRS 0–3 • 90 d",
+            "EVT / control": "46% / 24%",
+            "Measure": "Adj. rate ratio",
+            "Estimate": "1.81",
+            "95% CI or CrI": "1.26 to 2.60",
+            "P or Pr": "<0.001",
+            "Mortality": "31 / 42",
+            "sICH": "6 / 1",
+            "Analysis and safety": "217 analysed • revised endpoint"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2207576"
+          }
+        },
+        {
+          "id": "result-22",
+          "row": 22,
+          "values": {
+            "Trial paper": "BAOCHE",
+            "N": 218,
+            "Outcome": "mRS 0–4 • 90 d",
+            "EVT / control": "55% / 43%",
+            "Measure": "Adj. rate ratio",
+            "Estimate": "1.21",
+            "95% CI or CrI": "0.95 to 1.54",
+            "P or Pr": "·",
+            "Mortality": "31 / 42",
+            "sICH": "6 / 1",
+            "Analysis and safety": "Original endpoint • same cohort"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2207576"
+          }
+        },
+        {
+          "id": "result-23",
+          "row": 23,
+          "values": {
+            "Trial paper": "ESCAPE-MeVO",
+            "N": 530,
+            "Outcome": "mRS 0–1 • 90 d",
+            "EVT / control": "41.6% / 43.1%",
+            "Measure": "Adj. rate ratio",
+            "Estimate": "0.95",
+            "95% CI or CrI": "0.79 to 1.15",
+            "P or Pr": "0.61",
+            "Mortality": "13.3 / 8.4",
+            "sICH": "5.4 / 2.2",
+            "Analysis and safety": "sICH • 14/257 vs 6/272"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2411668"
+          }
+        },
+        {
+          "id": "result-24",
+          "row": 24,
+          "values": {
+            "Trial paper": "DISTAL",
+            "N": "543 analysed",
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "·",
+            "Measure": "Common OR",
+            "Estimate": "0.90",
+            "95% CI or CrI": "0.67 to 1.22",
+            "P or Pr": "0.50",
+            "Mortality": "15.5 / 14.0",
+            "sICH": "5.9 / 2.6",
+            "Analysis and safety": "271 / 272 analysed"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2408954"
+          }
+        },
+        {
+          "id": "result-25",
+          "row": 25,
+          "values": {
+            "Trial paper": "DISCOUNT",
+            "N": 244,
+            "Outcome": "mRS 0–2 • 3 mo",
+            "EVT / control": "62% / 68%",
+            "Measure": "OR",
+            "Estimate": "0.73",
+            "95% CI or CrI": "0.40 to 1.31",
+            "P or Pr": "0.29",
+            "Mortality": "6 / 8",
+            "sICH": "11 / 3 as treated",
+            "Analysis and safety": "72/116 vs 81/119 • 3 months"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2026.8977"
+          }
+        },
+        {
+          "id": "result-26",
+          "row": 26,
+          "values": {
+            "Trial paper": "ORIENTAL-MeVO",
+            "N": "563 analysed",
+            "Outcome": "mRS 0–2 • 90 d",
+            "EVT / control": "58.6% / 46.6%",
+            "Measure": "Adj. rate ratio",
+            "Estimate": "1.24",
+            "95% CI or CrI": "1.07 to 1.44",
+            "P or Pr": "0.004",
+            "Mortality": "11.1 / 10.2",
+            "sICH": "4.7 / 2.2",
+            "Analysis and safety": "Prespecified fallback • proportional odds failed"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2514120"
+          }
+        },
+        {
+          "id": "result-27",
+          "row": 27,
+          "values": {
+            "Trial paper": "LATE-MT",
+            "N": 336,
+            "Outcome": "mRS shift • 90 d",
+            "EVT / control": "·",
+            "Measure": "Common OR",
+            "Estimate": "1.74",
+            "95% CI or CrI": "1.19 to 2.55",
+            "P or Pr": "·",
+            "Mortality": "6.0 / 1.8",
+            "sICH": "4.8 / 0",
+            "Analysis and safety": "ITT • 168 per group • OR for better mRS • median to randomisation 38.5 h"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609362"
+          }
+        },
+        {
+          "id": "result-28",
+          "row": 28,
+          "values": {
+            "Trial paper": "DISTALS",
+            "N": 118,
+            "Outcome": "Reperfusion without sICH • 24 ±6 h",
+            "EVT / control": "86.3% / 27.7%",
+            "Measure": "Proportion",
+            "Estimate": "·",
+            "95% CI or CrI": "·",
+            "P or Pr": "<0.001",
+            "Mortality": "·",
+            "sICH": "1.6 / 0 • ITT",
+            "Analysis and safety": "Conference abstract • 31 lead-in excluded from N • 90-day mRS secondary"
+          },
+          "links": {
+            "Trial paper": "https://jnis.bmj.com/content/18/Suppl_2/A120.1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tquote",
+      "name": "Trial quotes",
+      "description": "Trial names and DOI links open the primary reports. The last column links to additional selection material where available. Exclusions are labelled explicitly.",
+      "headers": [
+        "Trial paper",
+        "Year",
+        "Journal",
+        "Topic",
+        "Location",
+        "Direct quotation",
+        "DOI",
+        "Selection source"
+      ],
+      "rows": [
+        {
+          "id": "tquote-7",
+          "row": 7,
+          "values": {
+            "Trial paper": "MILD-MT",
+            "Year": 2026,
+            "Journal": "NEJM",
+            "Topic": "Low NIHSS",
+            "Location": "Methods",
+            "Direct quotation": "“a small infarct core and a large perfusion-mismatch volume”",
+            "DOI": "10.1056/NEJMoa2609149",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609149",
+            "DOI": "https://doi.org/10.1056/NEJMoa2609149",
+            "Selection source": "https://doi.org/10.1136/svn-2025-004832"
+          }
+        },
+        {
+          "id": "tquote-8",
+          "row": 8,
+          "values": {
+            "Trial paper": "DAWN",
+            "Year": 2018,
+            "Journal": "NEJM",
+            "Topic": "Late LVO",
+            "Location": "Methods",
+            "Direct quotation": "“a mismatch between the severity of the clinical deficit and the infarct volume”",
+            "DOI": "10.1056/NEJMoa1706442",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1706442",
+            "DOI": "https://doi.org/10.1056/NEJMoa1706442",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=30"
+          }
+        },
+        {
+          "id": "tquote-9",
+          "row": 9,
+          "values": {
+            "Trial paper": "DEFUSE 3",
+            "Year": 2018,
+            "Journal": "NEJM",
+            "Topic": "Late LVO",
+            "Location": "Methods",
+            "Direct quotation": "“a ratio of volume of ischemic tissue to initial infarct volume of 1.8 or more”",
+            "DOI": "10.1056/NEJMoa1713973",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa1713973",
+            "DOI": "https://doi.org/10.1056/NEJMoa1713973",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/15/NCT02586415/Prot_001.pdf#page=11"
+          }
+        },
+        {
+          "id": "tquote-10",
+          "row": 10,
+          "values": {
+            "Trial paper": "MR CLEAN-LATE",
+            "Year": 2023,
+            "Journal": "Lancet",
+            "Topic": "Late LVO",
+            "Location": "Findings",
+            "Direct quotation": "“we observed a shift towards better outcomes on the mRS for the endovascular treatment group”",
+            "DOI": "10.1016/S0140-6736(23)00575-5",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)00575-5",
+            "DOI": "https://doi.org/10.1016/S0140-6736(23)00575-5",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7903604/"
+          }
+        },
+        {
+          "id": "tquote-11",
+          "row": 11,
+          "values": {
+            "Trial paper": "RESCUE-Japan LIMIT",
+            "Year": 2022,
+            "Journal": "NEJM",
+            "Topic": "Large infarct",
+            "Location": "Results",
+            "Direct quotation": "“The ordinal shift across the range of modified Rankin scale scores generally favored endovascular therapy.”",
+            "DOI": "10.1056/NEJMoa2118191",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2118191",
+            "DOI": "https://doi.org/10.1056/NEJMoa2118191",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918370/"
+          }
+        },
+        {
+          "id": "tquote-12",
+          "row": 12,
+          "values": {
+            "Trial paper": "SELECT2",
+            "Year": 2023,
+            "Journal": "NEJM",
+            "Topic": "Large infarct",
+            "Location": "Methods",
+            "Direct quotation": "“Patients with tandem occlusions or isolated cervical internal carotid artery occlusions were allowed in the trial”",
+            "DOI": "10.1056/NEJMoa2214403",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2214403",
+            "DOI": "https://doi.org/10.1056/NEJMoa2214403",
+            "Selection source": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=8"
+          }
+        },
+        {
+          "id": "tquote-13",
+          "row": 13,
+          "values": {
+            "Trial paper": "ANGEL-ASPECT",
+            "Year": 2023,
+            "Journal": "NEJM",
+            "Topic": "Large infarct",
+            "Location": "Results",
+            "Direct quotation": "“a shift in the distribution of scores on the modified Rankin scale toward better outcomes was observed in favor of endovascular therapy”",
+            "DOI": "10.1056/NEJMoa2213379",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2213379",
+            "DOI": "https://doi.org/10.1056/NEJMoa2213379",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10176983/"
+          }
+        },
+        {
+          "id": "tquote-14",
+          "row": 14,
+          "values": {
+            "Trial paper": "TENSION",
+            "Year": 2023,
+            "Journal": "Lancet",
+            "Topic": "Large infarct",
+            "Location": "Findings",
+            "Direct quotation": "“At 90 days, endovascular thrombectomy was associated with a shift in the distribution of scores on the modified Rankin Scale towards better outcome”",
+            "DOI": "10.1016/S0140-6736(23)02032-9",
+            "Selection source": "Follow-up"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+            "DOI": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+            "Selection source": "https://www.sciencedirect.com/science/article/pii/S1474442224002783"
+          }
+        },
+        {
+          "id": "tquote-15",
+          "row": 15,
+          "values": {
+            "Trial paper": "LASTE",
+            "Year": 2024,
+            "Journal": "NEJM",
+            "Topic": "Large infarct",
+            "Location": "Results",
+            "Direct quotation": "“The median modified Rankin scale score at 90 days was 4 in the thrombectomy group and 6 in the control group”",
+            "DOI": "10.1056/NEJMoa2314063",
+            "Selection source": "Methods"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2314063",
+            "DOI": "https://doi.org/10.1056/NEJMoa2314063",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2314063"
+          }
+        },
+        {
+          "id": "tquote-16",
+          "row": 16,
+          "values": {
+            "Trial paper": "TESLA",
+            "Year": 2024,
+            "Journal": "JAMA",
+            "Topic": "Large infarct",
+            "Location": "Results",
+            "Direct quotation": "“an adjusted difference of 0.63 (95% credible interval [CrI], -0.09 to 1.34; posterior probability for superiority of thrombectomy, .96)”",
+            "DOI": "10.1001/jama.2024.13933",
+            "Selection source": "Methods"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2024.13933",
+            "DOI": "https://doi.org/10.1001/jama.2024.13933",
+            "Selection source": "https://doi.org/10.1001/jama.2024.13933"
+          }
+        },
+        {
+          "id": "tquote-17",
+          "row": 17,
+          "values": {
+            "Trial paper": "BEST",
+            "Year": 2020,
+            "Journal": "Lancet Neurol",
+            "Topic": "Posterior",
+            "Location": "Findings",
+            "Direct quotation": "“In the intention-to-treat analysis, there was no evidence of a difference in the proportion of participants with mRS 0-3 at 90 days”",
+            "DOI": "10.1016/S1474-4422(19)30395-3",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+            "DOI": "https://doi.org/10.1016/S1474-4422(19)30395-3",
+            "Selection source": "https://clinicaltrials.gov/study/NCT02441556"
+          }
+        },
+        {
+          "id": "tquote-18",
+          "row": 18,
+          "values": {
+            "Trial paper": "BASICS",
+            "Year": 2021,
+            "Journal": "NEJM",
+            "Topic": "Posterior",
+            "Location": "Methods",
+            "Direct quotation": "“the inclusion criteria were expanded to allow enrollment of patients who were 85 years of age or older”",
+            "DOI": "10.1056/NEJMoa2030297",
+            "Selection source": "Methods"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2030297",
+            "DOI": "https://doi.org/10.1056/NEJMoa2030297",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2030297"
+          }
+        },
+        {
+          "id": "tquote-19",
+          "row": 19,
+          "values": {
+            "Trial paper": "ATTENTION",
+            "Year": 2022,
+            "Journal": "NEJM",
+            "Topic": "Posterior",
+            "Location": "Methods • exclusion",
+            "Direct quotation": "“a modified Rankin scale score of at least 1 among those 80 years of age or older”",
+            "DOI": "10.1056/NEJMoa2206317",
+            "Selection source": "Methods"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2206317",
+            "DOI": "https://doi.org/10.1056/NEJMoa2206317",
+            "Selection source": "https://doi.org/10.1056/NEJMoa2206317"
+          }
+        },
+        {
+          "id": "tquote-20",
+          "row": 20,
+          "values": {
+            "Trial paper": "BAOCHE",
+            "Year": 2022,
+            "Journal": "NEJM",
+            "Topic": "Posterior",
+            "Location": "Methods • exclusion",
+            "Direct quotation": "“a large infarct in the brain stem, defined as a Pons-Midbrain Index of more than 2 points”",
+            "DOI": "10.1056/NEJMoa2207576",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2207576",
+            "DOI": "https://doi.org/10.1056/NEJMoa2207576",
+            "Selection source": "https://clinicaltrials.gov/study/NCT02737189"
+          }
+        },
+        {
+          "id": "tquote-21",
+          "row": 21,
+          "values": {
+            "Trial paper": "ESCAPE-MeVO",
+            "Year": 2025,
+            "Journal": "NEJM",
+            "Topic": "MeVO",
+            "Location": "Results",
+            "Direct quotation": "“Mortality at 90 days was 13.3% in the EVT group and 8.4% in the usual-care group”",
+            "DOI": "10.1056/NEJMoa2411668",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2411668",
+            "DOI": "https://doi.org/10.1056/NEJMoa2411668",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11528926/"
+          }
+        },
+        {
+          "id": "tquote-22",
+          "row": 22,
+          "values": {
+            "Trial paper": "DISTAL",
+            "Year": 2025,
+            "Journal": "NEJM",
+            "Topic": "MeVO",
+            "Location": "Results",
+            "Direct quotation": "“no significant difference in the distribution of modified Rankin scale scores was observed at 90 days”",
+            "DOI": "10.1056/NEJMoa2408954",
+            "Selection source": "Protocol"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2408954",
+            "DOI": "https://doi.org/10.1056/NEJMoa2408954",
+            "Selection source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569446/"
+          }
+        },
+        {
+          "id": "tquote-23",
+          "row": 23,
+          "values": {
+            "Trial paper": "DISCOUNT",
+            "Year": 2026,
+            "Journal": "JAMA",
+            "Topic": "MeVO",
+            "Location": "Results",
+            "Direct quotation": "“100 of the 123 patients in the thrombectomy group (81%) received thrombectomy”",
+            "DOI": "10.1001/jama.2026.8977",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1001/jama.2026.8977",
+            "DOI": "https://doi.org/10.1001/jama.2026.8977",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05030142"
+          }
+        },
+        {
+          "id": "tquote-24",
+          "row": 24,
+          "values": {
+            "Trial paper": "ORIENTAL-MeVO",
+            "Year": 2026,
+            "Journal": "NEJM",
+            "Topic": "MeVO",
+            "Location": "Methods",
+            "Direct quotation": "“Violation of the proportional-odds assumption precluded the use of shift in the modified Rankin scale score”",
+            "DOI": "10.1056/NEJMoa2514120",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2514120",
+            "DOI": "https://doi.org/10.1056/NEJMoa2514120",
+            "Selection source": "https://clinicaltrials.gov/study/NCT06146790"
+          }
+        },
+        {
+          "id": "tquote-25",
+          "row": 25,
+          "values": {
+            "Trial paper": "LATE-MT",
+            "Year": 2026,
+            "Journal": "NEJM",
+            "Topic": "24–72 h",
+            "Location": "Results • ITT",
+            "Direct quotation": "“with 168 assigned to each group.”",
+            "DOI": "10.1056/NEJMoa2609362",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://doi.org/10.1056/NEJMoa2609362",
+            "DOI": "https://doi.org/10.1056/NEJMoa2609362",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05326932"
+          }
+        },
+        {
+          "id": "tquote-26",
+          "row": 26,
+          "values": {
+            "Trial paper": "DISTALS",
+            "Year": 2026,
+            "Journal": "JNIS • abstract A324",
+            "Topic": "MeVO • conference",
+            "Location": "Methods",
+            "Direct quotation": "“Clinical efficacy/safety secondary outcomes include 90d disability (mRS shift), EQ-5D, MoCA, mortality and any ICH.”",
+            "DOI": "10.1136/jnis-2026-ESMINT.193",
+            "Selection source": "Registry"
+          },
+          "links": {
+            "Trial paper": "https://jnis.bmj.com/content/18/Suppl_2/A120.1",
+            "DOI": "https://doi.org/10.1136/jnis-2026-ESMINT.193",
+            "Selection source": "https://clinicaltrials.gov/study/NCT05152524"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "name": "Further evidence",
+      "description": "The linked analyses include overlapping trial populations. Parentheses in the effect column contain 95% confidence intervals. Z codes refer to this sheet.",
+      "headers": [
+        "ID",
+        "Topic",
+        "Original source",
+        "Design",
+        "Population",
+        "Effect or location",
+        "Direct quotation"
+      ],
+      "rows": [
+        {
+          "id": "extra-7",
+          "row": 7,
+          "values": {
+            "ID": "Z1",
+            "Topic": "ASPECTS 0–2",
+            "Original source": "LASTE subgroup",
+            "Design": "Post hoc RCT analysis",
+            "Population": "181 • pooled scores 0–2",
+            "Effect or location": "90 d mRS • GenOR 1.81 (1.32–2.47)",
+            "Direct quotation": "“Among the 181 patients with ASPECTS 0 to 2”"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1161/STROKEAHA.125.054161"
+          }
+        },
+        {
+          "id": "extra-8",
+          "row": 8,
+          "values": {
+            "ID": "Z2",
+            "Topic": "Very large core",
+            "Original source": "ATLAS",
+            "Design": "Individual patient meta-analysis",
+            "Population": "≥150 mL • >6 h",
+            "Effect or location": "Interpretation",
+            "Direct quotation": "“With the exception of very extensive ischaemic changes (core volume ≥150 mL) presenting beyond 6 h, where evidence remains limited”"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1016/S0140-6736(26)00876-7"
+          }
+        },
+        {
+          "id": "extra-9",
+          "row": 9,
+          "values": {
+            "ID": "Z3",
+            "Topic": "Very large core",
+            "Original source": "SELECT2 imaging",
+            "Design": "Exploratory RCT analysis",
+            "Population": "≥150 mL • CTP/MRI",
+            "Effect or location": "90 d mRS • aGenOR 1.47 (0.84–2.56)",
+            "Direct quotation": "“No heterogeneity of EVT treatment effect was observed with or without mismatch, although few patients without mismatch were enrolled.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/38324414/"
+          }
+        },
+        {
+          "id": "extra-10",
+          "row": 10,
+          "values": {
+            "ID": "Z4",
+            "Topic": "Without perfusion",
+            "Original source": "CLEAR",
+            "Design": "Observational cohort",
+            "Population": "1,604 • late LVO • imaging groups",
+            "Effect or location": "CT vs CTP • 90 d mRS aOR 0.95 (0.77–1.17)",
+            "Direct quotation": "“A total of 534 patients were selected to undergo mechanical thrombectomy by CT, 752 by CTP, and 318 by MRI.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/34747975/"
+          }
+        },
+        {
+          "id": "extra-11",
+          "row": 11,
+          "values": {
+            "ID": "Z5",
+            "Topic": "Isolated cervical ICA",
+            "Original source": "ETIICA",
+            "Design": "Retrospective cohort",
+            "Population": "998 • EVT 487 / BMT 511",
+            "Effect or location": "3 mo mRS shift • aOR 1.01 (0.76–1.34)",
+            "Direct quotation": "“There was no difference between EVT and BMT groups in 3-month mRS shift”"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11869225/"
+          }
+        },
+        {
+          "id": "extra-12",
+          "row": 12,
+          "values": {
+            "ID": "Z6",
+            "Topic": "Primary M3",
+            "Original source": "German Stroke Registry",
+            "Design": "Registry • no control arm",
+            "Population": "11 treated • 6/11 mTICI 2b–3",
+            "Effect or location": "90 d mRS ≤2 • 6/11",
+            "Direct quotation": "“symptomatic intracranial hemorrhage occurred in 2 patients (18.2%).”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/39020409/"
+          }
+        },
+        {
+          "id": "extra-13",
+          "row": 13,
+          "values": {
+            "ID": "Z7",
+            "Topic": "Low NIHSS",
+            "Original source": "MILD-MT protocol",
+            "Design": "Trial protocol",
+            "Population": "Intracranial ICA or M1/M2",
+            "Effect or location": "Perfusion imaging",
+            "Direct quotation": "“with or without ipsilateral extracranial ICA occlusion”"
+          },
+          "links": {
+            "Original source": "https://doi.org/10.1136/svn-2025-004832"
+          }
+        },
+        {
+          "id": "extra-14",
+          "row": 14,
+          "values": {
+            "ID": "Z8",
+            "Topic": "ICA subtypes",
+            "Original source": "German Stroke Registry",
+            "Design": "Prospective registry • EVT only",
+            "Population": "ICA-T 1,946 • ICA-I 366 • ICA-E 276",
+            "Effect or location": "2,588 isolated ICA occlusions",
+            "Direct quotation": "“Patient characteristics and outcomes differ substantially between ICA-T, ICA-I, and ICA-E occlusions.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/37491381/"
+          }
+        },
+        {
+          "id": "extra-15",
+          "row": 15,
+          "values": {
+            "ID": "Z9",
+            "Topic": "Pseudo-occlusion",
+            "Original source": "MR CLEAN substudy",
+            "Design": "Retrospective substudy",
+            "Population": "108 apparent cervical ICA occlusions • DSA in 46",
+            "Effect or location": "Pseudo-occlusion in 17/46 (37%)",
+            "Direct quotation": "“sluggish or stagnant flow in a patent artery caused by a distal intracranial occlusion.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/29622556/"
+          }
+        },
+        {
+          "id": "extra-16",
+          "row": 16,
+          "values": {
+            "ID": "Z10",
+            "Topic": "Simultaneous occlusions",
+            "Original source": "Multivessel cohort",
+            "Design": "Consecutive EVT cohort",
+            "Population": "11/602 • bilateral anterior or anterior + posterior",
+            "Effect or location": "3 bilateral ICA • 4 bilateral MCA • 4 anterior + posterior",
+            "Direct quotation": "“Acute MVO was defined as simultaneous occlusions of ≥2 intracranial or extracranial major vessels in either bilateral anterior circulation or anterior plus posterior circulation.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/41583639/"
+          }
+        },
+        {
+          "id": "extra-17",
+          "row": 17,
+          "values": {
+            "ID": "Z11",
+            "Topic": "Prestroke disability",
+            "Original source": "CLEAR + RESCUE-Japan",
+            "Design": "Observational comparison",
+            "Population": "6–24 h • mRS 2–4 • 554 patients • 448 MT",
+            "Effect or location": "90 d return to baseline • all mRS 2–4 • aOR 3.96 (1.78–8.79)",
+            "Direct quotation": "“treatment with MT was associated with a greater probability of return to baseline function than medical management.”"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9969918/"
+          }
+        },
+        {
+          "id": "extra-18",
+          "row": 18,
+          "values": {
+            "ID": "Z12",
+            "Topic": "Response to IVT",
+            "Original source": "Kharitonova et al.",
+            "Design": "Registry analysis",
+            "Population": "798 with baseline occlusion and follow-up angiography",
+            "Effect or location": "NIHSS at 2 h • vessel status at 22–36 h",
+            "Direct quotation": "“ENI at 2 hours had fair accuracy to diagnose recanalization as derived from receiver operating curve analysis.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/21512176/"
+          }
+        },
+        {
+          "id": "extra-19",
+          "row": 19,
+          "values": {
+            "ID": "Z13",
+            "Topic": "Improvement in transfer",
+            "Original source": "Transfer cohort",
+            "Design": "Observational cohort",
+            "Population": "86 transfers reassessed after improvement • no IVT subgroup estimate",
+            "Effect or location": "Resolution of LVO in selected patients",
+            "Direct quotation": "“Among patients who underwent repeated imaging because of clinical improvement, the LVO had resolved in 50/86 (58%).”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/33685983/"
+          }
+        },
+        {
+          "id": "extra-20",
+          "row": 20,
+          "values": {
+            "ID": "Z14",
+            "Topic": "Deterioration in transfer",
+            "Original source": "Change in NIHSS",
+            "Design": "Observational cohort",
+            "Population": "504 transfers • referring site to receiving centre",
+            "Effect or location": "Study definition • NIHSS rise ≥4 points and ≥25%",
+            "Direct quotation": "“A total of 504 patients were included, of whom 22% experienced inter-hospital improvement, 14% deterioration, and 64% were stable.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/38576067/"
+          }
+        },
+        {
+          "id": "extra-21",
+          "row": 21,
+          "values": {
+            "ID": "Z15",
+            "Topic": "Recurrent LVO",
+            "Original source": "Recurrence after MT",
+            "Design": "Observational study",
+            "Population": "13 recurrent LVOs after successful recanalisation",
+            "Effect or location": "8/13 within 24 h • 10/13 same vessel",
+            "Direct quotation": "“Ten patients (76.9%) who developed recurrent LVO had a thrombus in the same vessel as the initial occlusion.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/40249189/"
+          }
+        },
+        {
+          "id": "extra-22",
+          "row": 22,
+          "values": {
+            "ID": "Z16",
+            "Topic": "Repeat MT",
+            "Original source": "Six-centre cohort",
+            "Design": "Retrospective cohort",
+            "Population": "54 repeat MT cases analysed",
+            "Effect or location": "Median interval 2 days • initial TICI 2b/3 in 54/54",
+            "Direct quotation": "“35 of 54 patients (65%) experienced recurrent LVO during the index hospitalization.”"
+          },
+          "links": {
+            "Original source": "https://pubmed.ncbi.nlm.nih.gov/33910367/"
+          }
+        },
+        {
+          "id": "extra-23",
+          "row": 23,
+          "values": {
+            "ID": "Z17",
+            "Topic": "LATE-MT eligibility",
+            "Original source": "NCT05326932",
+            "Design": "Trial registry",
+            "Population": "24–72 h • anterior LVO • NIHSS ≥6",
+            "Effect or location": "Inclusion criterion 5 • CTP",
+            "Direct quotation": "“infarct core volume <50 mL, mismatch ratio ≥1.8, and mismatch volume ≥15 mL”"
+          },
+          "links": {
+            "Original source": "https://clinicaltrials.gov/study/NCT05326932"
+          }
+        },
+        {
+          "id": "extra-24",
+          "row": 24,
+          "values": {
+            "ID": "Z18",
+            "Topic": "DISTALS • primary outcome",
+            "Original source": "ESOC • LB146",
+            "Design": "RCT • conference abstract",
+            "Population": "118 randomised • same trial as ESMINT A324",
+            "Effect or location": "Results • 24 h • EVT vs medical care",
+            "Direct quotation": "“The primary endpoint, successful reperfusion without sICH, favored the treatment arm, 86.3% vs. 27.7%, p<0.001.”"
+          },
+          "links": {
+            "Original source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13145105/"
+          }
+        },
+        {
+          "id": "extra-25",
+          "row": 25,
+          "values": {
+            "ID": "Z19",
+            "Topic": "DISTALS • IVT criterion",
+            "Original source": "NCT05152524",
+            "Design": "Trial registry",
+            "Population": "Primary distal occlusion • see full exclusions",
+            "Effect or location": "Inclusion 10 • US trial criterion • see accompanying note",
+            "Direct quotation": "“Subject is not eligible for intravenous thrombolysis within 3 hours from stroke onset per FDA label and American Heart Association/American Stroke Association national guidelines.”"
+          },
+          "links": {
+            "Original source": "https://clinicaltrials.gov/study/NCT05152524"
+          }
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "name": "Notes",
+      "description": "Adult acute ischaemic stroke   •   Stages 1 and 4   •   Reviewed 21 December 2026   •   Draft for independent clinical review.",
+      "headers": [
+        "Section",
+        "Field",
+        "How to read the tables"
+      ],
+      "rows": [
+        {
+          "id": "note-7",
+          "row": 7,
+          "values": {
+            "Section": "Scope",
+            "Field": "Clinical review",
+            "How to read the tables": "This is a reference index. It has no automated treatment rule. Confirm the full recommendation, trial exclusions and local pathway before clinical use."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-8",
+          "row": 8,
+          "values": {
+            "Section": "Scope",
+            "Field": "Coverage",
+            "How to read the tables": "Selected adult MT guidelines and comparative studies. The small number of supporting observational studies is intentional. This is not a systematic review."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-9",
+          "row": 9,
+          "values": {
+            "Section": "Reading",
+            "Field": "Quotation marks",
+            "How to read the tables": "Only text in quotation marks is verbatim. All other fields are source metadata, numeric extraction, indexing or notes. Fragments may omit qualifiers. Open the source for the full passage."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-10",
+          "row": 10,
+          "values": {
+            "Section": "Reading",
+            "Field": "Dot (·)",
+            "How to read the tables": "No value is indexed for this field. It cannot establish an exclusion, eligibility or a zero event rate."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-11",
+          "row": 11,
+          "values": {
+            "Section": "Reading",
+            "Field": "Grade and quotation",
+            "How to read the tables": "Read all quote IDs on each row in Guideline quotes. The letter M in a quote ID refers to SVIN 2026, not to an artery. Read both the text and table where wording differs."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-12",
+          "row": 12,
+          "values": {
+            "Section": "Reading",
+            "Field": "Windows",
+            "How to read the tables": "LKW = last known well. LSW = last seen well. Source windows may touch at a boundary. Preserve the stated clock and check the exact boundary in the original."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-13",
+          "row": 13,
+          "values": {
+            "Section": "Reading",
+            "Field": "Source versions",
+            "How to read the tables": "The selection column may link to a protocol, trial registry or later methods paper. The primary report takes precedence for observed outcomes. Check for amendments before formal use."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-14",
+          "row": 14,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Imaging",
+            "How to read the tables": "pc = posterior circulation ASPECTS. PMI = Pons-Midbrain Index. NCCT = non-contrast CT. CTP = CT perfusion. DWI = diffusion-weighted imaging. Vascular imaging is indexed separately from tissue imaging."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-15",
+          "row": 15,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Anatomy",
+            "How to read the tables": "ICA = internal carotid artery. MCA = middle cerebral artery. BA = basilar artery. VA = vertebral artery. LVO = large vessel occlusion. MeVO = medium vessel occlusion."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-16",
+          "row": 16,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Treatment",
+            "How to read the tables": "EVT = endovascular treatment. IVT = intravenous thrombolysis. BMT = best medical treatment. CEA = carotid endarterectomy. ICAD = intracranial atherosclerotic disease."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-17",
+          "row": 17,
+          "values": {
+            "Section": "Outcomes",
+            "Field": "Scales",
+            "How to read the tables": "mRS = modified Rankin Scale. UW-mRS = utility-weighted mRS. PP or pp = percentage points. Δ = difference. ITT = intention to treat. mITT = modified intention to treat."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-18",
+          "row": 18,
+          "values": {
+            "Section": "Outcomes",
+            "Field": "Intervals",
+            "How to read the tables": "CI = confidence interval. CrI = Bayesian credible interval. Pr = posterior probability of superiority. P denotes a reported P value."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-19",
+          "row": 19,
+          "values": {
+            "Section": "Outcomes",
+            "Field": "Estimates",
+            "How to read the tables": "OR = odds ratio. GenOR = generalised odds ratio. RR = risk ratio. HR = hazard ratio. The prefix a or Adj. means adjusted. Effect measures differ between studies."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-20",
+          "row": 20,
+          "values": {
+            "Section": "Outcomes",
+            "Field": "Safety",
+            "How to read the tables": "sICH = symptomatic intracranial or intracerebral haemorrhage under each study definition. Event windows and analysis populations vary. Mortality follows the listed endpoint time unless stated."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-21",
+          "row": 21,
+          "values": {
+            "Section": "Review",
+            "Field": "Outstanding checks",
+            "How to read the tables": "Independent clinical review, local governance approval and validation against complete cases remain outstanding. No application or live pathway has been changed."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-22",
+          "row": 22,
+          "values": {
+            "Section": "Reading",
+            "Field": "Evidence insufficient",
+            "How to read the tables": "Editorial flag for a specific unanswered question in the indexed sources. A missing match does not imply a recommendation against MT. Check the full source and local pathway."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-23",
+          "row": 23,
+          "values": {
+            "Section": "Trial selection",
+            "Field": "1 • LATE-MT",
+            "How to read the tables": "Registry clinical exclusion 1 lists prior mRS ≥2 as an example within clinician assessment of unlikely benefit. The 24–72 h window and CTP criteria belong to this trial."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-24",
+          "row": 24,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "ICA anatomy",
+            "How to read the tables": "ICA-I = isolated intracranial ICA with a patent terminus. ICA-E = isolated extracranial ICA. ICA-T = terminus involvement with ACA or MCA extension in Z8. ACA = anterior cerebral artery."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-25",
+          "row": 25,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Multiple occlusions",
+            "How to read the tables": "MVO in Z10 = simultaneous multivessel occlusion. MeVO = medium vessel occlusion. A tandem lesion is indexed separately. ELVO = emergent large vessel occlusion."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-26",
+          "row": 26,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Clinical change",
+            "How to read the tables": "ENI = early neurological improvement. Record NIHSS and time at each assessment separately from current vessel status. Published assessment times are study methods, not waiting periods."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-27",
+          "row": 27,
+          "values": {
+            "Section": "Clinical fields",
+            "Field": "Prestroke disability",
+            "How to read the tables": "Z11 reports a pooled treatment association across prestroke mRS 2–4. Its endpoint is return to prestroke mRS by 90 days. The counts for mRS 3 and mRS 4 are subgroup sizes."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-28",
+          "row": 28,
+          "values": {
+            "Section": "Scope",
+            "Field": "Special populations",
+            "How to read the tables": "The SNIS rows address MT. They do not determine IVT eligibility. The paediatric entries point to age-specific guidance outside the adult decision tables."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-29",
+          "row": 29,
+          "values": {
+            "Section": "Reading",
+            "Field": "Study design",
+            "How to read the tables": "The additional observational cohorts describe selected patients. Their frequencies and associations do not establish treatment benefit for individual subgroups."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-30",
+          "row": 30,
+          "values": {
+            "Section": "Trial results",
+            "Field": "DISTALS • evidence status",
+            "How to read the tables": "ESOC LB146 and ESMINT A324 report the same trial. The primary endpoint combines 24-hour reperfusion and safety. The abstracts provide no full between-group estimate for the 90-day mRS shift."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-31",
+          "row": 31,
+          "values": {
+            "Section": "Trial results",
+            "Field": "DISTALS • 24-hour endpoint",
+            "How to read the tables": "The DISTALS registry defines reperfusion as a >50% reduction in Tmax >4 s lesion volume from baseline to 24 ±6 h after randomisation. PWI = perfusion-weighted imaging. DMVO = distal medium vessel occlusion."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-32",
+          "row": 32,
+          "values": {
+            "Section": "Trial register",
+            "Field": "Ongoing MeVO trials",
+            "How to read the tables": "The register lists selected trials and planned endpoints as at 21 December 2026. Recruitment status comes from the linked sources. These entries do not contribute to the results or guideline tables."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-33",
+          "row": 33,
+          "values": {
+            "Section": "Trial register",
+            "Field": "Status and sample size",
+            "How to read the tables": "Targets are planned enrolments. STEP lists the maximum for its medium and distal vessel group only. FRONTIER-X replaces FRONTIER-AP. The anticipated enrolment date alone cannot confirm recruitment."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-34",
+          "row": 34,
+          "values": {
+            "Section": "Trial register",
+            "Field": "Protocol scope",
+            "How to read the tables": "Selection fields are abbreviated. Study-specific clocks, IVT conditions and imaging criteria apply only to that protocol. Always consult the full record for exclusions and amendments."
+          },
+          "links": {}
+        },
+        {
+          "id": "note-35",
+          "row": 35,
+          "values": {
+            "Section": "Trial register",
+            "Field": "MeVO and MVO",
+            "How to read the tables": "STEP uses MVO for medium vessel occlusion. Z10 uses MVO for multivessel occlusion. The two definitions are specific to those sources."
+          },
+          "links": {}
+        }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "name": "Ongoing MeVO trials",
+      "description": "21 December 2026   •   Selected registered trials. Targets and endpoints are planned. Blue links open the original records. See Notes for scope.",
+      "headers": [
+        "Trial",
+        "Registration",
+        "Recruitment status",
+        "Target N",
+        "Territory",
+        "Time window",
+        "Age and prestroke mRS",
+        "NIHSS",
+        "Other selected criteria",
+        "Primary efficacy endpoint",
+        "Quotation source",
+        "Direct quotation"
+      ],
+      "rows": [
+        {
+          "id": "ongoing-7",
+          "row": 7,
+          "values": {
+            "Trial": "DUSK",
+            "Registration": "NCT05983757",
+            "Recruitment status": "Recruiting • registry 23 Feb 2026",
+            "Target N": 584,
+            "Territory": "Non-dominant M2, M3, A1–3 or P1–3 • 1.5–2.5 mm",
+            "Time window": "≤12 h • LSW to arterial puncture",
+            "Age and prestroke mRS": "≥18 y • ≤2",
+            "NIHSS": ">5 or 3–5 with disabling deficit",
+            "Other selected criteria": "IVT ineligible or protocol-defined failure • core <50 mL • mismatch >10 mL and ratio >1.4",
+            "Primary efficacy endpoint": "90-day mRS shift • grades 5–6 combined in registry",
+            "Quotation source": "Synopsis v4.2 • 6 Aug 2026",
+            "Direct quotation": "“Endovascular thrombectomy versus standard medical therapy alone”"
+          },
+          "links": {
+            "Registration": "https://clinicaltrials.gov/study/NCT05983757",
+            "Quotation source": "https://neuroprecisionlab.org/dusk-synopsis.pdf"
+          }
+        },
+        {
+          "id": "ongoing-8",
+          "row": 8,
+          "values": {
+            "Trial": "ARTS-PIVOT",
+            "Registration": "NCT07323368",
+            "Recruitment status": "Recruiting • registry 10 Feb 2026",
+            "Target N": 568,
+            "Territory": "Non-dominant proximal M2, mid-distal M2/M3, A1–3 or P1–3",
+            "Time window": "≤24 h from onset • last seen normal if unwitnessed or wake-up",
+            "Age and prestroke mRS": "≥18 y • ≤1",
+            "NIHSS": "≥8",
+            "Other selected criteria": "Perfusion selection • core <70 mL • mismatch rate >1.2 and volume >10 mL",
+            "Primary efficacy endpoint": "90-day mRS 0–1",
+            "Quotation source": "Registry • primary outcome",
+            "Direct quotation": "“The proportion of patients with an mRS score ≤ 1 at 90 days.”"
+          },
+          "links": {
+            "Registration": "https://clinicaltrials.gov/study/NCT07323368",
+            "Quotation source": "https://clinicaltrials.gov/study/NCT07323368"
+          }
+        },
+        {
+          "id": "ongoing-9",
+          "row": 9,
+          "values": {
+            "Trial": "SAIL-MeVO",
+            "Registration": "NCT07843797",
+            "Recruitment status": "Recruiting • registry 4 Nov 2026",
+            "Target N": 420,
+            "Territory": "Non-dominant M2–M3, A2–3 or P2–3 • isolated",
+            "Time window": "<12 h to randomisation • onset, sleep midpoint for wake-up or LKW if otherwise unwitnessed",
+            "Age and prestroke mRS": "18–80 y • 0–1",
+            "NIHSS": "9–17 • post-IVT value at 30 min from IVT start",
+            "Other selected criteria": "ASPECTS ≥6 • if available, AI core <10 mL on NCCT and CTP Tmax >6 s volume >30 mL",
+            "Primary efficacy endpoint": "90-day mRS 0–2",
+            "Quotation source": "Protocol v2.1 • outcomes",
+            "Direct quotation": "“Functional independence (mRS 0–2) at 90 days.”"
+          },
+          "links": {
+            "Registration": "https://clinicaltrials.gov/study/NCT07843797",
+            "Quotation source": "https://cdn.clinicaltrials.gov/large-docs/97/NCT07843797/Prot_000.pdf"
+          }
+        },
+        {
+          "id": "ongoing-10",
+          "row": 10,
+          "values": {
+            "Trial": "STEP • Domain A",
+            "Registration": "NCT06289985",
+            "Recruitment status": "Platform • MeVO recruitment unconfirmed",
+            "Target N": "600 max",
+            "Territory": "Non- or codominant M2 (≤50% of MCA territory) or M3",
+            "Time window": "≤24 h to enrolling hospital from LKW or onset • puncture within 2 h of qualifying scan",
+            "Age and prestroke mRS": "≥18 y • 0–2",
+            "NIHSS": "≥8 for MeVO",
+            "Other selected criteria": "If >6 h, core <50% of affected territory • separate mild LVO group excluded here",
+            "Primary efficacy endpoint": "90-day global disability • mRS",
+            "Quotation source": "StrokeNet • Domain A",
+            "Direct quotation": "“MVO/DMVO patients with Non-dominant/Co-dominant M2 and M3 occlusions”"
+          },
+          "links": {
+            "Registration": "https://clinicaltrials.gov/study/NCT06289985",
+            "Quotation source": "https://www.nihstrokenet.org/trials/step-trial/domain-a-synopsis"
+          }
+        },
+        {
+          "id": "ongoing-11",
+          "row": 11,
+          "values": {
+            "Trial": "FRONTIER-X",
+            "Registration": "ACTRN12625000590460",
+            "Recruitment status": "Not yet recruiting • registry 9 Oct 2026",
+            "Target N": 240,
+            "Territory": "M2 or M3 • replaces FRONTIER-AP",
+            "Time window": "≤24 h from onset to presentation • puncture within 90 min of initial CT",
+            "Age and prestroke mRS": "≥18 y or local rules • ≤2",
+            "NIHSS": "≥8",
+            "Other selected criteria": "Mismatch volume ≥10 mL • penumbra ratio ≥1.2",
+            "Primary efficacy endpoint": "90-day mRS 0–1 or unchanged if baseline mRS 2",
+            "Quotation source": "ANZCTR • primary outcome",
+            "Direct quotation": "“0-1 or no change from baseline at 90 days or 3 months if the mRS is 2 at the time of recruitment”"
+          },
+          "links": {
+            "Registration": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389533",
+            "Quotation source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389533"
+          }
+        }
+      ]
+    }
+  ]
+}
