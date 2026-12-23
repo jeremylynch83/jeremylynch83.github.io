@@ -78,13 +78,18 @@
   add(61,'Endocarditis alone should not preclude thrombectomy','This guidance concerns thrombectomy. Assess intravenous thrombolysis separately.');
   add(62,'Consider thrombectomy in pregnancy using the usual indications','Acute ischaemic stroke due to large vessel occlusion. Use radiation precautions and involve obstetrics and anaesthesia early.');
   add(63,'Intravenous thrombolysis plus thrombectomy is recommended over thrombectomy alone','Direct admission to a thrombectomy centre within 4.5 hours of onset, anterior large vessel occlusion and eligibility for both treatments. Neither treatment should delay the other.');
+  add(64,'Thrombectomy is indicated for selected large-core stroke','Anterior circulation large vessel occlusion within 24 hours of last known well, with core volume 70–149 mL or ASPECTS 3–5, and the other selection criteria of a named large-core randomised trial.','Recommendations 2–7 flow from recommendation 1; age, severity and disability recommendations do not override the imaging and trial-selection scope.');
+  add(65,'Historical recommendation for thrombectomy without extensive infarction','Within 6 hours; the guideline gives CT ASPECTS ≥6 or measured core ≤70 mL as examples of selection without extensive infarction.','Published before the modern large-core RCTs.');
+  add(66,'Historical recommendation for thrombectomy meeting DAWN or DEFUSE 3 criteria','6–24 hours from last known well; one of the trial selection pathways must apply.','Published before the modern large-core RCTs.');
+  add(67,'Historical guideline recommends randomised trial enrolment for extensive infarction','ASPECTS <6 or core volume >70 mL. Modern large-core RCTs were not available in 2019.');
+  add(68,'Historical expert opinion: thrombectomy may be reasonable individually','Selected extensive infarction cases unable to enter a randomised trial. All 11 experts agreed. This predates the modern large-core RCTs.');
   add('edge-29','No specific thrombectomy recommendation is indexed for isolated cervical carotid occlusion','The linked Class 3 recommendation concerns emergency carotid endarterectomy within 48 hours for high-grade stenosis or occlusion without an intracranial occlusion. It reports no functional benefit from that operation.');
   add('edge-58','Assess children individually for thrombectomy','The expert panel advises against withholding thrombectomy solely on grounds of paediatric age, including in neonates and infants.');
   add('edge-59','Thrombectomy can be effective in children aged 6 years or older','Acute neurological symptoms with large vessel occlusion. Within 6 hours of onset, treatment by an experienced team is specified. At 6–24 hours, potentially salvageable brain tissue is required.');
   add('edge-60','Thrombectomy may be reasonable from 28 days to 6 years of age','Acute symptoms, including a first seizure, with large vessel occlusion within 24 hours of onset, potentially salvageable tissue and an operator experienced in paediatric intervention.');
 
   // A phrase about research, an outcome, or a trial method is never a recommendation.
-  const quotedRows=new Set([13,14,15,16,17,18,19,23,34,37,47,51,57,60,63]);
+  const quotedRows=new Set([13,14,15,16,17,18,19,23,34,37,47,51,57,60,63,64]);
   // Show only reviewed result/conclusion passages that directly describe
   // efficacy, clinical outcome or safety, not methods, recruitment or IVT use.
   // The conference primary outcome is a reperfusion outcome, not disability.
@@ -142,6 +147,7 @@
     'guide-61':'Assess intravenous thrombolysis separately.',
     'guide-62':'Use radiation precautions and involve obstetrics and anaesthesia early.',
     'guide-63':'Neither treatment should delay the other.',
+    'guide-64':'Recommendations 2–7 share this selection scope.',
     'edge-60':'Acute symptoms may include a first seizure.'
   };
 
@@ -182,7 +188,7 @@
       if(low)order.push(53,54,55);
       order.push(16,17,18,19,20,21);
       if(core||!known(c.aspects)||c.imaging==='ctp')order.push(41,42,44,43);
-      order.push(13,14,7,8,9,10,51);
+      order.push(64,13,14,7,8,9,10,51,65,66,67,68);
     }
     const pos=i=>order.includes(i)?order.indexOf(i):100+i;
     const active=[];
@@ -226,6 +232,7 @@
         if(!anterior&&n===23)return 2;
         if([13,14,15].includes(n))return 2; // NICE: UK relevance after pathology-specific statements.
         if(anterior&&[16,17,18,19,20,21,41,42,43,44].includes(n))return 1;
+        if(n>=65)return 5;
         return 3;
       };
       return priority(a)-priority(b) || (anterior&&!low?quality(a)-quality(b):0) ||
@@ -309,14 +316,17 @@
       // conditions outstanding; known differences exclude that route only.
       // Do not promote a research, device or risk-factor qualification.
       const positive=primary.filter(m=>supportsProcedure(m.row.id));
+      const directlyApplicable=m=>!(m.cautions||[]).length;
+      const directPositive=positive.filter(directlyApplicable);
+      const limitedPositive=positive.filter(m=>!directlyApplicable(m));
       const negative=primary.filter(m=>directions[m.row.id]==='against');
       // Do not promote a contextual negative with missing scope (e.g. an
       // unreported extensive brainstem lesion) above a relevant statement
       // of uncertainty. A known or directly relevant negative remains red.
-      const directNegative=negative.find(m=>!m.contextual||m.status==='consistent');
+      const directNegative=negative.find(m=>directlyApplicable(m)&&(!m.contextual||m.status==='consistent'));
       const uncertainty=primary.find(m=>directions[m.row.id]==='uncertain');
-      const lead=positive[0]||directNegative||uncertainty||negative[0]||sourcePrimary[0]||applicable[0]||members[0];
-      const tone=positive.length?'support':negative.includes(lead)?'against':'uncertain';
+      const lead=directPositive[0]||uncertainty||limitedPositive[0]||directNegative||negative[0]||sourcePrimary[0]||applicable[0]||members[0];
+      const tone=directPositive.length?'support':directNegative===lead&&!limitedPositive.length?'against':'uncertain';
       const others=[];
       for(const m of members){
         if(m===lead)continue;
@@ -327,7 +337,7 @@
             (descriptions[id].action.startsWith('Routine thrombectomy')?'Routine use':'Recommendation against treatment'):
           tableRestatement[id]?'Summary table qualification':
           supportsProcedure(id)?'Alternative treatment criteria':'Additional guidance';
-        others.push({match:m,label,collapsed:m.status==='different'||repeat(m)});
+        others.push({match:m,label,collapsed:m.status==='different'||repeat(m)||!!(m.cautions||[]).length&&lead!==m});
       }
       // Keep the possible treatment pathways together and the countervailing
       // or qualifying guidance subordinate. No recommendation is discarded.
@@ -379,11 +389,11 @@
   }
   // Green denotes a recommendation that permits treatment under stated
   // criteria. It does NOT imply a strong recommendation or proven benefit.
-  direction('support',[7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,29,30,32,33,36,38,40,41,42,43,45,46,51,52,54,'edge-59','edge-60']);
+  direction('support',[7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,29,30,32,33,36,38,40,41,42,43,45,46,51,52,54,64,65,66,68,'edge-59','edge-60']);
   direction('against',[23,26,31,34,35,37,39,47,49]);
   // Uncertainty, trial enrolment and qualifications are not positive
   // procedural recommendations, including risk modifiers with Class 2a/2b.
-  direction('uncertain',[12,25,27,28,44,48,50,53,55,56,57,58,59,60,61,62,63,'edge-29','edge-58']);
+  direction('uncertain',[12,25,27,28,44,48,50,53,55,56,57,58,59,60,61,62,63,67,'edge-29','edge-58']);
 
   const supportsProcedure=id=>!qualificationRows.has(id)&&directions[id]==='support';
 
@@ -403,11 +413,11 @@
   };
   const rangeTerms={
     age:'age',mrs:'prestroke mRS',aspects:'ASPECTS',nihss:'NIHSS',pc:'posterior circulation ASPECTS',
-    mismatch:'perfusion mismatch volume',core:'infarct core volume',ratio:'mismatch ratio',
+    mismatch:'perfusion mismatch volume',core:'infarct core volume',ratio:'mismatch ratio',ctAspects:'CT ASPECTS',platelets:'platelet count',
     pmi:'Pons-Midbrain Index',territory:'affected target territory',diameter:'target vessel diameter',
     tmax4:'Tmax >4 s lesion volume'
   };
-  const rangeUnits={core:' mL',mismatch:' mL',territory:'%',diameter:' mm',tmax4:' mL'};
+  const rangeUnits={core:' mL',mismatch:' mL',territory:'%',diameter:' mm',tmax4:' mL',platelets:' ×10⁹/L'};
   const timeStarts={onset:'symptom onset',lkw:'last known well',estimated:'estimated occlusion onset',
     'lkw-no-vertigo':'last symptom-free except isolated vertigo','sleep-midpoint':'midpoint of sleep'};
   const timeEnds={presentation:'presentation',assessment:'assessment',treatment:'treatment start',
@@ -471,7 +481,7 @@
     if(item.status!==state||item.notApplicable)return '';
     const r=item.rule;
     // The synthetic adult/current-target browse notices are not source criteria.
-    if(!r)return item.label==='Age of at least 28 days'?'age ≥28 days':'';
+    if(!r)return item.route?item.label:item.label==='Age of at least 28 days'?'age ≥28 days':'';
     if(r.type==='manual'){
       if(state!=='check')return '';
       if(r.label==='ASPECTS ≥6 if CTP; protocol alternatives'&&
@@ -479,9 +489,15 @@
       return manualTerms[r.label]||'';
     }
     if(item.children){
-      const parts=item.children.map(x=>condition(x,c,id,state)).filter(Boolean);
-      return parts.length<2?(parts[0]||''):'('+parts.join(r.type==='any'?' OR ':' AND ')+')';
+      const parts=item.children.map(x=>{
+        const detail=condition(x,c,id,state);
+        return detail&&x.route?x.route+': '+detail:detail;
+      }).filter(Boolean);
+      return parts.length<2?(parts[0]||''):'('+parts.join(r.type==='any'||r.type==='trialRoutes'?' OR ':' AND ')+')';
     }
+    if(['fraction','baselineCare','tandemStent','tandemCervical','lateMTDisability','dutchStandardCare','unknownOnset','mrInadequate'].includes(r.type))return plain(item.label);
+    if(r.type==='withoutFlag')return state==='different'?plain(item.label):'';
+    if(item.route)return plain(item.label);
     if(item.time){
       const start=r.starts.map(x=>timeStarts[x]).join(' or ');
       const end=r.ends.map(x=>timeEnds[x]).join(' or ');
@@ -489,14 +505,14 @@
     }
     if(r.type==='range'){
       if(['guide-31','guide-34'].includes(id)&&r.field==='nihss')return 'low stroke severity';
-      return rangeTerms[r.field]+' '+interval(r)+(rangeUnits[r.field]||'');
+      return r.display||(rangeTerms[r.field]||r.field)+' '+interval(r)+(rangeUnits[r.field]||'');
     }
     if(r.type!=='set')return '';
     // SVIN stresses tissue salvageability without making it a prerequisite.
     if(id==='guide-29'&&r.field==='salvage'&&state==='check')return '';
     if(id==='guide-11'&&r.field==='favourable')return 'favourable posterior circulation ASPECTS';
     const term=setCondition(r,c);
-    return item.inferred&&state==='consistent'?term+' (inferred from NIHSS ≥10)':term;
+    return item.inferred&&state==='consistent'?term+' (inferred from NIHSS ≥10)':item.functionalInference&&state==='consistent'?term+' (inferred from prestroke mRS)':term;
   }
   function remaining(m,c){
     if(m.status==='different')return [];
@@ -567,7 +583,7 @@
   trial('ANGEL-ASPECT',2023,favours);
   trial('TENSION',2023,favours);
   trial('LASTE',2024,favours);
-  trial('TESLA',2024,neutral,'The prespecified Bayesian threshold for superiority was not reached.');
+  trial('TESLA',2024,'Inconclusive','The prespecified Bayesian threshold for superiority was not reached.');
   trial('BEST',2020,'Inconclusive','No clear benefit by intention to treat. Early termination and crossover limited interpretation.');
   trial('BASICS',2021,neutral);
   trial('ATTENTION',2022,favours);
@@ -579,6 +595,26 @@
   trial('LATE-MT',2026,favours,'Selected patients at 24–72 hours with salvageable tissue.');
   trial('DISTALS',2026,'Improved reperfusion','Conference abstract. Functional benefit remains uncertain. Disability at 90 days was a secondary outcome.');
 
+  function subgroup(trial,c){
+    if(!Number.isFinite(c.aspects)||c.aspects>2)return null;
+    if(trial==='LASTE')return {
+      result:'Favours thrombectomy in ASPECTS 0–2 (post hoc)',tone:'support',
+      source:'https://doi.org/10.1161/STROKEAHA.125.054161',label:'LASTE ASPECTS 0–2 ancillary analysis (2026)',
+      findings:['181 patients; median infarct core 156 mL (interquartile range 121–204 mL).',
+        '90-day disability shift: generalised odds ratio 1.81 (95% CI 1.32–2.47).',
+        'mRS 0–3: 31.4% vs 8.5%; mortality: 38.4% vs 59.6%.',
+        'Symptomatic intracranial haemorrhage: 12.9% vs 4.5% (risk ratio 2.85, 95% CI 0.94–8.60).']
+    };
+    if(trial==='ANGEL-ASPECT')return {
+      result:'Functional benefit uncertain in ASPECTS 0–2',tone:'uncertain',
+      source:'https://jamanetwork.com/journals/jamaneurology/fullarticle/2812353',label:'ANGEL-ASPECT secondary analysis (2023)',
+      findings:['62 patients; median infarct core 82 mL (interquartile range 76–94 mL).',
+        '90-day disability shift: generalised odds ratio 1.59 (95% CI 0.89–2.86; P=0.09).',
+        'mRS 0–2: 21.9% vs 3.3% (risk ratio 6.56, 95% CI 0.86–50.23).',
+        'The interaction between imaging subgroups was not significant (P=0.95).']
+    };
+    return null;
+  }
   function trialEstimate(row){
     const v=row.values,ci=v['95% CI or CrI'];
     const prefix={21:'Revised primary outcome · ',22:'Original outcome · '}[row.row]||'';
@@ -606,5 +642,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,trialQuotes,compactNotes,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,matched,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,trialQuotes,compactNotes,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,matched,trialConditions,trials,subgroup,trialEstimate,trialSafety,favours,neutral};
 });

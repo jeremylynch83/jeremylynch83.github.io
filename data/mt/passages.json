@@ -1899,6 +1899,40 @@
           "url": "https://clinicaltrials.gov/study/NCT05152524"
         }
       ]
+    },
+    "guide-64": {
+      "url": "https://doi.org/10.1136/jnis-2023-021444",
+      "location": "Recommendation 1",
+      "quotation": {
+        "text": "thrombectomy is indicated (Class I, Level A).",
+        "emphasis": [
+          "thrombectomy is indicated"
+        ],
+        "url": "https://doi.org/10.1136/jnis-2023-021444",
+        "location": "Recommendation 1",
+        "source": "SNIS 2024",
+        "leadingEllipsis": true
+      }
+    },
+    "guide-65": {
+      "url": "https://doi.org/10.1177/2396987319832140",
+      "location": "PICO 8, early window"
+    },
+    "guide-66": {
+      "url": "https://doi.org/10.1177/2396987319832140",
+      "location": "PICO 8, late window"
+    },
+    "guide-67": {
+      "url": "https://doi.org/10.1177/2396987319832140",
+      "location": "PICO 8, extensive core"
+    },
+    "guide-68": {
+      "url": "https://doi.org/10.1177/2396987319832140",
+      "location": "PICO 8 expert consensus"
+    },
+    "extra-26": {
+      "url": "https://doi.org/10.1007/s00062-024-01414-2",
+      "location": "Results, Figure 2 and study limitations"
     }
   }
 }

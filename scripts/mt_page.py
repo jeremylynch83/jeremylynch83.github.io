@@ -22,7 +22,7 @@ TRISTATES = [
 def field_html(key,label):
     return f'<label for="{key}">{e(label)}<select id="{key}" name="{key}"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>'
 
-def record_html(sheet,row,quote_ids,passages):
+def record_html(sheet,row,quote_ids,passages,reviewed_criteria=None):
     headers = sheet["headers"]
     values = row["values"]
     title = str(values[headers[0]])
@@ -45,7 +45,7 @@ def record_html(sheet,row,quote_ids,passages):
         value = e(str(v)) if v is not None else "·"
         if header in row["links"]:
             value = f'<a href="{e(row["links"][header],quote=True)}">{value}</a>'
-        if header == "Quote IDs":
+        if header == "Quote IDs" and v != "·":
             value = " + ".join(f'<a href="#{quote_ids[q]}">{e(q)}</a>' for q in str(v).split(" + "))
         if header == "Direct quotation":
             value = f'<blockquote>{value}</blockquote><span class="mt-quote-label">Archived source excerpt from the evidence workbook</span>'
@@ -55,7 +55,10 @@ def record_html(sheet,row,quote_ids,passages):
     if reviewed:
         passage_link = f'<a href="{e(reviewed["url"],quote=True)}">Full original passage</a> · {e(reviewed["location"])}'
         fields.append(f'<div><dt>Original passage</dt><dd>{passage_link}</dd></div>')
-    return f'<article class="mt-record" id="{row["id"]}" data-row="{row["id"]}"><h3>{e(title)}</h3>{grade_html}<dl>{"".join(fields)}</dl><p class="mt-provenance">{e(sheet["name"])} · workbook row {row["row"]}</p></article>'
+    if reviewed_criteria:
+        fields.append(f'<div><dt>Eligibility review (23 December 2026)</dt><dd>{e(reviewed_criteria["note"])} <a href="{e(reviewed_criteria["url"],quote=True)}">Original selection criteria</a></dd></div>')
+    provenance = "Supplemental evidence · reviewed 23 December 2026" if row.get("supplemental") else f'{e(sheet["name"])} · workbook row {row["row"]}'
+    return f'<article class="mt-record" id="{row["id"]}" data-row="{row["id"]}"><h3>{e(title)}</h3>{grade_html}<dl>{"".join(fields)}</dl><p class="mt-provenance">{provenance}</p></article>'
 
 
 
@@ -66,10 +69,10 @@ def build_mt(page):
     <h1>{TITLE}</h1>
     {form}
     </div>"""
-    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=12">
-  <script defer src="/js/mt-evidence-engine.js?v=6"></script>
-  <script defer src="/js/mt-guidance.js?v=11"></script>
-  <script defer src="/js/mt-evidence-ui.js?v=14"></script>'''
+    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=13">
+  <script defer src="/js/mt-evidence-engine.js?v=7"></script>
+  <script defer src="/js/mt-guidance.js?v=12"></script>
+  <script defer src="/js/mt-evidence-ui.js?v=15"></script>'''
     return PATH,page(PATH,TITLE,DESC,content,extra_head=extra_head)
 
 
@@ -81,14 +84,17 @@ def build_mt_archive(page):
     quote_ids={r["values"]["Quote ID"]:r["id"] for r in sheets["gquote"]["rows"]}
     order=["guide","trial","result","edge","extra","gquote","tquote","ongoing","note"]
     records=[]
+    review=data.get("eligibilityReview",{})
     for key in order:
         sheet=sheets[key]
-        rows="".join(record_html(sheet,r,quote_ids,passages) for r in sheet["rows"])
+        rows="".join(record_html(sheet,r,quote_ids,passages,review.get("records",{}).get(r["id"])) for r in sheet["rows"])
+        if key in ("guide","extra"):
+            rows+="".join(record_html(sheet,r,quote_ids,passages,review.get("records",{}).get(r["id"])) for r in review.get("guidelines" if key=="guide" else "additional",[]))
         records.append(f'<section><h2>{e(sheet["name"])}</h2><p class="mt-muted">{e(sheet["description"])}</p>{rows}</section>')
     archive=PATH+"sources/"
     content=f"""<div id="mt-tool"><p><a href="{PATH}">Mechanical thrombectomy tool</a></p>
     <h1>Source records</h1>
-    <p>Evidence snapshot: 21 December 2026. Quotation marks identify the indexed original source excerpts; the other fields are extracted criteria and data.</p>
+    <p>Evidence snapshot: 21 December 2026; eligibility review and supplemental evidence: 23 December 2026. Original extracted records are preserved. Quotation marks identify the indexed original source excerpts; the other fields are extracted criteria and data.</p>
     <p><a href="/data/mt/evidence.json">Machine-readable evidence snapshot (JSON)</a> · <a href="/data/mt/passages.json">Reviewed quotation and source links (JSON)</a></p>
     {''.join(records)}</div>"""
     return archive,page(archive,"Mechanical thrombectomy source records","Original source references and indexed evidence.",content,extra_head='<meta name="robots" content="noindex"><link rel="stylesheet" href="/css/mt-evidence.css?v=4">')

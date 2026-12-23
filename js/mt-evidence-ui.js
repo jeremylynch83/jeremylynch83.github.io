@@ -123,6 +123,13 @@
     const readable=gradeText(raw);
     if(readable)parent.append(el('p',readable,'mt-grade'));
   }
+  function auditedCriteria(parent,row){
+    const record=eligibilityReview?.records?.[row.id];
+    if(!record)return;
+    const p=el('p',record.note,'mt-qualifier');
+    p.append(document.createTextNode(' '),link('Original selection criteria',record.url));
+    parent.append(p);
+  }
   function sourceRecord(parent,row,label='Source record'){
     const p=el('p',null,'mt-result-link');
     p.append(link(label,ARCHIVE+'#'+row.id));
@@ -135,7 +142,7 @@
     if(location)p.append(document.createTextNode(' · '+location));
     parent.append(p);
   }
-  let passages;
+  let passages,eligibilityReview;
   function emphasise(parent,quotation){
     // Emphasis is stored as exact substrings of the verified source text.
     // Construct text nodes, not HTML, so the quotation is never altered.
@@ -185,7 +192,7 @@
   function fields(row,keys){
     const dl=el('dl',null,'mt-full-criteria');
     for(const key of keys){
-      const v=row.values[key];
+      const v=eligibilityReview?.records?.[row.id]?.fields?.[key]??row.values[key];
       if(v===undefined||v===null||v==='·'||v==='')continue;
       const item=el('div'),dd=el('dd');
       item.append(el('dt',fieldLabels[key]||plain(key)),dd);
@@ -221,7 +228,10 @@
   function section(title,id){
     const s=el('section',null,'mt-section');s.id=id;s.append(el('h2',title));return s;
   }
-  function sorted(rows){return [...rows].sort((a,b)=>order[a.status]-order[b.status]||a.row.row-b.row.row);}
+  function sorted(rows){return [...rows].sort((a,b)=>
+    Number(a.status==='different')-Number(b.status==='different')||
+    Number(!!a.cautions?.length)-Number(!!b.cautions?.length)||
+    order[a.status]-order[b.status]||a.row.row-b.row.row);}
   // Within each relevance group, group by direction before the existing clinical priority.
   const directionRank=tone=>tone==='support'?0:tone==='against'?2:1;
   const trialTone=info=>info.result===G.favours?'support':info.result===G.neutral?'against':'uncertain';
@@ -301,6 +311,7 @@
     card.dataset.tone=G.directions[row.id];
     card.dataset.direction=G.directions[row.id];
     if(m.status==='different')card.dataset.relevance='different';
+    else if(m.cautions?.length)card.dataset.relevance='limited';
     else if(m.contextual)card.dataset.relevance='context';
     const header=el('div',null,'mt-citation');
     if(nested)header.append(el('strong',label,'mt-branch-label'));
@@ -313,11 +324,12 @@
     if(readable)header.append(el('span',readable,'mt-strength'));
     card.append(header);
     recommendation(card,m,c,summary,nested);
+    if(m.status!=='different'&&m.cautions?.length)for(const caution of m.cautions)
+      card.append(el('p',caution,'mt-applicability'));
     if(m.broaderAnatomy)card.append(el('p','The source describes a broader occlusion category. Applicability to the selected segment needs confirmation.','mt-qualifier'));
     if(row.id==='guide-19'&&c.aspects===0)card.append(el('p','ASPECTS 0 is grouped with scores 1 and 2. There is no separate recommendation for score 0.','mt-qualifier'));
     if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
     if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
-    if(row.id==='guide-43')card.append(el('p','Trial-specific imaging eligibility needs separate assessment.','mt-qualifier'));
     if(row.id.startsWith('guide-')&&G.quotedRows.has(row.row))visibleQuotation(card,row.id,'Original recommendation');
     // Both M3/M4 statements come from a single table cell. Show the
     // verbatim cell once, on the main card whether supportive or negative.
@@ -329,6 +341,7 @@
     const d=el('article',null,'mt-record');
     d.dataset.sourceRow=row.id;
     sourceRecord(d,row,'Indexed criteria and source record · '+plain(p.location));
+    auditedCriteria(d,row);
     // Each statement already contains its guideline citation, action,
     // unresolved criteria (or conflicting criteria), scope and quote.
     // Do not reproduce any of them in the expandable source details.
@@ -403,13 +416,14 @@
     }
     // One entry per genuine guideline document; alternative clauses and
     // qualifications belong inside it, not in competing result cards.
-    let differentHeading=false;
-    for(const group of G.documentGroups(triaged,c)){
-      if(group.different&&!differentHeading){
-        s.append(el('h3','Guidelines for different criteria','mt-other-guidance'));
-        differentHeading=true;
-      }
-      s.append(guidelineCard(group,c));
+    const groups=G.documentGroups(triaged,c);
+    const excluded=groups.filter(g=>g.different);
+    for(const group of groups.filter(g=>!g.different))s.append(guidelineCard(group,c));
+    if(excluded.length){
+      const other=details('Guidelines with different criteria ('+excluded.length+')');
+      other.className='mt-excluded';
+      for(const group of excluded)other.append(guidelineCard(group,c));
+      s.append(other);
     }
     if(notes.length){
       const group=details('Related guideline references');
@@ -429,25 +443,29 @@
       trial, matches:groups.get(trial)||[], contextRows:contexts.get(trial)||[],
       info:G.trials[trial], outcomes:data.result.rows.filter(x=>x.values['Trial paper']===trial)
     }));
-    // A positive trial with known non-matching criteria must not precede
-    // potentially applicable trials merely because its overall result is positive.
-    entries.sort((a,b)=>
-      Number(a.matches[0].status==='different')-Number(b.matches[0].status==='different')||
-      directionRank(trialTone(a.info))-directionRank(trialTone(b.info)));
-    let showDifferent=true;
-    if(c.site==='ica-e')s.append(el('p','Applicability to isolated cervical carotid occlusion is unconfirmed.','mt-qualifier'));
-    for(const {trial,matches,contextRows,info,outcomes} of entries){
-      const match=matches[0]; // grouped in order of closest comparison
-      const outside=match.status==='different';
+    // Entry eligibility and overall trial direction are separate. A trial
+    // that excluded the selected population must never appear as a green
+    // treatment option, even when the overall randomised result is positive.
+    for(const entry of entries){
+      entry.outside=entry.matches.every(m=>m.status==='different');
+      entry.possible=entry.matches.filter(m=>m.status!=='different');
+      entry.limited=!entry.outside&&entry.possible.every(m=>!!m.cautions?.length);
+      entry.subgroup=!entry.outside?G.subgroup(entry.trial,c):null;
+      entry.tone=entry.outside||entry.limited?'uncertain':entry.subgroup?.tone||trialTone(entry.info);
+    }
+    entries.sort((a,b)=>Number(a.outside)-Number(b.outside)||
+      directionRank(a.tone)-directionRank(b.tone)||
+      Number(a.limited)-Number(b.limited));
+    const excluded=entries.filter(e=>e.outside);
+    const other=excluded.length?details('Trials with different entry criteria ('+excluded.length+')'):null;
+    if(other)other.className='mt-excluded';
+    for(const {trial,matches,contextRows,info,outcomes,outside,possible,limited,tone,subgroup} of entries){
       const isolated=c.site==='ica-e';
-      if(outside&&showDifferent){
-        s.append(el('h3','Trials with different entry criteria','mt-other-guidance'));
-        showDifferent=false;
-      }
       const card=el('article',null,'mt-advice');
       card.dataset.trial=trial;
-      card.dataset.tone=trialTone(info);
+      card.dataset.tone=tone;
       if(outside)card.dataset.relevance='different';
+      else if(limited)card.dataset.relevance='limited';
       else if(isolated)card.dataset.relevance='isolated';
       const header=el('div',null,'mt-citation');
       header.append(link(trial+' ('+info.year+')',outcomes[0].links['Trial paper']));
@@ -455,20 +473,34 @@
       if(outside){
         card.append(el('p','Different criteria · No indexed entry pathway matches the entered criteria.','mt-diff'));
       }
-      if(isolated)card.append(el('p','Evidence for isolated cervical occlusion is unconfirmed.','mt-qualifier'));
-      const h=el('h3');h.append(el('strong',info.result));card.append(h);
+      if(limited){
+        const cautions=[...new Set(possible.flatMap(m=>m.cautions||[]))];
+        for(const caution of cautions)card.append(el('p',caution,'mt-applicability'));
+      }
+      const h=el('h3');h.append(el('strong',subgroup?.result||info.result));card.append(h);
+      if(outside)card.append(el('p','Result in the trial population; not evidence of benefit or no benefit for this excluded case.','mt-qualifier'));
       if(outside){
         const conflicts=matches.map(m=>(matches.length>1?plain(m.row.values.Group)+': ':'')+
           'requires '+G.differences(m,c).join(' AND '));
         card.append(conditionList(conflicts,'mt-differences'));
       }else trialPending(card,matches,c);
-      if(info.note)card.append(el('p',info.note,'mt-trial-note'));
-      for(const outcome of outcomes)card.append(el('p',G.trialEstimate(outcome),'mt-estimate'));
-      const safety=G.trialSafety(outcomes[0]);
-      if(safety)card.append(el('p',safety,'mt-safety'));
-      if(G.trialQuotes[trial])visibleQuotation(card,...G.trialQuotes[trial]);
+      if(subgroup){
+        sourceLink(card,subgroup.label,subgroup.source);
+        for(const finding of subgroup.findings)card.append(el('p',finding,'mt-estimate'));
+      }else{
+        if(info.note)card.append(el('p',info.note,'mt-trial-note'));
+        for(const outcome of outcomes)card.append(el('p',G.trialEstimate(outcome),'mt-estimate'));
+        const safety=G.trialSafety(outcomes[0]);
+        if(safety)card.append(el('p',safety,'mt-safety'));
+        if(G.trialQuotes[trial])visibleQuotation(card,...G.trialQuotes[trial]);
+      }
       const d=details('Trial criteria and full results');d.className='mt-review';
       sourceLink(d,'Original '+(trial==='DISTALS'?'conference abstract':'publication'),outcomes[0].links['Trial paper']);
+      if(subgroup){
+        d.append(el('p','Overall trial: '+info.result,'mt-trial-note'));
+        if(info.note)d.append(el('p',info.note,'mt-qualifier'));
+        if(G.trialQuotes[trial])visibleQuotation(d,...G.trialQuotes[trial]);
+      }
       if(trial==='DAWN')d.append(el('p','For functional independence, the abstract reports a 95% credible interval of 24 to 44 percentage points. The results text gives 21 to 44.','mt-qualifier'));
       for(const m of matches){
         const row=m.row,v=row.values;
@@ -477,6 +509,7 @@
         if(m.status==='different')card.append(el('p','Different criteria · Requires '+G.differences(m,c).join(' AND '),'mt-diff'));
         card.append(fields(row,trialKeys));
         passage(card,row,'Read full trial selection criteria');
+        auditedCriteria(card,row);
         appendChecks(card,m);sourceRecord(card,row);d.append(card);
       }
       for(const result of outcomes){
@@ -484,8 +517,9 @@
         d.append(card);
       }
       for(const m of contextRows)d.append(contextCard(m));
-      card.append(d);s.append(card);
+      card.append(d);(outside?other:s).append(card);
     }
+    if(other)s.append(other);
     return s;
   }
   function contextCard(m){
@@ -503,7 +537,7 @@
       card.append(fields(row,['Registration','Recruitment status','Target N','Territory','Time window','Age and prestroke mRS','NIHSS','Other selected criteria','Primary efficacy endpoint']));
       passage(card,row,'Read protocol or registry entry');
     }
-    appendChecks(card,m);sourceRecord(card,row);return card;
+    auditedCriteria(card,row);appendChecks(card,m);sourceRecord(card,row);return card;
   }
   function simpleSection(title,id,matches,groupKey,open=false){
     if(!matches.length)return null;
@@ -519,9 +553,13 @@
   let revision=0;
   function loadData(){
     if(!dataPromise)dataPromise=Promise.all([
-      '/data/mt/evidence.json','/data/mt/passages.json?v=3'
+      '/data/mt/evidence.json?v=2','/data/mt/passages.json?v=4'
     ].map(url=>fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}))).then(([x,review])=>{
       const map=Object.fromEntries(x.sheets.map(s=>[s.id,s]));
+      eligibilityReview=x.eligibilityReview;
+      if(eligibilityReview?.version!==1)throw Error('Eligibility review unavailable');
+      map.guide={...map.guide,rows:[...map.guide.rows,...eligibilityReview.guidelines]};
+      map.extra={...map.extra,rows:[...map.extra.rows,...eligibilityReview.additional]};
       if(review.version!==1||!review.records)throw Error('Source passage review unavailable');
       for(const kind of ['guide','trial','edge','tquote','extra','ongoing']){
         for(const row of map[kind].rows){

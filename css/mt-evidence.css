@@ -77,7 +77,7 @@
 .mt-trial-note { font-weight:600; }
 /* Guidelines and trials share the same card, including device-specific guidance. */
 #mt-tool .mt-section > h2 { scroll-margin-top:.75rem; margin-bottom:.85rem; }
-#mt-tool .mt-section > .mt-advice {
+#mt-tool .mt-section .mt-advice {
   margin:.8rem 0; border:1px solid var(--outline,#edd6a2);
   border-left:4px solid var(--accent,#774702); border-radius:.35rem;
   background:var(--wash,#fffaec); padding:1rem 1.1rem; overflow-wrap:anywhere;
@@ -85,7 +85,7 @@
 .mt-citation { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.9rem; row-gap:.2rem; font-size:.875rem; line-height:1.45; }
 .mt-citation a { font-weight:650; text-decoration:underline; text-underline-offset:.15em; color:#006479; }
 .mt-strength { color:#425966; font-size:.82rem; }
-#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--statement-ink,var(--accent,#774702)); }
+#mt-tool .mt-section .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--statement-ink,var(--accent,#774702)); }
 .mt-advice p { margin:.25rem 0; line-height:1.45; }
 .mt-scope,.mt-estimate { font-size:.97rem; }
 .mt-qualifier,.mt-diff,.mt-case-note { font-size:.875rem; }
@@ -95,10 +95,8 @@
 .mt-review > summary { width:fit-content; }
 .mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
 #mt-tool .mt-section > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
-/* Known non-matches are explicitly labelled and use a dashed left edge.
-   A guideline with no applicable procedural statement uses yellow. Trial
-   colours still denote the overall study result, not patient eligibility. */
-#mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"] { border-left-style:dashed; }
+/* Non-matching sources remain accessible in a collapsed group; they never use a supportive colour. */
+#mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"],#mt-tool .mt-advice[data-relevance="limited"] { border-left-style:dashed; }
 #mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#253d48; font-weight:700; }
 #mt-tool .mt-advice[data-guideline][data-relevance="different"] { --statement-ink:var(--accent,#774702); }
 .mt-advice .mt-criteria-label { font-size:.92rem; font-weight:650; color:#253d48; margin:.45rem 0 .15rem; }
@@ -116,7 +114,11 @@
 .mt-review > .mt-record h4 { font-size:.9rem; margin:.25rem 0; }
 .mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
 @media(max-width:540px){
-  #mt-tool .mt-section > .mt-advice { padding:.8rem; }
+  #mt-tool .mt-section .mt-advice { padding:.8rem; }
   .mt-citation { flex-direction:column; }
-  #mt-tool .mt-section > .mt-advice > h3 { font-size:1.18rem; }
+  #mt-tool .mt-section .mt-advice > h3 { font-size:1.18rem; }
 }
+
+.mt-excluded { margin:.9rem 0; }
+.mt-excluded > summary { cursor:pointer; font-size:.95rem; color:#405962; font-weight:650; }
+.mt-applicability { color:#774702; font-size:.9rem; font-weight:600; }

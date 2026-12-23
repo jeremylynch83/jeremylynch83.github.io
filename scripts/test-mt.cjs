@@ -31,7 +31,7 @@ test('all nine workbook sheets, 291 source rows and 342 hyperlinks are preserved
   }
  }
  assert.equal(rows,291);assert.equal(links,342);
- assert.equal((archive.match(/data-row="/g)||[]).length,291);
+ assert.equal((archive.match(/data-row="/g)||[]).length,297);
  const quotes=new Set(sheets.gquote.rows.map(r=>r.values['Quote ID']));
  for(const r of sheets.guide.rows)for(const id of r.values['Quote IDs'].split(' + '))assert.ok(quotes.has(id),id);
  for(const r of sheets.trial.rows){
@@ -68,7 +68,7 @@ test('late low ASPECTS NCCT-only, no advanced imaging required on relevant route
  assert.ok(has(result(c),'extra',10));
 });
 test('low NIHSS including zero, MILD-MT, and explicit perfusion criteria',()=>{
- let c={nihss:0,aspects:8,hours:6,endClock:'randomisation',mrs:0,imaging:'ctp',core:50,mismatch:50};
+ let c={nihss:0,aspects:8,hours:6,endClock:'randomisation',mrs:0,imaging:'ctp',core:50,mismatch:50,platelets:100};
  assert.equal(status('trial',7,c),'consistent');
  assert.equal(status('trial',7,{...c,core:50.001}),'different');
  assert.equal(status('trial',7,{...c,mismatch:49.999}),'different');
@@ -96,7 +96,7 @@ test('M2 exact 50% definitions, distal M2, M3/M4, ACA and PCA conflicts',()=>{
  assert.ok(has(result({site:'m4'}),'guide',36));
 });
 test('ORIENTAL, DISTALS, DISCOUNT, ongoing trials and time endpoints',()=>{
- let c={site:'m2',dominance:'codominant',diameter:2,isolated:'yes',hours:6,startClock:'lkw',endClock:'randomisation'};
+ let c={site:'m2',dominance:'codominant',diameter:2,isolated:'yes',platelets:50,imaging:'ctp',hours:6,startClock:'lkw',endClock:'randomisation'};
  assert.equal(status('trial',38,c),'consistent');
  assert.equal(status('trial',38,{...c,diameter:2.01}),'different');
  assert.equal(status('trial',39,c),'different');
@@ -106,7 +106,7 @@ test('ORIENTAL, DISTALS, DISCOUNT, ongoing trials and time endpoints',()=>{
  let r=result({site:'m3'});
  assert.equal(r.ongoing.length,5);
  for(const name of ['ESCAPE-MeVO','DISTAL','DISCOUNT','ORIENTAL-MeVO','DISTALS'])assert.ok(r.trial.some(x=>x.row.values['Trial paper']===name));
- let d={site:'m3',age:65,nihss:2,aphasiaVision:'yes',disabling:'yes',mrs:2,imaging:'ctp',diameter:1.5,tmax4:10,ivtDistals:'yes',hours:24,startClock:'lkw',endClock:'treatment'};
+ let d={site:'m3',age:65,nihss:2,aphasiaVision:'yes',disabling:'yes',mrs:2,imaging:'ctp',diameter:1.5,tmax4:10,core:5,platelets:50,isolated:'yes',tandem:'no',ivtDistals:'yes',hours:24,startClock:'lkw',endClock:'treatment'};
  assert.equal(status('trial',41,d),'consistent');
  assert.equal(status('trial',41,{...d,aphasiaVision:'no'}),'different');
 });
@@ -129,10 +129,10 @@ test('posterior thresholds, differing pc-ASPECTS cutoffs and basilar severity',(
  assert.ok(has(result({...c,nihss:6,pc:6}),'edge',16));
  assert.ok(has(result({...c,pc:6}),'edge',37));
  assert.ok(has(result({...c,baposition:'distal'}),'edge',46));
- assert.equal(status('trial',32,{site:'biva',age:80,mrs:1,nihss:6,pc:6,pmi:2,hours:24,startClock:'lkw-no-vertigo',endClock:'treatment'}),'consistent');
+ assert.equal(status('trial',32,{site:'biva',age:80,mrs:1,nihss:6,pc:6,pmi:2,platelets:50,ivt:'given',hours:24,startClock:'lkw-no-vertigo',endClock:'treatment'}),'consistent');
 });
 test('late window LATE-MT, very large core, mismatch and age/disability',()=>{
- const c={site:'m1',hours:72,endClock:'presentation',startClock:'lkw',age:65,nihss:6,core:49.9,mismatch:15,ratio:1.8,imaging:'ctp'};
+ const c={site:'m1',hours:72,endClock:'presentation',startClock:'lkw',age:65,nihss:6,core:49.9,mismatch:15,ratio:1.8,imaging:'ctp',platelets:50};
  assert.equal(status('trial',40,c),'consistent');
  assert.equal(status('trial',40,{...c,hours:72.1}),'different');
  assert.equal(status('trial',40,{...c,core:50}),'different');
@@ -170,7 +170,7 @@ test('different clock or missing values never become agreement',()=>{
  assert.equal(status('guide',16,{aspects:0}),'different');
  assert.equal(status('guide',16,{aspects:null}),'check');
  assert.equal(status('trial',8,{age:80,nihss:10,core:21,hours:12,startClock:'lkw',endClock:'randomisation',imaging:'ctp'}),'different');
- assert.equal(status('trial',8,{age:80,nihss:10,core:20.99,hours:12,startClock:'lkw',endClock:'randomisation',imaging:'ctp'}),'consistent');
+ assert.equal(status('trial',8,{age:80,nihss:10,core:20.99,platelets:50,territory:30,hours:12,startClock:'lkw',endClock:'randomisation',imaging:'ctp'}),'consistent');
 });
 
 test('reviewed original passage links cover all guidelines, trial selectors, trial papers and context records',()=>{
@@ -254,5 +254,110 @@ test('inference is provisional guideline evidence, not a substitute for trial-sp
  const escape=engine.review('trial',33,c);
  assert.equal(escape.checks.find(x=>x.rule?.type==='any').status,'consistent');
  const svin=engine.review('guide',33,{...base,site:'m2',m2position:'distal',nihss:6,...engine.deficitAssessment(6,null)});
- assert.equal(svin.status,'consistent');
+ assert.equal(svin.status,'check');
+});
+
+test('CT ASPECTS 0–2 excludes SELECT2 irrespective of measured core; ANGEL and LASTE have distinct entry routes',()=>{
+ const c={imaging:'ctp',core:80,platelets:150,hours:4,startClock:'onset',endClock:'randomisation',mrs:0,mass:'no'};
+ for(const aspects of [0,1,2]){
+  for(const i of [7,11,13,14,15,16,17,19,20])assert.equal(status('trial',i,{...c,aspects}),'different',`${i} ASPECTS ${aspects}`);
+  assert.equal(status('trial',18,{...c,aspects}),'consistent');
+  assert.equal(status('trial',21,{...c,aspects}),'consistent');
+  assert.equal(status('trial',22,{...c,aspects,age:81}),'different');
+  assert.equal(status('trial',25,{...c,aspects}),(aspects===2?'consistent':'different'));
+  assert.equal(status('trial',18,{...c,aspects,core:69.99}),'different');
+  assert.equal(status('trial',18,{...c,aspects,core:100}),'consistent');
+  assert.equal(status('trial',18,{...c,aspects,core:100.01}),'different');
+  assert.equal(status('trial',18,{...c,aspects,core:null}),'check');
+  assert.match(engine.review('trial',18,{...base,...c,aspects,core:null}).cautions.join(' '),/70–100/);
+  assert.equal(status('trial',18,{...c,aspects,imaging:'ncct'}),'different');
+  assert.equal(status('trial',16,{...c,aspects,imaging:'mri'}),'check','MRI is not a CT score');
+ }
+ for(const aspects of [3,4,5]){
+  assert.equal(status('trial',15,{...c,aspects,endClock:'puncture'}),'consistent');
+  assert.equal(status('trial',17,{...c,aspects,core:null,imaging:'ncct'}),'consistent');
+ }
+ assert.equal(status('trial',15,{...c,aspects:6,endClock:'puncture'}),'different');
+ assert.equal(status('trial',16,{...c,aspects:6,endClock:'puncture'}),'consistent');
+ assert.equal(status('trial',21,{...c,age:80,aspects:0}),'consistent');
+ assert.equal(status('trial',22,{...c,age:80.01,aspects:4}),'consistent');
+});
+
+test('SVIN late large-core alternatives cannot bypass CT imaging thresholds or mass effect',()=>{
+ const c={hours:12,aspects:0,imaging:'ctp',core:80,age:70,nihss:15,mrs:0,mass:'no',endClock:'presentation'};
+ assert.equal(status('guide',43,c),'consistent');
+ assert.equal(status('guide',43,{...c,core:69.99}),'different');
+ assert.equal(status('guide',43,{...c,core:100.01}),'different');
+ assert.equal(status('guide',43,{...c,core:null}),'check');
+ assert.equal(status('guide',43,{...c,mass:'yes'}),'different');
+ assert.equal(status('guide',43,{...c,imaging:'ncct'}),'different');
+ assert.equal(status('guide',44,{...c,imaging:'ncct',core:null}),'consistent'); // the explicit uncertainty recommendation applies to CT-only ASPECTS 0–2
+ assert.equal(status('guide',43,{...c,aspects:3,core:150}),'consistent');
+ assert.equal(status('guide',43,{...c,aspects:6,core:49}),'different');
+ assert.equal(status('guide',43,{...c,aspects:6,core:50}),'consistent');
+});
+
+test('restricted territory and imaging for DAWN, DEFUSE 3 and MR CLEAN-LATE are separate from approximate ASPECTS',()=>{
+ const c={hours:10,aspects:8,age:65,nihss:15,mrs:0,endClock:'randomisation',imaging:'ctp',core:20,territory:30,platelets:150,ratio:1.8,mismatch:15,mass:'no'};
+ assert.equal(status('trial',9,c),'consistent');
+ assert.equal(status('trial',9,{...c,territory:100/3}),'different');
+ assert.equal(status('trial',9,{...c,territory:33.3}),'consistent');
+ assert.equal(status('trial',9,{...c,aspects:0,territory:null,core:null}),'check');
+ assert.ok(engine.review('trial',9,{...base,...c,aspects:0,territory:null,core:null}).cautions.length);
+ const d={...c,endClock:'puncture'};
+ assert.equal(status('trial',11,d),'consistent');
+ assert.equal(status('trial',11,{...d,aspects:5}),'different');
+ assert.equal(status('trial',11,{...d,core:70}),'different');
+ assert.equal(status('trial',11,{...d,ratio:1.79}),'different');
+ assert.equal(status('trial',11,{...d,imaging:'mrp',aspects:0,ratio:1.8}),'consistent');
+ assert.equal(status('trial',11,{...d,imaging:'mrp',ratio:1.6}),'different','measured failed MR perfusion cannot use inadequate-perfusion alternative');
+ assert.equal(status('trial',11,{...d,imaging:'mri',core:24.99}),'check','technical inadequacy must be established');
+ assert.equal(status('trial',11,{...d,imaging:'mri',core:25}),'different');
+ const m={...d,core:40,collaterals:'yes',territory:100/3};
+ assert.equal(status('trial',12,m),'consistent');
+ assert.equal(status('trial',12,{...m,territory:33.34}),'different');
+ assert.equal(status('trial',12,{...m,core:20,nihss:10,ratio:2}),'different','already eligible for Dutch care excluded');
+});
+
+test('MeVO alternative routes and baseline exclusions use actual entered measurements, not favourable proxies',()=>{
+ const o={site:'m3',hours:12,nihss:8,imaging:'ctp',isolated:'yes',platelets:50,endClock:'randomisation',territory:49.99};
+ assert.equal(status('trial',39,o),'consistent');
+ assert.equal(status('trial',39,{...o,territory:50,mismatch:10,ratio:1.4}),'different');
+ assert.equal(status('trial',39,{...o,territory:50,mismatch:10.01,ratio:1.401}),'consistent');
+ assert.equal(status('trial',39,{...o,territory:50,mismatch:10,ratio:1.401}),'different');
+ assert.equal(status('trial',39,{...o,territory:50,mismatch:10.01,ratio:1.4}),'different');
+ assert.equal(status('trial',39,{...o,territory:50,mismatch:null,ratio:null}),'check');
+ assert.equal(status('trial',39,{...o,tandem:'yes'}),'different');
+ assert.equal(status('trial',39,{...o,platelets:49.99}),'different');
+ const p={site:'m3',hours:4,nihss:8,mrs:0,isolated:'yes',tandem:'no',endClock:'randomisation',salvage:'yes'};
+ assert.equal(status('trial',33,p),'consistent');
+ assert.equal(status('trial',33,{...p,mrs:4}),'different');
+ assert.equal(status('trial',33,{...p,mrs:3}),'check');
+ assert.equal(status('trial',36,p),'consistent');
+ assert.equal(status('trial',36,{...p,mrs:2}),'different');
+ assert.equal(status('trial',36,{...p,tandem:'yes'}),'different');
+ assert.equal(status('trial',34,{...p,endClock:'puncture',mrs:5}),'different');
+ const d={...p,imaging:'ctp',endClock:'treatment',disabling:'yes',diameter:1.5,tmax4:20,core:10,ivtDistals:'yes',platelets:50};
+ assert.equal(status('trial',41,d),'consistent');
+ assert.equal(status('trial',41,{...d,core:10.001}),'different');
+ assert.equal(status('trial',41,{...d,core:null}),'check');
+ assert.equal(status('trial',41,{...d,tandem:'yes'}),'different');
+});
+
+test('source-specific contraindications, clock bounds and prestroke function do not get overridden by missing criteria',()=>{
+ const c={hours:4,age:65,nihss:4,aspects:8,mrs:0,core:40,mismatch:55,platelets:100,imaging:'ctp',endClock:'randomisation'};
+ assert.equal(status('trial',7,c),'consistent');
+ assert.equal(status('trial',7,{...c,platelets:99.9}),'different');
+ assert.equal(status('trial',7,{...c,platelets:null}),'check');
+ const a={...c,nihss:13,aspects:3};
+ assert.equal(status('trial',17,a),'consistent');
+ for(const extra of [{mass:'yes'},{flags:['multiple']},{flags:['pregnancy']},{platelets:99}])assert.equal(status('trial',17,{...a,...extra}),'different');
+ assert.equal(status('trial',21,{...a,platelets:49}),'different');
+ assert.equal(status('trial',21,{...a,hours:7,endClock:'presentation'}),'different');
+ assert.equal(status('trial',21,{...a,hours:7,endClock:'puncture'}),'check','puncture after deadline does not prove late randomisation');
+ assert.equal(status('trial',21,{...a,imaging:'mri',startClock:'lkw',endClock:'presentation'}),'check');
+ assert.equal(status('trial',23,{...a,imaging:'mri',startClock:'onset',flair:'yes'}),'different');
+ assert.equal(status('trial',23,{...a,imaging:'mri',startClock:'lkw',endClock:'presentation',flair:'yes'}),'consistent');
+ assert.equal(status('guide',51,{...a,disabling:'yes',accessibility:'yes',canadaTissue:'yes',endClock:'assessment',mrs:3}),'different');
+ assert.equal(status('guide',51,{...a,disabling:'yes',accessibility:'yes',canadaTissue:'yes',endClock:'assessment',mrs:2}),'consistent');
 });

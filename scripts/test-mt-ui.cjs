@@ -34,12 +34,12 @@ async function render(values,capture=null){
 }
 const find=(tree,id)=>tree.walk().find(el=>el.id===id);
 const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,deficit:'unknown',mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
-const cards=tree=>find(tree,'mt-guidelines').children.filter(x=>x.className==='mt-advice');
+const cards=tree=>find(tree,'mt-guidelines').walk().filter(x=>x.className==='mt-advice');
 const rows=tree=>find(tree,'mt-guidelines').walk().filter(x=>x.dataset.row);
 const owner=(tree,id)=>cards(tree).find(card=>card.dataset.row===id||card.walk().some(x=>x.dataset.row===id));
 const visibleBranch=(tree,id)=>{const card=owner(tree,id);return card&&(card.dataset.row===id||card.children.some(x=>x.dataset.row===id));};
-const front=tree=>cards(tree).filter(x=>!x.dataset.relevance).map(x=>x.dataset.row);
-const trialCards=tree=>find(tree,'mt-trials')?.children.filter(x=>x.className==='mt-advice')||[];
+const front=tree=>cards(tree).filter(x=>!x.dataset.relevance||x.dataset.relevance==='limited').map(x=>x.dataset.row);
+const trialCards=tree=>find(tree,'mt-trials')?.walk().filter(x=>x.className==='mt-advice')||[];
 const rank=tone=>tone==='support'?0:tone==='against'?2:1;
 const sameGroup=(tree,id)=>front(tree).filter(x=>rank(owner(tree,x).dataset.tone)===rank(owner(tree,id).dataset.tone));
 const pending=card=>card.children.filter(x=>x.className==='mt-pending').flatMap(x=>x.children.map(li=>li.textContent));
@@ -189,7 +189,7 @@ test('isolated cervical carotid disease, children and very late presentations do
  assert.equal(owner(infant,'edge-60').dataset.tone,'support');
  assert.match(visible(await render({...base,age:0})),/28 days/);
  const late=await render({...base,hours:32,startClock:'lkw'});
- assert.equal(front(late).length,0);assert.match(visible(late),/beyond 24 hours/);
+ assert.ok(cards(late).every(x=>x.dataset.tone!=='support'));assert.match(visible(late),/beyond 24 hours/);
  assert.ok(late.textContent.includes('LATE-MT'));
  const resolved=await render({site:'resolved',age:65});
  assert.equal(find(resolved,'mt-trials'),undefined);
@@ -208,7 +208,7 @@ test('all indexed guideline rows have a summary and a source; only recommendatio
   assert.ok(statement.action&&statement.scope,row.id);assert.match(source(row.id),/^https:/);
   if(guidance.quotedRows.has(row.row))assert.ok(review.records[row.id].summaryQuotation||review.records[row.id].quotation);
  }
- assert.deepEqual([...guidance.quotedRows],[13,14,15,16,17,18,19,23,34,37,47,51,57,60,63]);
+ assert.deepEqual([...guidance.quotedRows],[13,14,15,16,17,18,19,23,34,37,47,51,57,60,63,64]);
  const html=fs.readFileSync(__dirname+'/../prediction/mechanical-thrombectomy/index.html','utf8');
  assert.doesNotMatch(html,/Evidence reference, not clinically validated|Further criteria to check/);
  assert.ok(html.indexOf('mt-guidance.js')<html.indexOf('mt-evidence-ui.js'));
@@ -279,7 +279,7 @@ test('all guideline cards have a direction, no missing or raw conditions across 
   for(const x of find(r,'mt-guidelines').walk().filter(x=>x.dataset.row)){
    seen.add(x.dataset.row);
    assert.ok(['support','uncertain','against'].includes(x.dataset.tone),x.dataset.row);
-   assert.equal(x.dataset.direction,guidance.directions[x.dataset.row]);
+   assert.equal(x.dataset.direction,guidance.directions[x.dataset.row],x.dataset.row);
    if(pending(x).length){
     if(guidance.supportsProcedure(x.dataset.row))assert.match(heading(x),/ if:$|also requires:$/);
     else{
@@ -326,14 +326,14 @@ test('functional results, safety and imaging outcomes remain separate when trial
  const late=await render({...base,hours:35});
  assert.match(trialVisible(late,'LATE-MT'),/Favours thrombectomy.*mortality 6.0% vs 1.8%.*4.8% vs 0%/);
  assert.match(trialVisible(late,'DAWN'),/credible interval 1.1 to 3.0.*credible interval 24 to 44/);
- assert.match(trialVisible(late,'TESLA'),/No demonstrated functional benefit.*Bayesian/);
+ assert.match(trialVisible(late,'TESLA'),/Inconclusive.*Bayesian/);
  const ba=await render({...base,site:'ba'});
  assert.match(trialVisible(ba,'BAOCHE'),/Revised primary outcome.*1.81.*Original outcome.*1.21/);
  assert.match(trialVisible(ba,'BEST'),/Inconclusive/);
  const isolated=await render({...base,site:'ica-e'});
- assert.match(trialVisible(isolated,'SELECT2'),/isolated cervical occlusion is unconfirmed/);
+ assert.match(trialVisible(isolated,'SELECT2'),/not evidence of benefit or no benefit for this excluded case/);
  assert.equal(trialSummary(isolated,'SELECT2').dataset.relevance,'different');
- assert.equal(trialSummary(isolated,'SELECT2').dataset.tone,'support');
+ assert.equal(trialSummary(isolated,'SELECT2').dataset.tone,'uncertain');
 });
 
 
@@ -356,7 +356,7 @@ test('NICE receives a high reading priority while specialised or current guidanc
  assert.ok(partial.indexOf('guide-13')>=0&&partial.indexOf('guide-13')<=3);
  const distal=await render({...base,site:'m2',m2position:'distal',dominance:'nondominant',deficit:'disabling'});
  assert.equal(sameGroup(distal,'guide-30')[0],'guide-30');
- assert.equal(byRow(distal,'guide-13').dataset.relevance,'context');
+ assert.equal(byRow(distal,'guide-13').dataset.relevance,'limited');
  assert.match(visible(byRow(distal,'guide-13')),/broader occlusion category/);
 });
 test('all anatomy-related recommendations remain accessible within one card per document, with nonmatching documents last',async()=>{
@@ -427,7 +427,7 @@ test('guideline and trial results are direction-grouped without losing evidence 
    for(const card of shown){
     const expectedResult=guidance.trials[card.dataset.trial].result;
     assert.equal(heading(card),expectedResult);
-    assert.equal(card.dataset.tone,expectedResult===guidance.favours?'support':expectedResult===guidance.neutral?'against':'uncertain');
+    assert.equal(card.dataset.tone,['different','limited'].includes(card.dataset.relevance)?'uncertain':expectedResult===guidance.favours?'support':expectedResult===guidance.neutral?'against':'uncertain');
    }
   }
  }
@@ -439,7 +439,7 @@ test('guideline and trial results are direction-grouped without losing evidence 
 });
 
 test('RCT conditions follow the actual source clocks and disappear when satisfied',async()=>{
- const state={site:'m3',age:65,confirmed:'confirmed',nihss:4,mrs:0,isolated:'yes',aspects:8,salvage:'yes'};
+ const state={site:'m3',age:65,confirmed:'confirmed',nihss:4,mrs:0,isolated:'yes',aspects:8,salvage:'yes',platelets:51};
  const a=await render(state),escape=trialSummary(a,'ESCAPE-MeVO');
  assert.equal(escape.dataset.tone,'against');
  assert.deepEqual(pending(escape),[
@@ -456,7 +456,7 @@ test('RCT conditions follow the actual source clocks and disappear when satisfie
  assert.deepEqual(pathways(oriental),[]);
  const nonmatch=await render({...state,nihss:3,hours:4,startClock:'onset',endClock:'randomisation'});
  const o=trialSummary(nonmatch,'ORIENTAL-MeVO');
- assert.equal(o.dataset.tone,'support');
+ assert.equal(o.dataset.tone,'uncertain');
  assert.equal(o.dataset.relevance,'different');
  assert.match(visible(o),/Different criteria.*NIHSS ≥6/);
  assert.equal(pending(o).length,0);
@@ -465,21 +465,21 @@ test('multiple trial populations retain alternative branches, not cumulative con
  const state={site:'m1',confirmed:'confirmed',hours:10,startClock:'lkw',endClock:'randomisation',mrs:0};
  const a=await render(state),d=trialSummary(a,'DAWN');
  assert.equal(d.dataset.tone,'support');
- assert.deepEqual(pending(d),['CT perfusion or diffusion-weighted MRI']);
+ assert.deepEqual(pending(d),['CT perfusion or diffusion-weighted MRI','infarction < one third of the MCA territory','platelet count ≥50 ×10⁹/L']);
  assert.equal(pathways(d).length,3);
  assert.ok(pathways(d).some(x=>x.includes('age ≥80')&&x.includes('infarct core volume <21 mL')));
  assert.ok(pathways(d).some(x=>x.includes('age ≥18 and <80')&&x.includes('NIHSS ≥20')&&x.includes('infarct core volume ≥31 and <51 mL')));
- const b=await render({...state,age:65,nihss:13,core:20,imaging:'ctp'});
+ const b=await render({...state,age:65,nihss:13,core:20,imaging:'ctp',territory:30,platelets:50});
  assert.deepEqual(pending(trialSummary(b,'DAWN')),[]);
  assert.deepEqual(pathways(trialSummary(b,'DAWN')),[]);
- const early=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes'});
+ const early=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes',platelets:50,imaging:'ctp'});
  assert.equal(pathways(trialSummary(early,'ORIENTAL-MeVO')).length,2);
- const late=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes',
+ const late=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes',platelets:50,imaging:'ctp',
   hours:12,startClock:'lkw',endClock:'randomisation'});
- assert.deepEqual(pending(trialSummary(late,'ORIENTAL-MeVO')),['(affected target territory <50% OR ORIENTAL-MeVO protocol target mismatch criteria met)']);
- const territory=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes',
+ assert.deepEqual(pending(trialSummary(late,'ORIENTAL-MeVO')),['(affected target territory <50% OR (perfusion mismatch volume >10 mL AND mismatch ratio >1.4))']);
+ const territory=await render({site:'m3',confirmed:'confirmed',age:65,nihss:9,mrs:0,isolated:'yes',platelets:50,imaging:'ctp',
   hours:12,startClock:'lkw',endClock:'randomisation',territory:60});
- assert.deepEqual(pending(trialSummary(territory,'ORIENTAL-MeVO')),['ORIENTAL-MeVO protocol target mismatch criteria met']);
+ assert.deepEqual(pending(trialSummary(territory,'ORIENTAL-MeVO')),['(perfusion mismatch volume >10 mL AND mismatch ratio >1.4)']);
 });
 test('all indexed guide and trial structured conditions format without unsupported fields or extra palettes',()=>{
  const css=fs.readFileSync(__dirname+'/../css/mt-evidence.css','utf8');
@@ -669,7 +669,7 @@ test('ESO basilar positive pathways qualify absence of very extensive injury; un
 });
 
 test('every conditional recommendation uses the same document-level rule; risk modifiers never turn green',async()=>{
- const expectedSupporting=([7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,29,30,32,33,36,38,40,41,42,43,45,46,51,52,54].map(n=>'guide-'+n).concat('edge-59','edge-60')).sort();
+ const expectedSupporting=([7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,29,30,32,33,36,38,40,41,42,43,45,46,51,52,54,64,65,66,68].map(n=>'guide-'+n).concat('edge-59','edge-60')).sort();
  assert.deepEqual(Object.keys(guidance.descriptions).filter(guidance.supportsProcedure).sort(),expectedSupporting);
  const flags=['pregnancy','thrombocytopenia','connective','surgery','endocarditis'];
  for(const flag of flags){
@@ -684,7 +684,7 @@ test('every conditional recommendation uses the same document-level rule; risk m
    const comp=engine.compare(data,c);
    for(const card of cards(r)){
     const statements=[card,...card.walk().filter(x=>x.dataset.row)];
-    const eligible=statements.filter(x=>x.dataset.relevance!=='different'&&guidance.supportsProcedure(x.dataset.row));
+    const eligible=statements.filter(x=>!['different','limited'].includes(x.dataset.relevance)&&guidance.supportsProcedure(x.dataset.row));
     assert.equal(card.dataset.tone==='support',eligible.length>0,JSON.stringify({c,doc:card.dataset.guideline}));
     if(eligible.length){
      assert.ok(guidance.supportsProcedure(card.dataset.row),'A possible treatment pathway must be the main recommendation');
@@ -788,4 +788,53 @@ test('one clinical-deficit input supports inferred disability, explicit override
  assert.equal(owner(notSevere,'guide-36').dataset.tone,'against');
  const trial=await render({...severe,nihss:10});
  assert.ok(visible(trialSummary(trial,'DISTALS')).includes('disabling deficit'));
+});
+
+test('very low ASPECTS surfaces subgroup results without presenting excluded trials as applicable evidence',async()=>{
+ for(const aspects of [0,1,2]){
+  const r=await render({...base,aspects,imaging:'ncct'});
+  const trials=find(r,'mt-trials');
+  const excluded=trials.children.find(x=>x.className==='mt-excluded');
+  assert.ok(excluded&&!excluded.open);
+  for(const name of ['SELECT2','TENSION','RESCUE-Japan LIMIT','DEFUSE 3','MILD-MT']){
+   const card=trialSummary(r,name);
+   assert.ok(excluded.children.includes(card),name);
+   assert.equal(card.dataset.relevance,'different');
+   assert.equal(card.dataset.tone,'uncertain');
+   assert.ok(!visible(trials).includes(name+' ('));
+  }
+  const laste=trialSummary(r,'LASTE');
+  assert.ok(trials.children.includes(laste));
+  assert.match(heading(laste),/ASPECTS 0–2 \(post hoc\)/);
+  assert.match(visible(laste),/1.81.*1.32–2.47.*12.9% vs 4.5%/);
+  assert.ok(laste.walk().some(x=>x.href==='https://doi.org/10.1161/STROKEAHA.125.054161'));
+  assert.match(find(r,'mt-additional').textContent,/Winkelmeier.*1.62/);
+  assert.equal(owner(r,'guide-19').dataset.tone,'support');
+  assert.equal(owner(r,'guide-13').dataset.tone,'uncertain','NICE is not specific to this stratum');
+ }
+ const late=await render({...base,aspects:0,imaging:'ctp',hours:12,core:80,platelets:150});
+ const angel=trialSummary(late,'ANGEL-ASPECT');
+ assert.equal(angel.dataset.tone,'uncertain');
+ assert.match(heading(angel),/Functional benefit uncertain in ASPECTS 0–2/);
+ assert.match(visible(angel),/1.59.*0.89–2.86/);
+ assert.equal(owner(late,'guide-43').dataset.tone,'support');
+ const missing=await render({...base,aspects:0,imaging:'ctp',hours:12,core:''});
+ assert.equal(trialSummary(missing,'ANGEL-ASPECT').dataset.tone,'uncertain');
+ assert.equal(owner(missing,'guide-43').dataset.tone,'uncertain');
+ assert.match(visible(owner(missing,'guide-43')),/uncertain for ASPECTS 0–2/);
+});
+
+test('non-ASPECTS exclusions cannot be displayed as green trial evidence or overwrite current guidance',async()=>{
+ const c={...base,site:'m3',aspects:8,isolated:'yes',platelets:49,imaging:'ctp'};
+ const r=await render(c),trials=find(r,'mt-trials'),excluded=trials.children.find(x=>x.className==='mt-excluded');
+ for(const name of ['ORIENTAL-MeVO','DISTALS']){
+  const card=trialSummary(r,name);
+  assert.ok(excluded.children.includes(card));assert.equal(card.dataset.tone,'uncertain');
+ }
+ assert.ok(!visible(trials).includes('ORIENTAL-MeVO (2026)'));
+ const a=await render({...base,site:'m3',mrs:4,isolated:'yes'});
+ assert.equal(trialSummary(a,'ESCAPE-MeVO').dataset.relevance,'different');
+ assert.equal(trialSummary(a,'ORIENTAL-MeVO').dataset.relevance,'different');
+ const historical=await render({...base,site:'m1',aspects:0});
+ assert.equal(owner(historical,'guide-68').dataset.tone,'uncertain');
 });

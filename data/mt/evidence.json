@@ -5194,5 +5194,377 @@
         }
       ]
     }
-  ]
+  ],
+  "eligibilityReview": {
+    "version": 1,
+    "reviewDate": "2026-12-23",
+    "source": "Independent review of original guidelines, trial protocols, registries and publications. Original workbook rows retained unchanged. Reviewed display fields supersede the archived extracted fields where indicated.",
+    "guidelines": [
+      {
+        "id": "guide-64",
+        "row": 64,
+        "values": {
+          "Guideline": "SNIS 2024",
+          "Location": "Recommendation 1",
+          "Anatomy": "Anterior ICA/M1",
+          "Hours": "≤24",
+          "Clock": "Last known normal → presentation",
+          "NIHSS or deficit": "See trial criteria",
+          "Pre-mRS": "See trial criteria",
+          "Age (y)": "Adults",
+          "ASPECTS": "3–5 or core 70–149 mL",
+          "Other criteria and scope": "Must meet other criteria of one of six named large-core RCTs: RESCUE-Japan LIMIT, SELECT2, ANGEL-ASPECT, TESLA, TENSION, LASTE. Recs 2–7 depend on rec 1.",
+          "Class / evidence": "1 / A",
+          "Quote IDs": "·"
+        },
+        "links": {
+          "Guideline": "https://doi.org/10.1136/jnis-2023-021444"
+        },
+        "supplemental": true
+      },
+      {
+        "id": "guide-65",
+        "row": 65,
+        "values": {
+          "Guideline": "ESO/ESMINT 2019",
+          "Location": "PICO 8, early window",
+          "Anatomy": "Anterior LVO",
+          "Hours": "0–6",
+          "Clock": "Symptom onset → treatment",
+          "NIHSS or deficit": "·",
+          "Pre-mRS": "·",
+          "Age (y)": "Adult",
+          "ASPECTS": "CT ≥6 or measured core ≤70 mL",
+          "Other criteria and scope": "No extensive infarction; examples are selection criteria. Historical, before large-core RCTs.",
+          "Class / evidence": "Strong / high",
+          "Quote IDs": "·"
+        },
+        "links": {
+          "Guideline": "https://doi.org/10.1177/2396987319832140"
+        },
+        "supplemental": true
+      },
+      {
+        "id": "guide-66",
+        "row": 66,
+        "values": {
+          "Guideline": "ESO/ESMINT 2019",
+          "Location": "PICO 8, late window",
+          "Anatomy": "Anterior LVO",
+          "Hours": "6–24",
+          "Clock": "Last known well → treatment",
+          "NIHSS or deficit": "DAWN/DEFUSE 3",
+          "Pre-mRS": "DAWN/DEFUSE 3",
+          "Age (y)": "Adult",
+          "ASPECTS": "See trial criteria",
+          "Other criteria and scope": "Meet DAWN or DEFUSE 3 selection criteria; historical recommendation.",
+          "Class / evidence": "Strong / moderate",
+          "Quote IDs": "·"
+        },
+        "links": {
+          "Guideline": "https://doi.org/10.1177/2396987319832140"
+        },
+        "supplemental": true
+      },
+      {
+        "id": "guide-67",
+        "row": 67,
+        "values": {
+          "Guideline": "ESO/ESMINT 2019",
+          "Location": "PICO 8, extensive core",
+          "Anatomy": "Anterior LVO",
+          "Hours": "·",
+          "Clock": "·",
+          "NIHSS or deficit": "·",
+          "Pre-mRS": "·",
+          "Age (y)": "Adult",
+          "ASPECTS": "<6 or core >70 mL",
+          "Other criteria and scope": "Trial enrolment recommended in the absence of then-available randomised evidence.",
+          "Class / evidence": "Historical",
+          "Quote IDs": "·"
+        },
+        "links": {
+          "Guideline": "https://doi.org/10.1177/2396987319832140"
+        },
+        "supplemental": true
+      },
+      {
+        "id": "guide-68",
+        "row": 68,
+        "values": {
+          "Guideline": "ESO/ESMINT 2019",
+          "Location": "PICO 8 expert consensus",
+          "Anatomy": "Anterior LVO",
+          "Hours": "·",
+          "Clock": "·",
+          "NIHSS or deficit": "·",
+          "Pre-mRS": "·",
+          "Age (y)": "Adult",
+          "ASPECTS": "<6 or core >70 mL",
+          "Other criteria and scope": "Individual selected cases if enrolment in a dedicated RCT is not possible.",
+          "Class / evidence": "11/11 expert consensus",
+          "Quote IDs": "·"
+        },
+        "links": {
+          "Guideline": "https://doi.org/10.1177/2396987319832140"
+        },
+        "supplemental": true
+      }
+    ],
+    "records": {
+      "trial-7": {
+        "url": "https://doi.org/10.1136/svn-2025-004832",
+        "note": "MILD-MT required CT ASPECTS ≥6, a measured small core and large mismatch; platelet count below 100 ×10⁹/L was excluded."
+      },
+      "trial-8": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=5",
+        "note": "DAWN also required infarction involving less than one third of the MCA territory; platelet count ≥50 ×10⁹/L, no pregnancy or suspected endocarditis, and no cervical lesion requiring acute stenting. ASPECTS cannot establish an exact volume or territory percentage."
+      },
+      "trial-9": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=5",
+        "note": "DAWN also required infarction involving less than one third of the MCA territory; platelet count ≥50 ×10⁹/L, no pregnancy or suspected endocarditis, and no cervical lesion requiring acute stenting. ASPECTS cannot establish an exact volume or territory percentage."
+      },
+      "trial-10": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/83/NCT02142283/Prot_000.pdf#page=5",
+        "note": "DAWN also required infarction involving less than one third of the MCA territory; platelet count ≥50 ×10⁹/L, no pregnancy or suspected endocarditis, and no cervical lesion requiring acute stenting. ASPECTS cannot establish an exact volume or territory percentage."
+      },
+      "trial-11": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/15/NCT02586415/Prot_001.pdf#page=8",
+        "note": "The CT-perfusion pathway excludes CT ASPECTS <6. The alternative when MR perfusion is technically inadequate requires a diffusion lesion <25 mL. Significant mass effect with midline shift, multivascular occlusion, pregnancy, suspected endocarditis and platelets <50 ×10⁹/L were excluded.",
+        "fields": {
+          "ASPECTS": "CT ASPECTS ≥6 if selected by CT perfusion",
+          "Imaging and scope": "CT or MR perfusion: core <70 mL, mismatch ratio ≥1.8, mismatch volume ≥15 mL; MRI-only exception when MR perfusion technically inadequate: diffusion lesion <25 mL."
+        }
+      },
+      "trial-12": {
+        "url": "https://doi.org/10.1186/s13063-021-05092-0",
+        "note": "MR CLEAN-LATE excluded clearly defined infarction involving more than one third of the MCA territory and platelets <40 ×10⁹/L. Patients with distal ICA/M1, NIHSS ≥10, core ≤25 mL and ratio ≥2 who qualified for Dutch standard-care thrombectomy were not randomised."
+      },
+      "trial-13": {
+        "url": "https://www.jstage.jst.go.jp/article/nmc/62/3/62_rc.2021-0311/_pdf/-char/en",
+        "note": "RESCUE-Japan LIMIT used site-read CT or diffusion MRI ASPECTS 3–5; significant mass effect with midline shift, pregnancy and platelets <40 ×10⁹/L were exclusions. Later core-lab ASPECTS 0–2 readings do not change the intended entry criteria."
+      },
+      "trial-14": {
+        "url": "https://www.jstage.jst.go.jp/article/nmc/62/3/62_rc.2021-0311/_pdf/-char/en",
+        "note": "RESCUE-Japan LIMIT used site-read CT or diffusion MRI ASPECTS 3–5; significant mass effect with midline shift, pregnancy and platelets <40 ×10⁹/L were exclusions. Later core-lab ASPECTS 0–2 readings do not change the intended entry criteria."
+      },
+      "trial-15": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=29",
+        "note": "SELECT2 expressly excluded CT ASPECTS 0–2, irrespective of perfusion core. The window was to groin puncture or medical management; significant mass effect with midline shift and multiterritory occlusions were excluded.",
+        "fields": {
+          "Clock": "Last known well → groin puncture / medical management",
+          "Imaging and scope": "CT ASPECTS 3–5. Protocol specified baseline advanced imaging, though the core threshold is not needed for this selection route."
+        }
+      },
+      "trial-16": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/57/NCT03876457/Prot_SAP_000.pdf#page=29",
+        "note": "SELECT2 section 3.2.1.1 and the rationale on page 18 explicitly exclude CT ASPECTS 0–2 even when the measured core meets the ≥50 mL threshold. Core-lab reclassification is not protocol eligibility.",
+        "fields": {
+          "ASPECTS": "CT ASPECTS ≥3 (CT ASPECTS 0–2 excluded on all routes)",
+          "Clock": "Last known well → groin puncture / medical management",
+          "Imaging and scope": "CT perfusion or diffusion MRI core ≥50 mL, with CT ASPECTS ≥3; no upper core volume limit."
+        }
+      },
+      "trial-17": {
+        "url": "https://doi.org/10.1136/svn-2022-001865",
+        "note": "ANGEL-ASPECT used CT ASPECTS for the selection branches. For CT ASPECTS 0–2 or >5 in the late window, measured core 70–100 mL was essential; significant mass effect, pregnancy, multiple intracranial vessel occlusions and platelets <100 ×10⁹/L were excluded."
+      },
+      "trial-18": {
+        "url": "https://doi.org/10.1136/svn-2022-001865",
+        "note": "ANGEL-ASPECT used CT ASPECTS for the selection branches. For CT ASPECTS 0–2 or >5 in the late window, measured core 70–100 mL was essential; significant mass effect, pregnancy, multiple intracranial vessel occlusions and platelets <100 ×10⁹/L were excluded."
+      },
+      "trial-19": {
+        "url": "https://doi.org/10.1136/svn-2022-001865",
+        "note": "ANGEL-ASPECT used CT ASPECTS for the selection branches. For CT ASPECTS 0–2 or >5 in the late window, measured core 70–100 mL was essential; significant mass effect, pregnancy, multiple intracranial vessel occlusions and platelets <100 ×10⁹/L were excluded."
+      },
+      "trial-20": {
+        "url": "https://cdn.clinicaltrials.gov/large-docs/15/NCT03094715/Prot_SAP_000.pdf#page=22",
+        "note": "Final TENSION protocol v4.2.2: anticipated completion within 12 h, randomisation within 11 h; exclusion of mass effect, infective endocarditis, and extracranial stenosis expected to need acute stenting. A tandem lesion alone does not prove stenting was required."
+      },
+      "trial-21": {
+        "url": "https://clinicaltrials.gov/study/NCT03811769",
+        "note": "LASTE permitted very low ASPECTS up to age 80; older patients required ASPECTS 4–5. Known onset and the MRI-selected unknown-onset route are distinct. Significant mass effect, multiterritory occlusions, pregnancy, platelets <50 ×10⁹/L and cervical lesions requiring stents were excluded."
+      },
+      "trial-22": {
+        "url": "https://clinicaltrials.gov/study/NCT03811769",
+        "note": "LASTE permitted very low ASPECTS up to age 80; older patients required ASPECTS 4–5. Known onset and the MRI-selected unknown-onset route are distinct. Significant mass effect, multiterritory occlusions, pregnancy, platelets <50 ×10⁹/L and cervical lesions requiring stents were excluded."
+      },
+      "trial-23": {
+        "url": "https://clinicaltrials.gov/study/NCT03811769",
+        "note": "LASTE permitted very low ASPECTS up to age 80; older patients required ASPECTS 4–5. Known onset and the MRI-selected unknown-onset route are distinct. Significant mass effect, multiterritory occlusions, pregnancy, platelets <50 ×10⁹/L and cervical lesions requiring stents were excluded."
+      },
+      "trial-24": {
+        "url": "https://clinicaltrials.gov/study/NCT03811769",
+        "note": "LASTE permitted very low ASPECTS up to age 80; older patients required ASPECTS 4–5. Known onset and the MRI-selected unknown-onset route are distinct. Significant mass effect, multiterritory occlusions, pregnancy, platelets <50 ×10⁹/L and cervical lesions requiring stents were excluded."
+      },
+      "trial-25": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12778678/",
+        "note": "TESLA enrolled CT ASPECTS 2–5, not 0 or 1. Mass effect with ventricular effacement, complete cervical ICA occlusion and bilateral strokes were exclusions. No prespecified Bayesian superiority at 90 days."
+      },
+      "trial-26": {
+        "url": "https://clinicaltrials.gov/study/NCT02441556",
+        "note": "BEST excluded extensive bilateral brainstem ischaemia, mass effect or hydrocephalus; the vertebral pathway required absence of basilar flow. An isolated vertebral occlusion is not equivalent to basilar occlusion."
+      },
+      "trial-27": {
+        "url": "https://doi.org/10.1056/NEJMoa2030297",
+        "note": "BASICS expanded its original age and NIHSS criteria but continued to exclude extensive brainstem or cerebellar infarction; the overall neutral result is not a subgroup-specific effect."
+      },
+      "trial-28": {
+        "url": "https://doi.org/10.1056/NEJMoa2030297",
+        "note": "BASICS expanded its original age and NIHSS criteria but continued to exclude extensive brainstem or cerebellar infarction; the overall neutral result is not a subgroup-specific effect."
+      },
+      "trial-29": {
+        "url": "https://doi.org/10.1056/NEJMoa2206317",
+        "note": "ATTENTION randomised within 12 hours of estimated occlusion onset, or last known well for unwitnessed onset. The ≥80 age stratum required pc-ASPECTS ≥8 and prestroke mRS 0.",
+        "fields": {
+          "Clock": "Estimated onset or last known well if unwitnessed → randomisation"
+        }
+      },
+      "trial-30": {
+        "url": "https://doi.org/10.1056/NEJMoa2206317",
+        "note": "ATTENTION randomised within 12 hours of estimated occlusion onset, or last known well for unwitnessed onset. The ≥80 age stratum required pc-ASPECTS ≥8 and prestroke mRS 0.",
+        "fields": {
+          "Clock": "Estimated onset or last known well if unwitnessed → randomisation"
+        }
+      },
+      "trial-31": {
+        "url": "https://clinicaltrials.gov/study/NCT02737189",
+        "note": "BAOCHE required pc-ASPECTS ≥6, Pons-Midbrain Index ≤2 and platelets ≥50 ×10⁹/L. Intravenous thrombolysis ineligibility or persistent occlusion following thrombolysis was specified. NIHSS was lowered from 10 to 6 during the trial; few patients had NIHSS 6–9."
+      },
+      "trial-32": {
+        "url": "https://clinicaltrials.gov/study/NCT02737189",
+        "note": "BAOCHE required pc-ASPECTS ≥6, Pons-Midbrain Index ≤2 and platelets ≥50 ×10⁹/L. Intravenous thrombolysis ineligibility or persistent occlusion following thrombolysis was specified. NIHSS was lowered from 10 to 6 during the trial; few patients had NIHSS 6–9."
+      },
+      "trial-33": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11528926/",
+        "note": "ESCAPE-MeVO required NIHSS ≥6 or 3–5 with disabling symptoms, evidence of tissue at risk and exclusion of daily nursing care or assistance with activities of daily living. Do not infer a specific disability cutoff from mRS 3. The trial protocol excluded reported ASPECTS ≤5 and pregnancy; criteria for lack of salvageable tissue varied by imaging technique."
+      },
+      "trial-34": {
+        "url": "https://doi.org/10.1177/23969873241250212",
+        "note": "DISTAL required an isolated medium/distal occlusion; excluded bedridden people, nursing-home presentation, pregnancy, mass effect and in-hospital strokes. The late pathway requires the specific CT hypoperfusion–hypodensity or MRI diffusion–FLAIR mismatch; generic perfusion mismatch is not a substitute. The protocol explicitly states arterial puncture within the relevant time window; randomisation was within 24 hours. Co-dominant means approximately half the M1 territory. Late selection requires CT-perfusion hypoperfusion/hypodensity mismatch or diffusion MRI/FLAIR mismatch."
+      },
+      "trial-35": {
+        "url": "https://doi.org/10.1177/23969873241250212",
+        "note": "DISTAL required an isolated medium/distal occlusion; excluded bedridden people, nursing-home presentation, pregnancy, mass effect and in-hospital strokes. The late pathway requires the specific CT hypoperfusion–hypodensity or MRI diffusion–FLAIR mismatch; generic perfusion mismatch is not a substitute. The protocol explicitly states arterial puncture within the relevant time window; randomisation was within 24 hours. Co-dominant means approximately half the M1 territory. Late selection requires CT-perfusion hypoperfusion/hypodensity mismatch or diffusion MRI/FLAIR mismatch."
+      },
+      "trial-36": {
+        "url": "https://doi.org/10.1001/jama.2026.8977",
+        "note": "DISCOUNT enrolled primary isolated medium/distal occlusions and prestroke mRS 0–1; the late route required MRI without corresponding FLAIR hyperintensity. The final report, rather than earlier interim results, is indexed.",
+        "fields": {
+          "Pre-mRS": "0–1"
+        }
+      },
+      "trial-37": {
+        "url": "https://doi.org/10.1001/jama.2026.8977",
+        "note": "DISCOUNT enrolled primary isolated medium/distal occlusions and prestroke mRS 0–1; the late route required MRI without corresponding FLAIR hyperintensity. The final report, rather than earlier interim results, is indexed.",
+        "fields": {
+          "Pre-mRS": "0–1"
+        }
+      },
+      "trial-38": {
+        "url": "https://clinicaltrials.gov/study/NCT06146790",
+        "note": "ORIENTAL-MeVO required NIHSS ≥6, prestroke mRS ≤2, primary occlusion, and platelets ≥50 ×10⁹/L. Registry M2 definition: co-/non-dominant, diameter ≤2 mm. After 6 hours the CT/DWI territory must be <50% involved OR measured mismatch >10 mL and ratio >1.4. The original registry excludes pregnancy, multiterritory occlusion and suspected septic embolus or endocarditis. The later two-year follow-up registry additionally specifies core >50 mL or >one third of the culprit territory and platelets ≤50; the original registry did not state those same thresholds. Treat these conflicting criteria as uncertain pending the final protocol. The original registry also required arterial puncture before 24 hours from last known well.",
+        "fields": {
+          "Imaging and scope": "Early: primary medium-vessel occlusion. Late: CT/DWI infarct <50% culprit territory OR CTP/MRI mismatch >10 mL AND mismatch ratio >1.4."
+        }
+      },
+      "trial-39": {
+        "url": "https://clinicaltrials.gov/study/NCT06146790",
+        "note": "ORIENTAL-MeVO required NIHSS ≥6, prestroke mRS ≤2, primary occlusion, and platelets ≥50 ×10⁹/L. Registry M2 definition: co-/non-dominant, diameter ≤2 mm. After 6 hours the CT/DWI territory must be <50% involved OR measured mismatch >10 mL and ratio >1.4. The original registry excludes pregnancy, multiterritory occlusion and suspected septic embolus or endocarditis. The later two-year follow-up registry additionally specifies core >50 mL or >one third of the culprit territory and platelets ≤50; the original registry did not state those same thresholds. Treat these conflicting criteria as uncertain pending the final protocol. The original registry also required arterial puncture before 24 hours from last known well.",
+        "fields": {
+          "Imaging and scope": "Early: primary medium-vessel occlusion. Late: CT/DWI infarct <50% culprit territory OR CTP/MRI mismatch >10 mL AND mismatch ratio >1.4."
+        }
+      },
+      "trial-40": {
+        "url": "https://clinicaltrials.gov/study/NCT05326932",
+        "note": "LATE-MT requires core <50 mL, mismatch ≥15 mL, ratio ≥1.8 on CT perfusion. Platelets <50 ×10⁹/L, pregnancy, endocarditis, significant mass effect and multiterritory occlusions were excluded. Prestroke mRS ≥2 is cited as an example of major disability and unlikely benefit at investigator discretion, not an unconditional numeric exclusion.",
+        "fields": {
+          "Pre-mRS": "Major prestroke disability (mRS ≥2 cited as example) assessed by investigator"
+        }
+      },
+      "trial-41": {
+        "url": "https://clinicaltrials.gov/study/NCT05152524",
+        "note": "DISTALS required core no more than half the measured Tmax >4 s lesion, platelet count ≥50 ×10⁹/L and excluded tandem occlusion. The trial-specific reperfusion endpoint does not establish functional benefit."
+      },
+      "guide-7": {
+        "url": "https://www.strokeguideline.org/chapter/acute-care/",
+        "note": "Early UK guidance does not explicitly endorse ASPECTS 0–2; the late recommendation requires ASPECTS ≥3. In late patients over 85 years or with prestroke disability, the evidence discussion advises more selective DAWN/DEFUSE 3 imaging criteria."
+      },
+      "guide-8": {
+        "url": "https://www.strokeguideline.org/chapter/acute-care/",
+        "note": "Early UK guidance does not explicitly endorse ASPECTS 0–2; the late recommendation requires ASPECTS ≥3. In late patients over 85 years or with prestroke disability, the evidence discussion advises more selective DAWN/DEFUSE 3 imaging criteria."
+      },
+      "guide-9": {
+        "url": "https://www.strokeguideline.org/chapter/acute-care/",
+        "note": "Early UK guidance does not explicitly endorse ASPECTS 0–2; the late recommendation requires ASPECTS ≥3. In late patients over 85 years or with prestroke disability, the evidence discussion advises more selective DAWN/DEFUSE 3 imaging criteria."
+      },
+      "guide-10": {
+        "url": "https://www.strokeguideline.org/chapter/acute-care/",
+        "note": "Early UK guidance does not explicitly endorse ASPECTS 0–2; the late recommendation requires ASPECTS ≥3. In late patients over 85 years or with prestroke disability, the evidence discussion advises more selective DAWN/DEFUSE 3 imaging criteria."
+      },
+      "guide-13": {
+        "url": "https://www.nice.org.uk/guidance/ng128/chapter/Recommendations",
+        "note": "NICE asks clinicians to account for the extent of established infarction. Late and posterior recommendations require limited infarct core and salvageable tissue; there is no numerical ASPECTS threshold."
+      },
+      "guide-14": {
+        "url": "https://www.nice.org.uk/guidance/ng128/chapter/Recommendations",
+        "note": "NICE asks clinicians to account for the extent of established infarction. Late and posterior recommendations require limited infarct core and salvageable tissue; there is no numerical ASPECTS threshold."
+      },
+      "guide-15": {
+        "url": "https://www.nice.org.uk/guidance/ng128/chapter/Recommendations",
+        "note": "NICE asks clinicians to account for the extent of established infarction. Late and posterior recommendations require limited infarct core and salvageable tissue; there is no numerical ASPECTS threshold."
+      },
+      "guide-41": {
+        "url": "https://doi.org/10.1161/SVIN.124.001581",
+        "note": "Late non-contrast CT or MRI ASPECTS 0–2 has uncertain benefit, distinct from the Class 1 CT-perfusion pathway selected by SELECT2/ANGEL-ASPECT imaging criteria. SELECT2 excluded CT ASPECTS 0–2; the ANGEL-ASPECT route requires a measured core 70–100 mL."
+      },
+      "guide-42": {
+        "url": "https://doi.org/10.1161/SVIN.124.001581",
+        "note": "Late non-contrast CT or MRI ASPECTS 0–2 has uncertain benefit, distinct from the Class 1 CT-perfusion pathway selected by SELECT2/ANGEL-ASPECT imaging criteria. SELECT2 excluded CT ASPECTS 0–2; the ANGEL-ASPECT route requires a measured core 70–100 mL."
+      },
+      "guide-43": {
+        "url": "https://doi.org/10.1161/SVIN.124.001581",
+        "note": "Late non-contrast CT or MRI ASPECTS 0–2 has uncertain benefit, distinct from the Class 1 CT-perfusion pathway selected by SELECT2/ANGEL-ASPECT imaging criteria. SELECT2 excluded CT ASPECTS 0–2; the ANGEL-ASPECT route requires a measured core 70–100 mL."
+      },
+      "guide-44": {
+        "url": "https://doi.org/10.1161/SVIN.124.001581",
+        "note": "Late non-contrast CT or MRI ASPECTS 0–2 has uncertain benefit, distinct from the Class 1 CT-perfusion pathway selected by SELECT2/ANGEL-ASPECT imaging criteria. SELECT2 excluded CT ASPECTS 0–2; the ANGEL-ASPECT route requires a measured core 70–100 mL."
+      },
+      "guide-51": {
+        "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+        "note": "Patient, symptom, occlusion and brain tissue criteria must be met. Poor prognosis from extensive established infarction may make treatment inappropriate. An ASPECTS 0–2 score alone does not satisfy the tissue criteria."
+      },
+      "guide-52": {
+        "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-ischemic-stroke-treatment",
+        "note": "Patient, symptom, occlusion and brain tissue criteria must be met. Poor prognosis from extensive established infarction may make treatment inappropriate. An ASPECTS 0–2 score alone does not satisfy the tissue criteria."
+      },
+      "extra-8": {
+        "url": "https://doi.org/10.1016/S0140-6736(26)00876-7",
+        "note": "The ≥150 mL subgroup beyond 6 hours remains an evidence limitation. For ASPECTS 0–2 without a measured core, consider this as context only; the volume has not been inferred."
+      },
+      "extra-26": {
+        "url": "https://doi.org/10.1007/s00062-024-01414-2",
+        "note": "Demographic, clinical and treatment characteristics of the very-low-ASPECTS subgroups were unavailable. The CT-primary sensitivity analysis was not a pure CT-only randomised population. These subgroup results do not establish prospective eligibility for SELECT2 or TENSION with ASPECTS 0–2."
+      }
+    },
+    "additional": [
+      {
+        "id": "extra-26",
+        "row": 26,
+        "values": {
+          "ID": "Z20",
+          "Topic": "ASPECTS 0–2",
+          "Original source": "Winkelmeier et al. (2024)",
+          "Design": "Meta-analysis of four RCT subgroups",
+          "Population": "301 participants with ASPECTS 0–2 from LASTE, ANGEL-ASPECT, SELECT2 and TENSION; 181 from LASTE",
+          "Effect or location": "90-day disability shift: pooled odds ratio 1.62 (95% CI 1.29–2.04); CT-primary sensitivity analysis omitting LASTE: 1.47 (1.05–2.05). Subgroup ascertainment included subsequent imaging reclassification, not identical prospective entry thresholds.",
+          "Direct quotation": null
+        },
+        "links": {
+          "Original source": "https://doi.org/10.1007/s00062-024-01414-2"
+        },
+        "supplemental": true
+      }
+    ]
+  }
 }

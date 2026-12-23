@@ -10,10 +10,10 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/prediction.css">
-  <link rel="stylesheet" href="/css/mt-evidence.css?v=12">
-  <script defer src="/js/mt-evidence-engine.js?v=6"></script>
-  <script defer src="/js/mt-guidance.js?v=11"></script>
-  <script defer src="/js/mt-evidence-ui.js?v=14"></script>
+  <link rel="stylesheet" href="/css/mt-evidence.css?v=13">
+  <script defer src="/js/mt-evidence-engine.js?v=7"></script>
+  <script defer src="/js/mt-guidance.js?v=12"></script>
+  <script defer src="/js/mt-evidence-ui.js?v=15"></script>
 </head>
 <body>
   <header class="prediction-header">
@@ -78,7 +78,7 @@
         <label for="endClock">Time measured to
           <select id="endClock" name="endClock"><option value="">Unknown</option><option value="presentation">Presentation / hospital admission</option><option value="assessment">Current assessment</option><option value="puncture">Actual or anticipated puncture</option><option value="randomisation">Trial randomisation time</option><option value="treatment">Actual or anticipated treatment start</option><option value="completion">Expected treatment completion</option></select>
         </label>
-        <label for="aspects">Anterior ASPECTS (0–10)<input type="number" id="aspects" name="aspects" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
+        <label for="aspects">Anterior ASPECTS (CT unless MRI selected; 0–10)<input type="number" id="aspects" name="aspects" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
         <label for="pc">Posterior circulation ASPECTS (0–10)<input type="number" id="pc" name="pc" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
         <div class="mt-conditional" data-site="m2" hidden>
           <label for="m2position">M2 segment<select id="m2position" name="m2position"><option value="">Unknown</option><option value="proximal">Proximal</option><option value="distal">Distal</option></select></label>
@@ -98,7 +98,7 @@
         <label for="mismatch">Mismatch volume (mL)<input id="mismatch" name="mismatch" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
         <label for="ratio">Mismatch ratio<input id="ratio" name="ratio" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
         <label for="pmi">Pons-Midbrain Index<input id="pmi" name="pmi" type="number" min="0" max="8" step="1" placeholder="Unknown"></label>
-        <label for="territory">Affected target territory (%)<input id="territory" name="territory" type="number" min="0" max="100" step="any" placeholder="Unknown"></label>
+        <label for="territory">Established infarction (% of culprit arterial territory; MCA for ICA/M1)<input id="territory" name="territory" type="number" min="0" max="100" step="any" placeholder="Unknown"></label>
         <label for="diameter">Occluded vessel diameter (mm)<input id="diameter" name="diameter" type="number" min="0" max="20" step="any" placeholder="Unknown"></label>
         <label for="tmax4">Tmax &gt;4 s lesion (mL)<input id="tmax4" name="tmax4" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
         <label for="response">Clinical response after intravenous thrombolysis<select id="response" name="response"><option value="">Unknown / not given</option><option value="improved">Improved</option><option value="poor">Poor response</option><option value="worse">Deteriorated</option></select></label>
