@@ -66,10 +66,10 @@ def build_mt(page):
     <h1>{TITLE}</h1>
     {form}
     </div>"""
-    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=11">
+    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=12">
   <script defer src="/js/mt-evidence-engine.js?v=5"></script>
-  <script defer src="/js/mt-guidance.js?v=8"></script>
-  <script defer src="/js/mt-evidence-ui.js?v=10"></script>'''
+  <script defer src="/js/mt-guidance.js?v=9"></script>
+  <script defer src="/js/mt-evidence-ui.js?v=11"></script>'''
     return PATH,page(PATH,TITLE,DESC,content,extra_head=extra_head)
 
 

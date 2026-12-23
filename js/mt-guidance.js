@@ -84,7 +84,66 @@
   add('edge-60','Thrombectomy may be reasonable from 28 days to 6 years of age','Acute symptoms, including a first seizure, with large vessel occlusion within 24 hours of onset, potentially salvageable tissue and an operator experienced in paediatric intervention.');
 
   // A phrase about research, an outcome, or a trial method is never a recommendation.
-  const quotedRows=new Set([34,37,47,51,57,60,63]);
+  const quotedRows=new Set([13,14,15,16,17,18,19,23,34,37,47,51,57,60,63]);
+  // Show only reviewed result/conclusion passages that directly describe
+  // efficacy, clinical outcome or safety, not methods, recruitment or IVT use.
+  // The conference primary outcome is a reperfusion outcome, not disability.
+  const trialQuotes={
+    'MILD-MT':['tquote-7','Original conclusion (excerpt)'],
+    'DAWN':['tquote-8','Original conclusion (excerpt)'],
+    'DEFUSE 3':['tquote-9','Original outcome'],
+    'MR CLEAN-LATE':['tquote-10','Original interpretation (excerpt)'],
+    'RESCUE-Japan LIMIT':['tquote-11','Original secondary outcome'],
+    'SELECT2':['tquote-12','Original conclusion'],
+    'ANGEL-ASPECT':['tquote-13','Original conclusion (excerpt)'],
+    'TENSION':['tquote-14','Original interpretation (excerpt)'],
+    'LASTE':['tquote-15','Original conclusion (excerpt)'],
+    'TESLA':['tquote-16','Original conclusion'],
+    'BEST':['tquote-17','Original conclusion'],
+    'BASICS':['tquote-18','Original conclusion (excerpt)'],
+    'ATTENTION':['tquote-19','Original conclusion (excerpt)'],
+    'BAOCHE':['tquote-20','Original conclusion (excerpt)'],
+    'ESCAPE-MeVO':['tquote-21','Original conclusion'],
+    'DISTAL':['tquote-22','Original conclusion (excerpt)'],
+    'DISCOUNT':['tquote-23','Original conclusion (excerpt)'],
+    'ORIENTAL-MeVO':['tquote-24','Original conclusion (excerpt)'],
+    'LATE-MT':['tquote-25','Original conclusion (excerpt)'],
+    'DISTALS':['extra-24','Original conference primary outcome']
+  };
+  // Outstanding criteria are listed once. Retain clinically relevant
+  // advice which is not represented by those structured conditions; the
+  // full source population remains available in Criteria and source details.
+  const compactNotes={
+    'guide-9':'Includes wake-up stroke. Add intravenous thrombolysis if eligible.',
+    'guide-10':'Includes wake-up stroke. Add intravenous thrombolysis if eligible.',
+    'guide-11':'Add intravenous thrombolysis if eligible. The guideline advises caution after age 80.',
+    'guide-12':'Evidence in these late-window or older patients is limited.',
+    'guide-13':'Confirm proximal anterior occlusion by CT or MR angiography. Add intravenous thrombolysis if eligible within its licensed window.',
+    'guide-14':'Confirm proximal anterior occlusion by CT or MR angiography. Includes wake-up stroke.',
+    'guide-15':'Confirm proximal posterior occlusion by CT or MR angiography. Includes wake-up stroke. Add intravenous thrombolysis if eligible within its licensed window.',
+    'guide-25':'Functional benefit and reduction in mortality are unproven for this group.',
+    'guide-27':'During thrombectomy, this can include emergency extracranial stenting.',
+    'guide-28':'Imaging clarification only; no separate thrombectomy indication.',
+    'guide-29':'The guideline places particular weight on moderate or severe deficits and salvageable tissue.',
+    'guide-32':'The summary table considers CT, CT perfusion or MRI findings.',
+    'guide-33':'The main text also specifies a disabling deficit.',
+    'guide-34':'The summary table is broader than the main text.',
+    'guide-48':'Expert consensus favours weighing age, frailty and prestroke disability.',
+    'guide-49':'The expert consensus applies to reperfusion generally.',
+    'guide-50':'This concerns perfusion, core or collateral imaging for reperfusion selection.',
+    'guide-51':'Review the brain tissue criteria jointly with the stroke physician and neurointerventionalist.',
+    'guide-52':'Routine use for M2, A2 or P2 occlusion is unsupported.',
+    'guide-56':'Individual assessment when thrombectomy is otherwise indicated.',
+    'guide-57':'Assess the underlying cause and bleeding risk in an otherwise appropriate candidate.',
+    'guide-58':'Particular concern below 20 × 10⁹/L; consider haematology advice in severe thrombocytopenia.',
+    'guide-59':'Individual assessment is advised for collagen vascular disease.',
+    'guide-60':'Assess intravenous thrombolysis separately.',
+    'guide-61':'Assess intravenous thrombolysis separately.',
+    'guide-62':'Use radiation precautions and involve obstetrics and anaesthesia early.',
+    'guide-63':'Neither treatment should delay the other.',
+    'edge-60':'Acute symptoms may include a first seizure.'
+  };
+
   // Cross references remain accessible in the source details without duplicate cards.
   const crosswalk={
     7:[19],8:[41],9:[44],13:[53,54,55],16:[25],17:[47],18:[22],19:[29,30],
@@ -539,5 +598,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,trialQuotes,compactNotes,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
 });

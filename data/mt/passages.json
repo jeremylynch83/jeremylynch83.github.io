@@ -43,7 +43,18 @@
           "label": "Additional selection factors (§1.4.8)",
           "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "Offer thrombectomy as soon as possible and within 6 hours of symptom onset,",
+        "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
+        "location": "§1.4.5",
+        "emphasis": [
+          "Offer thrombectomy",
+          "within 6 hours of symptom onset"
+        ],
+        "reviewDate": "2026-12-23",
+        "trailingEllipsis": true
+      }
     },
     "guide-14": {
       "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
@@ -53,7 +64,17 @@
           "label": "Additional selection factors (§1.4.8)",
           "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "Offer thrombectomy as soon as possible",
+        "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=14",
+        "location": "§1.4.6",
+        "emphasis": [
+          "Offer thrombectomy"
+        ],
+        "reviewDate": "2026-12-23",
+        "trailingEllipsis": true
+      }
     },
     "guide-15": {
       "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
@@ -67,23 +88,74 @@
         "source": "https://www.nice.org.uk/guidance/NG128/chapter/recommendations",
         "location": "§1.4.8",
         "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15"
+      },
+      "summaryQuotation": {
+        "text": "Consider thrombectomy together with intravenous thrombolysis",
+        "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269#page=15",
+        "location": "§1.4.7",
+        "emphasis": [
+          "Consider thrombectomy"
+        ],
+        "reviewDate": "2026-12-23",
+        "trailingEllipsis": true
       }
     },
     "guide-16": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
-      "location": "§4.7.2 • 1"
+      "location": "§4.7.2 • 1",
+      "summaryQuotation": {
+        "text": "EVT is recommended to improve functional clinical outcomes and reduce mortality.",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
+        "location": "§4.7.2 • 1",
+        "emphasis": [
+          "EVT is recommended"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "guide-17": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
-      "location": "§4.7.2 • 2"
+      "location": "§4.7.2 • 2",
+      "summaryQuotation": {
+        "text": "EVT is recommended to improve functional clinical outcomes and reduce mortality.",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=53",
+        "location": "§4.7.2 • 2",
+        "emphasis": [
+          "EVT is recommended"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "guide-18": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
-      "location": "§4.7.2 • 3*"
+      "location": "§4.7.2 • 3*",
+      "summaryQuotation": {
+        "text": "EVT is recommended to improve functional clinical outcomes and reduce mortality.",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+        "location": "§4.7.2 • 3*",
+        "emphasis": [
+          "EVT is recommended"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "guide-19": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
-      "location": "§4.7.2 • 4†"
+      "location": "§4.7.2 • 4†",
+      "summaryQuotation": {
+        "text": "EVT is reasonable",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+        "location": "§4.7.2 • 4†",
+        "emphasis": [
+          "EVT is reasonable"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true,
+        "trailingEllipsis": true
+      }
     },
     "guide-20": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
@@ -99,7 +171,17 @@
     },
     "guide-23": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
-      "location": "§4.7.2 • 8"
+      "location": "§4.7.2 • 8",
+      "summaryQuotation": {
+        "text": "EVT is not recommended to improve functional outcomes.",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=54",
+        "location": "§4.7.2 • 8",
+        "emphasis": [
+          "EVT is not recommended"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "guide-24": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000513#page=57",
@@ -181,7 +263,18 @@
     },
     "guide-36": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/SVIN.125.002314#page=7",
-      "location": "p 7 • MCA"
+      "location": "p 7 • MCA",
+      "summaryQuotation": {
+        "text": "Routine EVT is not recommended/ EVT may be considered in select cases with severe deficits, favorable imaging, and poor response to IV thrombolysis.",
+        "url": "https://www.ahajournals.org/doi/pdf/10.1161/SVIN.125.002314#page=7",
+        "location": "Table, M3/M4",
+        "emphasis": [
+          "Routine EVT is not recommended",
+          "EVT may be considered",
+          "severe deficits, favorable imaging, and poor response to IV thrombolysis"
+        ],
+        "reviewDate": "2026-12-23"
+      }
     },
     "guide-37": {
       "url": "https://www.ahajournals.org/doi/pdf/10.1161/SVIN.125.002314#page=7",
@@ -813,7 +906,18 @@
           "label": "Read the original selection or analysis passage",
           "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609149#:~:text=a%20small%20infarct%20core%20and%20a%20large%20perfusion-mismatch%20volume"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "resulted in better 90-day functional outcomes than medical management alone,",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609149",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better 90-day functional outcomes"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true,
+        "trailingEllipsis": true
+      }
     },
     "tquote-8": {
       "url": "https://doi.org/10.1056/NEJMoa1706442",
@@ -833,7 +937,17 @@
           "label": "Original indexed passage (Methods)",
           "url": "https://doi.org/10.1056/NEJMoa1706442#:~:text=a%20mismatch%20between%20the%20severity%20of%20the%20clinical%20deficit%20and%20the%20infarct%20volume"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "outcomes for disability at 90 days were better with thrombectomy plus standard care than with standard care alone.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1706442",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "outcomes for disability at 90 days were better"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "tquote-9": {
       "url": "https://doi.org/10.1056/NEJMoa1713973",
@@ -873,7 +987,18 @@
           "label": "Original indexed passage (Findings)",
           "url": "https://doi.org/10.1016/S0140-6736(23)00575-5#:~:text=we%20observed%20a%20shift%20towards%20better%20outcomes%20on%20the%20mRS%20for%20the%20endovascular%20treatment%20group"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "endovascular treatment was efficacious and safe for patients with ischaemic stroke caused by an anterior circulation large-vessel occlusion",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37003289/",
+        "location": "Abstract, interpretation",
+        "emphasis": [
+          "efficacious and safe"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true,
+        "trailingEllipsis": true
+      }
     },
     "tquote-11": {
       "url": "https://doi.org/10.1056/NEJMoa2118191",
@@ -912,7 +1037,17 @@
           "label": "Read the original selection or analysis passage",
           "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2214403#:~:text=Patients%20with%20tandem%20occlusions%20or%20isolated%20cervical%20internal%20carotid%20artery%20occlusions"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "Among patients with large ischemic strokes, endovascular thrombectomy resulted in better functional outcomes than medical care but was associated with vascular complications.",
+        "url": "https://www.nejm.org/doi/abs/10.1056/NEJMoa2214403",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better functional outcomes",
+          "vascular complications"
+        ],
+        "reviewDate": "2026-12-23"
+      }
     },
     "tquote-13": {
       "url": "https://doi.org/10.1056/NEJMoa2213379",
@@ -931,7 +1066,18 @@
           "label": "Original indexed passage (Results)",
           "url": "https://doi.org/10.1056/NEJMoa2213379#:~:text=a%20shift%20in%20the%20distribution%20of%20scores%20on%20the%20modified%20Rankin%20scale%20toward%20better%20outcomes%20was%20observed%20in%20favor%20of%20endovascular%20therapy"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "patients with large cerebral infarctions had better outcomes with endovascular therapy administered within 24 hours than with medical management alone but had more intracranial hemorrhages.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2213379",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better outcomes",
+          "more intracranial hemorrhages"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "tquote-14": {
       "url": "https://doi.org/10.1016/S0140-6736(23)02032-9",
@@ -950,7 +1096,17 @@
           "label": "Original indexed passage (Findings)",
           "url": "https://doi.org/10.1016/S0140-6736(23)02032-9#:~:text=At%2090%20days%2C%20endovascular%20thrombectomy%20was%20associated%20with%20a%20shift%20in%20the%20distribution%20of%20scores%20on%20the%20modified%20Rankin%20Scale%20towards%20better%20outcome"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "Endovascular thrombectomy was associated with improved functional outcome and lower mortality",
+        "url": "https://doi.org/10.1016/S0140-6736(23)02032-9",
+        "location": "Abstract, interpretation",
+        "emphasis": [
+          "improved functional outcome and lower mortality"
+        ],
+        "reviewDate": "2026-12-23",
+        "trailingEllipsis": true
+      }
     },
     "tquote-15": {
       "url": "https://doi.org/10.1056/NEJMoa2314063",
@@ -970,7 +1126,18 @@
           "label": "Original indexed passage (Results)",
           "url": "https://doi.org/10.1056/NEJMoa2314063#:~:text=The%20median%20modified%20Rankin%20scale%20score%20at%2090%20days%20was%204%20in%20the%20thrombectomy%20group%20and%206%20in%20the%20control%20group"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "resulted in better functional outcomes and lower mortality than medical care alone but led to a higher incidence of symptomatic intracerebral hemorrhage.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2314063",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better functional outcomes and lower mortality",
+          "higher incidence of symptomatic intracerebral hemorrhage"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "tquote-16": {
       "url": "https://doi.org/10.1001/jama.2024.13933",
@@ -1029,7 +1196,18 @@
           "label": "Original indexed passage (Methods)",
           "url": "https://doi.org/10.1056/NEJMoa2030297#:~:text=the%20inclusion%20criteria%20were%20expanded%20to%20allow%20enrollment%20of%20patients%20who%20were%2085%20years%20of%20age%20or%20older"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "endovascular therapy and medical therapy did not differ significantly with respect to a favorable functional outcome,",
+        "url": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa2030297#page=1",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "did not differ significantly"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true,
+        "trailingEllipsis": true
+      }
     },
     "tquote-19": {
       "url": "https://doi.org/10.1056/NEJMoa2206317",
@@ -1050,7 +1228,18 @@
           "label": "Original indexed passage (Methods • exclusion)",
           "url": "https://doi.org/10.1056/NEJMoa2206317#:~:text=a%20modified%20Rankin%20scale%20score%20of%20at%20least%201%20among%20those%2080%20years%20of%20age%20or%20older"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "led to better functional outcomes at 90 days than best medical care but was associated with procedural complications and intracerebral hemorrhage.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2206317",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better functional outcomes",
+          "procedural complications and intracerebral hemorrhage"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "tquote-20": {
       "url": "https://doi.org/10.1056/NEJMoa2207576",
@@ -1069,7 +1258,18 @@
           "label": "Original indexed passage (Methods • exclusion)",
           "url": "https://doi.org/10.1056/NEJMoa2207576#:~:text=a%20large%20infarct%20in%20the%20brain%20stem%2C%20defined%20as%20a%20Pons-Midbrain%20Index%20of%20more%20than%202%20points"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "led to a higher percentage with good functional status at 90 days than medical therapy but was associated with procedural complications and more cerebral hemorrhages.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2207576",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "higher percentage with good functional status",
+          "more cerebral hemorrhages"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
+      }
     },
     "tquote-21": {
       "url": "https://doi.org/10.1056/NEJMoa2411668",
@@ -1108,7 +1308,17 @@
           "label": "Original indexed passage (Results)",
           "url": "https://doi.org/10.1056/NEJMoa2408954#:~:text=no%20significant%20difference%20in%20the%20distribution%20of%20modified%20Rankin%20scale%20scores%20was%20observed%20at%2090%20days"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "EVT did not result in a lower level of disability or a lower incidence of death than best medical treatment alone.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2408954",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "did not result in a lower level of disability or a lower incidence of death"
+        ],
+        "leadingEllipsis": true,
+        "reviewDate": "2026-12-23"
+      }
     },
     "tquote-23": {
       "url": "https://doi.org/10.1001/jama.2026.8977",
@@ -1127,7 +1337,17 @@
           "label": "Original indexed passage (Results)",
           "url": "https://doi.org/10.1001/jama.2026.8977#:~:text=100%20of%20the%20123%20patients%20in%20the%20thrombectomy%20group%20%2881%25%29%20received%20thrombectomy"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "Thrombectomy did not lead to a higher rate of good clinical outcome at 3 months compared with medical treatment alone",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42485024/",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "did not lead to a higher rate of good clinical outcome"
+        ],
+        "trailingEllipsis": true,
+        "reviewDate": "2026-12-23"
+      }
     },
     "tquote-24": {
       "url": "https://doi.org/10.1056/NEJMoa2514120",
@@ -1148,7 +1368,18 @@
           "label": "Read the original selection or analysis passage",
           "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2514120#:~:text=Violation%20of%20the%20proportional-odds%20assumption%20precluded%20the%20use%20of%20shift"
         }
-      ]
+      ],
+      "summaryQuotation": {
+        "text": "thrombectomy led to a greater likelihood of functional independence than medical management alone but also to a higher risk of symptomatic intracranial hemorrhage.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2514120",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "greater likelihood of functional independence",
+          "higher risk of symptomatic intracranial hemorrhage"
+        ],
+        "leadingEllipsis": true,
+        "reviewDate": "2026-12-23"
+      }
     },
     "tquote-25": {
       "url": "https://doi.org/10.1056/NEJMoa2609362",
@@ -1162,6 +1393,17 @@
         "source": "https://pubmed.ncbi.nlm.nih.gov/42929656/",
         "location": "Abstract, results",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42929656/"
+      },
+      "summaryQuotation": {
+        "text": "endovascular therapy resulted in better functional outcomes than standard care but led to a higher risk of intracranial hemorrhage and death.",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2609362",
+        "location": "Abstract, conclusions",
+        "emphasis": [
+          "better functional outcomes",
+          "higher risk of intracranial hemorrhage and death"
+        ],
+        "reviewDate": "2026-12-23",
+        "leadingEllipsis": true
       }
     },
     "tquote-26": {

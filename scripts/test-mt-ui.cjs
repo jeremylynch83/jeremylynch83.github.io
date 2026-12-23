@@ -43,6 +43,7 @@ const sameGroup=(tree,id)=>front(tree).filter(x=>rank(owner(tree,x).dataset.tone
 const pending=card=>card.children.filter(x=>x.className==='mt-pending').flatMap(x=>x.children.map(li=>li.textContent));
 const pathways=card=>card.children.find(x=>x.className==='mt-pending mt-trial-routes')?.children.map(x=>x.textContent)||[];
 const source=id=>review.records[id].url;
+const noQuotes=(tree,closed=false)=>tree.tagName==='blockquote'?'':closed&&tree.tagName==='details'&&!tree.open?tree.querySelector('summary').textContent:tree._text+tree.children.map(x=>noQuotes(x,closed)).join(' ');
 const visible=tree=>tree.tagName==='details'&&!tree.open?tree.querySelector('summary').textContent:tree._text+tree.children.map(visible).join(' ');
 test('recommendation first, applicable criteria and linked class in the same card',async()=>{
  const results=await render({...base,aspects:0});
@@ -75,17 +76,56 @@ test('basilar severity, imaging thresholds, uncertainty and different guidelines
  assert.deepEqual(pending(byRow(partial,'guide-25')),['age ≥18','treatment start ≤24 hours from symptom onset','prestroke mRS ≤1']);
  assert.doesNotMatch(partial.textContent,/Further criteria to check|Criteria met/);
 });
-test('recommendation quotations are verbatim, selectively bolded and never taken from trial reports',async()=>{
+test('reviewed recommendation and trial outcome quotations are directly visible, verbatim, selectively bolded and linked',async()=>{
  const r=await render({...base,site:'ba',nihss:7,pc:7,endClock:'treatment'});
+ const statement=byRow(r,'guide-47');
  const q=review.records['guide-47'].quotation;
- const qb=byRow(r,'guide-47').querySelector('blockquote');
+ const qb=statement.children.find(x=>x.tagName==='blockquote');
  assert.ok(qb.textContent.includes('“'+q.text+'”'));
  assert.ok(qb.walk().some(el=>el.tagName==='strong'&&el.textContent===q.emphasis[0]));
- assert.equal(find(r,'mt-trials').querySelector('blockquote'),undefined);
- for(const group of ['mt-trials','mt-additional']){
-  const section=find(await render({...base,site:'m3'}),group);
-  assert.equal(section.querySelector('blockquote'),undefined);
-  assert.ok(section.children.filter(x=>x.tagName==='details').every(x=>!x.open));
+ assert.equal(qb.querySelector('a').href,q.url);
+ assert.equal(qb.querySelector('a').target,'_blank');
+ const seen=new Set();
+ for(const site of ['m1','m3','ba']){
+  const page=await render({...base,site});
+  for(const card of trialCards(page)){
+   const ref=guidance.trialQuotes[card.dataset.trial];
+   const block=card.children.find(x=>x.tagName==='blockquote');
+   assert.equal(Boolean(block),Boolean(ref),card.dataset.trial);
+   if(!ref)continue;
+   const q=review.records[ref[0]].summaryQuotation||review.records[ref[0]].quotation;
+   seen.add(card.dataset.trial);
+   assert.equal(block.dataset.quoteRow,ref[0]);
+   assert.equal(block.querySelector('a').textContent,'“'+(q.leadingEllipsis?'… ':'')+q.text+(q.trailingEllipsis?' …':'')+'”');
+   assert.equal(block.querySelector('a').href,q.url);
+   assert.equal(block.querySelector('a').target,'_blank');
+   assert.match(block.querySelector('a').title,/Open original source/);
+   assert.ok(block.walk().some(x=>x.tagName==='strong'));
+   assert.equal(card.walk().filter(x=>x.tagName==='blockquote').length,1);
+  }
+  assert.doesNotMatch(visible(find(page,'mt-trials')),/Overall trial results/);
+  const context=find(page,'mt-additional');
+  if(context)assert.equal(context.querySelector('blockquote'),undefined);
+ }
+ assert.deepEqual([...seen].sort(),Object.keys(guidance.trials).sort());
+});
+test('outstanding criteria are not duplicated below the list, full original scope remains in details',async()=>{
+ for(const site of ['m1','m2','m3','ba','a1','p2','ica-e']){
+  const r=await render({site});
+  for(const statement of rows(r)){
+   if(!pending(statement).length)continue;
+   assert.equal(statement.children.some(x=>x.className==='mt-scope'),false,statement.dataset.row);
+   const record=owner(r,statement.dataset.row).walk().find(x=>x.dataset.sourceRow===statement.dataset.row);
+   assert.ok(record.children.find(x=>x.className==='mt-source-scope').textContent.includes(guidance.descriptions[statement.dataset.row].scope));
+  }
+ }
+ for(const severe of ['', 'no']){
+  const r=await render({site:'m3',severe});
+  const card=cards(r).find(x=>x.dataset.guideline==='SVIN 2026');
+  const q=review.records['guide-36'].summaryQuotation;
+  assert.equal(card.children.find(x=>x.tagName==='blockquote').querySelector('a').textContent,'“'+q.text+'”');
+  assert.equal(card.children.find(x=>x.tagName==='blockquote').querySelector('a').href,q.url);
+  assert.equal(card.walk().filter(x=>x.tagName==='blockquote').length,1);
  }
 });
 test('M3 routine use, selected cases and discordant general guidance appear together',async()=>{
@@ -113,7 +153,7 @@ test('M3 routine use, selected cases and discordant general guidance appear toge
  const trials=find(r,'mt-trials');
  for(const name of ['ESCAPE-MeVO','DISTAL','DISCOUNT','ORIENTAL-MeVO','DISTALS'])assert.ok(trials.textContent.includes(name));
  assert.match(trials.textContent,/58.6% \/ 46.6%/);
- assert.doesNotMatch(r.textContent,/\b(?:LKW|LSW|lkw|NCCT|CTP|PMI|sICH|ITT)\b/);
+ assert.doesNotMatch(noQuotes(r),/\b(?:LKW|LSW|lkw|NCCT|CTP|PMI|sICH|ITT)\b/);
 });
 test('anatomy, severity and time change reading order without losing a source',async()=>{
  for(const [c,lead] of [
@@ -160,9 +200,9 @@ test('all indexed guideline rows have a summary and a source; only recommendatio
  for(const row of data.sheets.find(s=>s.id==='guide').rows){
   const statement=guidance.descriptions[row.id];
   assert.ok(statement.action&&statement.scope,row.id);assert.match(source(row.id),/^https:/);
-  if(guidance.quotedRows.has(row.row))assert.ok(review.records[row.id].quotation);
+  if(guidance.quotedRows.has(row.row))assert.ok(review.records[row.id].summaryQuotation||review.records[row.id].quotation);
  }
- assert.deepEqual([...guidance.quotedRows],[34,37,47,51,57,60,63]);
+ assert.deepEqual([...guidance.quotedRows],[13,14,15,16,17,18,19,23,34,37,47,51,57,60,63]);
  const html=fs.readFileSync(__dirname+'/../prediction/mechanical-thrombectomy/index.html','utf8');
  assert.doesNotMatch(html,/Evidence reference, not clinically validated|Further criteria to check/);
  assert.ok(html.indexOf('mt-guidance.js')<html.indexOf('mt-evidence-ui.js'));
@@ -188,7 +228,7 @@ test('missing basilar NIHSS shows distinct conditional directions, each from its
  assert.ok(visibleBranch(r,'guide-25'));
  assert.ok(cards(r).indexOf(owner(r,'guide-24'))<cards(r).indexOf(owner(r,'guide-47')));
  assert.deepEqual(['guide-24','guide-25','guide-47'].map(id=>byRow(r,id).dataset.direction),['support','uncertain','against']);
- assert.equal(heading(byRow(r,'guide-24')),'Thrombectomy is recommended if:');
+ assert.equal(heading(byRow(r,'guide-24')),'Thrombectomy is recommended within 24 hours of symptom onset if:');
  assert.deepEqual(pending(byRow(r,'guide-24')),['NIHSS ≥10']);
  assert.match(heading(byRow(r,'guide-25')),/uncertain$/);
  assert.equal(byRow(r,'guide-25').children.find(x=>x.className==='mt-pending').dataset.criteria,'scope');
@@ -261,7 +301,7 @@ test('every RCT has a visible year, conclusion, effect and relevance, with a lin
    assert.ok(heading(card));
    assert.ok(!card.walk().some(x=>x.className==='mt-status'));
    assert.match(visible(card),/95% (?:confidence|credible) interval|86.3% vs 27.7%/);
-   assert.doesNotMatch(visible(card),/undefined|null|%%|\b(?:sICH|EVT|LKW|IVT|ITT)\b/);
+   assert.doesNotMatch(noQuotes(card,true),/undefined|null|%%|\b(?:sICH|EVT|LKW|IVT|ITT)\b/);
    const rows=data.sheets.find(x=>x.id==='result').rows.filter(x=>x.values['Trial paper']===name);
    assert.equal(card.querySelector('a').href,rows[0].links['Trial paper']);
    assert.equal(card.children.filter(x=>x.className==='mt-estimate').length,rows.length);
@@ -331,7 +371,9 @@ test('all anatomy-related recommendations remain accessible within one card per 
    const records=owner(r,m.row.id).walk().filter(x=>x.dataset.sourceRow===m.row.id);
    assert.equal(records.length,1);
    assert.equal(records[0].querySelector('a').href,source(m.row.id));
-   if(guidance.quotedRows.has(m.row.row))assert.ok(records[0].querySelector('blockquote').textContent.includes(review.records[m.row.id].quotation.text));
+   assert.equal(records[0].querySelector('blockquote'),undefined);
+   assert.ok(records[0].children.find(x=>x.className==='mt-source-scope').textContent.includes(guidance.descriptions[m.row.id].scope));
+   if(guidance.quotedRows.has(m.row.row)){const p=review.records[m.row.id];assert.ok(statement.children.find(x=>x.tagName==='blockquote').textContent.includes((p.summaryQuotation||p.quotation).text));}
    if(m.status==='different'&&statement!==owner(r,m.row.id))assert.ok(!visibleBranch(r,m.row.id));
   }
   let pastDifferent=false;

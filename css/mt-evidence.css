@@ -56,6 +56,12 @@
 .mt-quote { margin:.75rem 0 .45rem; }
 .mt-quote-text { margin:0; font-weight:400; line-height:1.55; }
 .mt-quote-text strong { font-weight:700; }
+/* Treat the entire verbatim quote as the direct source link. Keep normal
+   text readable, with clear hover, keyboard focus and touchscreen behaviour. */
+#mt-tool .mt-quote-link { color:#253d48; text-decoration:none; cursor:pointer; display:block; }
+#mt-tool .mt-quote-link:hover,#mt-tool .mt-quote-link:focus-visible { color:#006479; text-decoration:underline; text-underline-offset:.15em; }
+#mt-tool .mt-quote-link:focus-visible { outline:2px solid #006479; outline-offset:3px; border-radius:2px; }
+
 
 #mt-tool [data-tone="support"] { --accent:#126546; --outline:#b9dfcf; --wash:#effaf4; }
 #mt-tool [data-tone="uncertain"] { --accent:#774702; --outline:#edd6a2; --wash:#fffaec; }

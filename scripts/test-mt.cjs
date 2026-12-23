@@ -202,3 +202,19 @@ test('reviewed original passage links cover all guidelines, trial selectors, tri
   assert.ok([...quotes].join(' ').split(/\s+/).length<=25,source);
  }
 });
+
+test('summary quotations are short reviewed source passages with valid emphasis and explicit excerpt markers',()=>{
+ const {records}=require('../data/mt/passages.json');
+ const {trialQuotes,trials}=require('../js/mt-guidance.js');
+ assert.deepEqual(Object.keys(trialQuotes).sort(),Object.keys(trials).sort());
+ const reviewed=Object.values(records).filter(p=>p.summaryQuotation);
+ assert.ok(reviewed.length>=20);
+ for(const p of reviewed){
+  const q=p.summaryQuotation;
+  assert.match(q.url,/^https:\/\//);
+  assert.match(q.reviewDate,/^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(q.location&&q.text&&q.text.split(/\s+/).length<=25);
+  assert.ok(q.emphasis.length&&q.emphasis.every(x=>q.text.includes(x)));
+  if(!q.text.endsWith('.'))assert.equal(q.trailingEllipsis,true);
+ }
+});

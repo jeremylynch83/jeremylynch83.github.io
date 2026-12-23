@@ -127,14 +127,35 @@
       return i<0?[]:[{start:i,end:i+part.length}];
     }).sort((a,b)=>a.start-b.start||b.end-a.end);
     let i=0;
-    parent.append(document.createTextNode('“'));
+    parent.append(document.createTextNode('“'+(quotation.leadingEllipsis?'… ':'')));
     for(const span of spans){
       if(span.start<i)continue;
       if(span.start>i)parent.append(document.createTextNode(text.slice(i,span.start)));
       parent.append(el('strong',text.slice(span.start,span.end)));
       i=span.end;
     }
-    parent.append(document.createTextNode(text.slice(i)+'”'));
+    parent.append(document.createTextNode(text.slice(i)+(quotation.trailingEllipsis?' …':'')+'”'));
+  }
+  function visibleQuotation(parent,id,label){
+    const p=passages[id];
+    const q=p?.summaryQuotation||p?.quotation;
+    if(!q)return;
+    const block=el('blockquote',null,'mt-quote');
+    block.dataset.quoteRow=id;
+    block.append(el('span',q.leadingEllipsis||q.trailingEllipsis?(label.includes('(excerpt)')?label:label+' (excerpt)'):label,'mt-quote-label'));
+    const body=el('p',null,'mt-quote-text');
+    const original=link(null,q.url);
+    original.className='mt-quote-link';
+    original.title='Open original source · '+q.location;
+    original.target='_blank';
+    original.rel='noopener noreferrer';
+    emphasise(original,q);
+    body.append(original);
+    block.append(body);
+    const definitions={EVT:'endovascular thrombectomy',BMT:'best medical treatment',MT:'mechanical thrombectomy',IVT:'intravenous thrombolysis',IV:'intravenous',ACA:'anterior cerebral artery',sICH:'symptomatic intracranial haemorrhage'};
+    const keys=Object.keys(definitions).filter(key=>q.text.split(/[^A-Za-z]+/).includes(key));
+    if(keys.length)block.append(el('small',keys.map(key=>key+' = '+definitions[key]).join(' · ')));
+    parent.append(block);
   }
   function passage(parent,row,label='Read full original passage'){
     const p=passages[row.id];
@@ -211,8 +232,15 @@
     const affirmative=G.supportsProcedure(m.row.id);
     if(different)card.append(el('p','Different criteria · '+(affirmative?'Requires ':'Source applies to ')+G.differences(m,c).join(' AND '),'mt-diff'));
     const h=el(nested?'h4':'h3');
-    const lead=affirmative&&pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
-    const action=lead||summary.action;
+    // Keep full stratum wording unless the same distinction is already
+    // explicitly present among the outstanding criteria.
+    const short=G.conditionalActions[m.row.row];
+    const action=affirmative&&pending.length&&short&&
+      (m.row.id==='guide-51'||m.row.id==='guide-14'||m.row.id==='guide-15'||
+       (m.row.id==='guide-8'&&pending.some(x=>x.includes('ineligible for intravenous thrombolysis')))||
+       ([9,10,11,13,24].includes(m.row.row)&&pending.some(x=>x.includes('hours from ')))||
+       ([18,19,20,21,41,42].includes(m.row.row)&&pending.some(x=>x.includes('ASPECTS')||([20,21].includes(m.row.row)&&x.includes('prestroke mRS'))))||
+       ([29,30].includes(m.row.row)&&pending.some(x=>x.includes('M2'))))?short:summary.action;
     h.append(el('strong',action));
     if(affirmative&&pending.length){
       // Reserve treatment conditions for an explicit recommendation to treat.
@@ -221,7 +249,8 @@
     }
     card.append(h);
     if(affirmative&&pending.length)card.append(conditionList(pending));
-    card.append(el('p',(lead&&G.population[m.row.row]||'')+summary.scope,'mt-scope'));
+    // Use the pending list as the criterion summary instead of repeating
+    // the population immediately below it. Keep independent advice visible.
     if(!affirmative&&pending.length){
       // A negative recommendation's population is its scope, not a route to MT.
       card.append(el('p','Scope to confirm:','mt-criteria-label'));
@@ -229,6 +258,8 @@
       scope.dataset.criteria='scope';
       card.append(scope);
     }
+    const context=pending.length?G.compactNotes[m.row.id]:summary.scope;
+    if(context)card.append(el('p',context,pending.length?'mt-qualifier':'mt-scope'));
   }
   function trialPending(card,matches,c){
     const {common,alternatives}=G.trialConditions(matches,c);
@@ -269,6 +300,10 @@
     if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
     if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
     if(row.id==='guide-43')card.append(el('p','Trial-specific imaging eligibility needs separate assessment.','mt-qualifier'));
+    if(row.id.startsWith('guide-')&&G.quotedRows.has(row.row))visibleQuotation(card,row.id,'Original recommendation');
+    // Both M3/M4 statements come from a single table cell. Show the
+    // verbatim cell once, on the main card whether supportive or negative.
+    if(!nested&&['guide-35','guide-36'].includes(row.id))visibleQuotation(card,'guide-36','Original recommendation');
     return card;
   }
   function guidelineSource(m){
@@ -288,17 +323,9 @@
     }[(v.Guideline||v['Original source']).split(' ')[0]];
     if(organisation)d.append(el('p','Recommendation summarised from '+organisation+'.','mt-muted'));
     if(summary.detail)d.append(el('p',summary.detail));
-    if(row.id.startsWith('guide-')&&G.quotedRows.has(row.row)){
-      const q=p.quotation,block=el('blockquote',null,'mt-quote');
-      block.append(el('span','Original recommendation · '+q.location.replace('PICO ','Clinical question '),'mt-quote-label'));
-      const body=el('p',null,'mt-quote-text');
-      emphasise(body,q);block.append(body);
-      const definitions={EVT:'endovascular thrombectomy',BMT:'best medical treatment',MT:'mechanical thrombectomy',IVT:'intravenous thrombolysis',ACA:'anterior cerebral artery'};
-      const keys=Object.keys(definitions).filter(key=>q.text.split(/[^A-Za-z]+/).includes(key));
-      if(keys.length)block.append(el('small',keys.map(key=>key+' = '+definitions[key]).join(' · ')));
-      sourceLink(block,'Original wording',q.url);
-      d.append(block);
-    }
+    // Full source scope is still available, without taking up space in
+    // the condition list. The original quote now belongs to its statement.
+    d.append(el('p',summary.action+'. '+summary.scope,'mt-source-scope'));
     const checks=checkItems(m);
     if(checks)d.append(checks);
     for(const entry of p.additionalLinks||[])sourceLink(d,entry.label,entry.url);
@@ -365,7 +392,6 @@
   function renderTrials(comp,data,edges,c){
     if(!comp.trial.length&&!edges.length)return null;
     const s=section('Randomised trial evidence','mt-trials');
-    s.append(el('p','Overall trial results · Thrombectomy versus control in the studied populations.','mt-case-note'));
     const groups=by(sorted(comp.trial),'Trial paper'),contexts=by(sorted(edges),'Original source');
     const entries=[...new Set([...groups.keys(),...contexts.keys()])].map(trial=>({
       trial, matches:groups.get(trial)||[], contextRows:contexts.get(trial)||[],
@@ -408,6 +434,7 @@
       for(const outcome of outcomes)card.append(el('p',G.trialEstimate(outcome),'mt-estimate'));
       const safety=G.trialSafety(outcomes[0]);
       if(safety)card.append(el('p',safety,'mt-safety'));
+      if(G.trialQuotes[trial])visibleQuotation(card,...G.trialQuotes[trial]);
       const d=details('Trial criteria and full results');d.className='mt-review';
       sourceLink(d,'Original '+(trial==='DISTALS'?'conference abstract':'publication'),outcomes[0].links['Trial paper']);
       if(trial==='DAWN')d.append(el('p','For functional independence, the abstract reports a 95% credible interval of 24 to 44 percentage points. The results text gives 21 to 44.','mt-qualifier'));
@@ -460,7 +487,7 @@
   let revision=0;
   function loadData(){
     if(!dataPromise)dataPromise=Promise.all([
-      '/data/mt/evidence.json','/data/mt/passages.json?v=2'
+      '/data/mt/evidence.json','/data/mt/passages.json?v=3'
     ].map(url=>fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}))).then(([x,review])=>{
       const map=Object.fromEntries(x.sheets.map(s=>[s.id,s]));
       if(review.version!==1||!review.records)throw Error('Source passage review unavailable');
