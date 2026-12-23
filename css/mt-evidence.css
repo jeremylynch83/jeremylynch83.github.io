@@ -60,6 +60,11 @@
 #mt-tool [data-tone="support"] { --accent:#126546; --outline:#b9dfcf; --wash:#effaf4; }
 #mt-tool [data-tone="uncertain"] { --accent:#774702; --outline:#edd6a2; --wash:#fffaec; }
 #mt-tool [data-tone="against"] { --accent:#922e35; --outline:#edc5c6; --wash:#fff5f5; }
+/* A document may contain conflicting procedural recommendations. Its card
+   uses the aggregate tone; each statement retains its own direction. */
+#mt-tool [data-direction="support"] { --statement-ink:#126546; }
+#mt-tool [data-direction="uncertain"] { --statement-ink:#774702; }
+#mt-tool [data-direction="against"] { --statement-ink:#922e35; }
 .mt-condition { font-size:.95em; font-weight:600; }
 .mt-trial-note,.mt-estimate,.mt-safety { margin-top:.32rem; font-weight:400; font-size:.9rem; color:#253d48; }
 .mt-safety { font-size:.84rem; color:#425966; }
@@ -74,7 +79,7 @@
 .mt-citation { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.9rem; row-gap:.2rem; font-size:.875rem; line-height:1.45; }
 .mt-citation a { font-weight:650; text-decoration:underline; text-underline-offset:.15em; color:#006479; }
 .mt-strength { color:#425966; font-size:.82rem; }
-#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--accent,#774702); }
+#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--statement-ink,var(--accent,#774702)); }
 .mt-advice p { margin:.25rem 0; line-height:1.45; }
 .mt-scope,.mt-estimate { font-size:.97rem; }
 .mt-qualifier,.mt-diff,.mt-case-note { font-size:.875rem; }
@@ -90,12 +95,13 @@
 #mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#253d48; font-weight:700; }
 .mt-advice .mt-criteria-label { font-size:.92rem; font-weight:650; color:#253d48; margin:.45rem 0 .15rem; }
 .mt-advice .mt-pending,.mt-advice .mt-differences { margin:.35rem 0 .55rem; padding-left:1.25rem; font-size:.97rem; line-height:1.45; }
-.mt-advice .mt-pending { color:var(--accent,#774702); font-weight:600; }
+.mt-advice .mt-pending { color:var(--statement-ink,var(--accent,#774702)); font-weight:600; }
+.mt-advice .mt-pending[data-criteria="scope"] { color:#253d48; font-weight:400; }
 .mt-advice .mt-differences { color:#253d48; font-size:.88rem; }
 .mt-advice .mt-trial-routes li { margin:.25rem 0; }
 /* A single guideline card includes its conditional exceptions and procedural qualifications. */
 .mt-guideline-branch { margin:.8rem 0 0; padding:.65rem 0 0; border-top:1px solid rgba(83,100,108,.25); }
-.mt-guideline-branch h4 { margin:.3rem 0; font-size:1.04rem; line-height:1.4; color:var(--accent,#774702); }
+.mt-guideline-branch h4 { margin:.3rem 0; font-size:1.04rem; line-height:1.4; color:var(--statement-ink,var(--accent,#774702)); }
 .mt-guideline-branch .mt-citation { font-size:.82rem; gap:.2rem .75rem; }
 .mt-guideline-branch .mt-pending,.mt-guideline-branch .mt-scope { font-size:.9rem; }
 .mt-branch-label { color:#314953; font-weight:700; }

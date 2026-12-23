@@ -208,18 +208,27 @@
   function recommendation(card,m,c,summary,nested=false){
     const different=m.status==='different';
     const pending=G.remaining(m,c);
-    if(different)card.append(el('p','Different criteria · Requires '+G.differences(m,c).join(' AND '),'mt-diff'));
+    const affirmative=G.supportsProcedure(m.row.id);
+    if(different)card.append(el('p','Different criteria · '+(affirmative?'Requires ':'Source applies to ')+G.differences(m,c).join(' AND '),'mt-diff'));
     const h=el(nested?'h4':'h3');
-    const lead=pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
+    const lead=affirmative&&pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
     const action=lead||summary.action;
     h.append(el('strong',action));
-    if(pending.length){
+    if(affirmative&&pending.length){
+      // Reserve treatment conditions for an explicit recommendation to treat.
       // Every listed condition is still outstanding; OR alternatives stay grouped.
       h.append(el('span',/\bif\b/.test(action)?' · also requires:':' if:','mt-condition'));
     }
     card.append(h);
-    if(pending.length)card.append(conditionList(pending));
+    if(affirmative&&pending.length)card.append(conditionList(pending));
     card.append(el('p',(lead&&G.population[m.row.row]||'')+summary.scope,'mt-scope'));
+    if(!affirmative&&pending.length){
+      // A negative recommendation's population is its scope, not a route to MT.
+      card.append(el('p','Scope to confirm:','mt-criteria-label'));
+      const scope=conditionList(pending);
+      scope.dataset.criteria='scope';
+      card.append(scope);
+    }
   }
   function trialPending(card,matches,c){
     const {common,alternatives}=G.trialConditions(matches,c);
@@ -241,6 +250,7 @@
     const card=el(nested?'div':'article',null,nested?'mt-guideline-branch':'mt-advice');
     card.dataset.row=row.id;
     card.dataset.tone=G.directions[row.id];
+    card.dataset.direction=G.directions[row.id];
     if(m.status==='different')card.dataset.relevance='different';
     else if(m.contextual)card.dataset.relevance='context';
     const header=el('div',null,'mt-citation');
@@ -301,9 +311,10 @@
     sourceRecord(d,row);return d;
   }
   function guidelineCard(group,c){
-    const {key,lead,others,qualificationOnly}=group;
+    const {key,lead,others,tone,qualificationOnly}=group;
     const card=guidelineStatement(lead,c);
     card.dataset.guideline=key;
+    card.dataset.tone=tone;
     if(qualificationOnly)card.prepend(el('p','Qualification only · Not a stand-alone indication for thrombectomy','mt-qualifier'));
     const d=details('Criteria and source details');d.className='mt-review';
     d.append(guidelineSource(lead));

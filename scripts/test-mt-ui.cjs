@@ -39,7 +39,7 @@ const visibleBranch=(tree,id)=>{const card=owner(tree,id);return card&&(card.dat
 const front=tree=>cards(tree).filter(x=>!x.dataset.relevance).map(x=>x.dataset.row);
 const trialCards=tree=>find(tree,'mt-trials')?.children.filter(x=>x.className==='mt-advice')||[];
 const rank=tone=>tone==='support'?0:tone==='against'?2:1;
-const sameGroup=(tree,id)=>front(tree).filter(x=>rank(guidance.directions[x])===rank(guidance.directions[id]));
+const sameGroup=(tree,id)=>front(tree).filter(x=>rank(owner(tree,x).dataset.tone)===rank(owner(tree,id).dataset.tone));
 const pending=card=>card.children.filter(x=>x.className==='mt-pending').flatMap(x=>x.children.map(li=>li.textContent));
 const pathways=card=>card.children.find(x=>x.className==='mt-pending mt-trial-routes')?.children.map(x=>x.textContent)||[];
 const source=id=>review.records[id].url;
@@ -92,7 +92,8 @@ test('M3 routine use, selected cases and discordant general guidance appear toge
  const r=await render({...base,site:'m3'});
  assert.deepEqual(front(r),['guide-35','guide-23']);
  assert.deepEqual(cards(r).map(x=>x.dataset.guideline),['SVIN 2026','AHA/ASA 2026']);
- assert.deepEqual(cards(r).map(x=>x.dataset.tone),['against','against']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.tone),['uncertain','against']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.direction),['against','against']);
  assert.match(heading(cards(r)[0]),/Routine thrombectomy is not recommended/);
  assert.match(visible(cards(r)[0]),/Selected exception.*Class 2b.*severe deficit.*favourable imaging.*poor response to intravenous thrombolysis/i);
  assert.equal(owner(r,'guide-35'),owner(r,'guide-36'));
@@ -101,6 +102,7 @@ test('M3 routine use, selected cases and discordant general guidance appear toge
  assert.equal(cards(r)[0].children.filter(x=>x.className==='mt-review').length,1);
  const excluded=await render({...base,site:'m3',response:'improved'});
  assert.equal(owner(excluded,'guide-36').dataset.row,'guide-35');
+ assert.equal(owner(excluded,'guide-36').dataset.tone,'against');
  assert.ok(!visibleBranch(excluded,'guide-36'));
  const selected=await render({...base,site:'m3',severe:'yes',favourable:'yes',response:'poor'});
  assert.equal(owner(selected,'guide-35').dataset.row,'guide-36');
@@ -180,12 +182,15 @@ test('missing basilar NIHSS shows distinct conditional directions, each from its
  assert.equal(owner(r,'guide-24').dataset.row,'guide-24');
  assert.ok(visibleBranch(r,'guide-25'));
  assert.ok(cards(r).indexOf(owner(r,'guide-24'))<cards(r).indexOf(owner(r,'guide-47')));
- assert.deepEqual(['guide-24','guide-25','guide-47'].map(id=>byRow(r,id).dataset.tone),['support','uncertain','against']);
+ assert.deepEqual(['guide-24','guide-25','guide-47'].map(id=>byRow(r,id).dataset.direction),['support','uncertain','against']);
  assert.equal(heading(byRow(r,'guide-24')),'Thrombectomy is recommended if:');
  assert.deepEqual(pending(byRow(r,'guide-24')),['NIHSS ≥10']);
- assert.match(heading(byRow(r,'guide-25')),/uncertain if:$/);
+ assert.match(heading(byRow(r,'guide-25')),/uncertain$/);
+ assert.equal(byRow(r,'guide-25').children.find(x=>x.className==='mt-pending').dataset.criteria,'scope');
  assert.deepEqual(pending(byRow(r,'guide-25')),['NIHSS 6–9']);
- assert.match(heading(byRow(r,'guide-47')),/medical treatment alone.*if:$/);
+ assert.match(heading(byRow(r,'guide-47')),/medical treatment alone.*over adding thrombectomy$/);
+ assert.equal(byRow(r,'guide-47').children.find(x=>x.className==='mt-pending').dataset.criteria,'scope');
+ assert.equal(owner(r,'guide-47').dataset.tone,'uncertain');
  assert.deepEqual(pending(byRow(r,'guide-47')),['presentation ≤24 hours from last known well or symptom onset','NIHSS ≤9']);
  assert.equal(byRow(r,'guide-47').querySelector('a').href,source('guide-47'));
  const complete=await render({...state,nihss:10});
@@ -221,6 +226,14 @@ test('all guideline cards have a direction, no missing or raw conditions across 
   for(const x of find(r,'mt-guidelines').walk().filter(x=>x.dataset.row)){
    seen.add(x.dataset.row);
    assert.ok(['support','uncertain','against'].includes(x.dataset.tone),x.dataset.row);
+   assert.equal(x.dataset.direction,guidance.directions[x.dataset.row]);
+   if(pending(x).length){
+    if(guidance.supportsProcedure(x.dataset.row))assert.match(heading(x),/ if:$|also requires:$/);
+    else{
+     assert.equal(heading(x),guidance.descriptions[x.dataset.row].action);
+     assert.equal(x.children.find(y=>y.className==='mt-pending').dataset.criteria,'scope');
+    }
+   }
    assert.doesNotMatch(heading(x),/undefined|null|\b(?:lkw|LKW|IVT|ctp|mrp|pmiFavourable)\b/);
   }
  }
@@ -437,6 +450,7 @@ test('distal procedure exceptions never replace routine recommendations until th
   const unknown=await render({site}),selected=await render({...base,site,...criteria});
   assert.equal(owner(unknown,general),owner(unknown,exception));
   assert.equal(owner(unknown,general).dataset.row,general);
+  assert.equal(owner(unknown,general).dataset.tone,'uncertain');
   assert.equal(owner(selected,exception).dataset.row,exception);
   assert.equal(owner(selected,exception).dataset.tone,'uncertain');
   assert.ok(visibleBranch(selected,general));
@@ -470,4 +484,59 @@ test('a summary-table statement with more definite applicability is not hidden a
  assert.equal(owner(r,'guide-31'),owner(r,'guide-34'));
  assert.ok(visibleBranch(r,'guide-34'));
  assert.match(visible(owner(r,'guide-34')),/Routine thrombectomy is not recommended for non-dominant or low-severity M2 occlusions/);
+});
+
+test('negative recommendations keep their scope separate from treatment conditions',async()=>{
+ const r=await render({site:'m3'});
+ for(const id of ['guide-23','guide-26']){
+  const m=byRow(r,id);
+  assert.equal(heading(m),guidance.descriptions[id].action);
+  assert.equal(m.dataset.direction,'against');
+  assert.ok(m.children.some(x=>x.className==='mt-criteria-label'&&x.textContent==='Scope to confirm:'));
+  assert.equal(m.children.find(x=>x.className==='mt-pending').dataset.criteria,'scope');
+ }
+ assert.equal(owner(r,'guide-23').dataset.tone,'against');
+ assert.equal(heading(byRow(r,'guide-36')),'Thrombectomy may be considered in selected M3 or M4 occlusions if:');
+ assert.deepEqual(pending(byRow(r,'guide-36')),['severe deficit','favourable imaging','poor response to intravenous thrombolysis']);
+ const excluded=await render({...base,site:'m3',hours:8,device:'stent-retriever'});
+ assert.equal(byRow(excluded,'guide-23').dataset.relevance,'different');
+ assert.equal(heading(byRow(excluded,'guide-23')),guidance.descriptions['guide-23'].action);
+ assert.equal(owner(excluded,'guide-23').dataset.tone,'against');
+ assert.equal(owner(excluded,'guide-23').dataset.relevance,'different');
+});
+
+test('mixed guideline tone depends on still-possible procedure options, including alternative pathways',async()=>{
+ for(const [site,general,exception,rejected] of [
+  ['m3','guide-35','guide-36',[{severe:'no'},{favourable:'no'},{response:'improved'}]],
+  ['m4','guide-35','guide-36',[{severe:'no'}]],
+  ['a2','guide-37','guide-38',[{disabling:'no'},{largeTerritory:'no'},{favourable:'no'},{function:'no'}]],
+  ['a3','guide-37','guide-38',[{favourable:'no'}]],
+  ['p2','guide-39','guide-40',[{severe:'no',ivt:'eligible'},{disabling:'no',ivt:'eligible'}]],
+  ['p3','guide-39','guide-40',[{severe:'no',ivt:'eligible'}]]
+ ]){
+  const initial=await render({...base,site});
+  assert.equal(owner(initial,general).dataset.tone,'uncertain');
+  for(const criteria of rejected){
+   const r=await render({...base,site,...criteria});
+   assert.equal(byRow(r,exception).dataset.relevance,'different',JSON.stringify({site,criteria}));
+   assert.equal(owner(r,general).dataset.tone,'against',JSON.stringify({site,criteria}));
+   assert.equal(visibleBranch(r,exception),false);
+  }
+ }
+ const alternative=await render({...base,site:'p2',severe:'no'});
+ assert.equal(owner(alternative,'guide-39').dataset.tone,'uncertain');
+ assert.deepEqual(pending(byRow(alternative,'guide-40')),['ineligible for intravenous thrombolysis']);
+ // Unknown M2 anatomy can permit both a favourable and a negative AHA
+ // pathway. The document is yellow even with a favourable lead statement.
+ const m2=await render({...base,site:'m2'});
+ assert.equal(owner(m2,'guide-22'),owner(m2,'guide-23'));
+ assert.equal(owner(m2,'guide-22').dataset.tone,'uncertain');
+ assert.equal(byRow(m2,'guide-22').dataset.direction,'support');
+ assert.equal(byRow(m2,'guide-23').dataset.direction,'against');
+ const proximal=await render({...base,site:'m2',m2position:'proximal',dominance:'dominant'});
+ assert.equal(owner(proximal,'guide-22').dataset.tone,'support');
+ for(const device of ['', 'stent-retriever']){
+  const distal=await render({...base,site:'m3',device});
+  assert.equal(owner(distal,'guide-23').dataset.tone,'against');
+ }
 });

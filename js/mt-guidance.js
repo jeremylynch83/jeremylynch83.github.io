@@ -268,11 +268,19 @@
           tableRestatement[id]?'Summary table qualification':'Alternative clinical criteria';
         others.push({match:m,label,collapsed:m.status==='different'||repeat(m)});
       }
-      groups.push({key,lead,others,qualificationOnly:!sourcePrimary.length,different:lead.status==='different'});
+      // A negative routine recommendation with a potentially applicable
+      // positive pathway is mixed guidance, even when that pathway is weak or
+      // some of its selection criteria are unknown. Qualifications alone do
+      // not establish a procedural indication. Keep the individual grades
+      // and directions intact and do not infer benefit from missing inputs.
+      const mixed=primary.some(m=>directions[m.row.id]==='against')&&
+        primary.some(m=>supportsProcedure(m.row.id));
+      const tone=mixed?'uncertain':directions[lead.row.id];
+      groups.push({key,lead,others,tone,qualificationOnly:!sourcePrimary.length,different:lead.status==='different'});
     }
     const rank=tone=>tone==='support'?0:tone==='against'?2:1;
     return groups.sort((a,b)=>Number(a.different)-Number(b.different)||
-      rank(directions[a.lead.row.id])-rank(directions[b.lead.row.id]));
+      rank(a.tone)-rank(b.tone));
   }
 
   // Expand shorthand in display fields only. Source text, names and URLs are immutable.
@@ -315,6 +323,12 @@
   direction('against',[23,26,31,34,35,37,39,47,49]);
   // Contextual, weak and inconclusive statements share the yellow palette.
   direction('uncertain',[7,8,9,10,11,12,15,21,25,27,28,30,33,36,38,40,44,45,46,48,50,52,53,54,55,56,57,58,59,60,61,62,63,'edge-29','edge-58','edge-60']);
+
+  // Distinguish explicit treatment options from evidence gaps, research
+  // recommendations and risk/device qualifications that cannot justify MT.
+  const weakSupport=new Set([7,8,9,10,11,15,21,30,33,36,38,40,45,46,52,54,62].map(n=>'guide-'+n).concat('edge-60'));
+  const supportsProcedure=id=>!qualificationRows.has(id)&&
+    (directions[id]==='support'||weakSupport.has(id));
 
   // Derive the remaining conditions from the very same comparison tree as the
   // detailed checks. Drop rejected alternatives and whole satisfied branches.
@@ -452,10 +466,8 @@
     20:'Thrombectomy is reasonable',21:'Thrombectomy may be reasonable',
     22:'Thrombectomy is reasonable despite uncertain benefit',
     24:'Thrombectomy is recommended',29:'Thrombectomy is reasonable',30:'Thrombectomy may be considered',
-    31:'Routine thrombectomy is not recommended',34:'Routine thrombectomy is not recommended',
-    37:'Routine thrombectomy is not recommended',39:'Routine thrombectomy is not recommended',
     41:'Thrombectomy is recommended',42:'Thrombectomy is recommended',
-    44:'The benefit of thrombectomy is uncertain',51:'Offer thrombectomy'
+    51:'Offer thrombectomy'
   };
   // Retain the source population when a shortened lead omits a qualifier.
   const population={
@@ -466,9 +478,8 @@
     18:'ASPECTS 3–5. ',19:'ASPECTS 0–2. ',24:'Within 24 hours of symptom onset. ',
     29:'Disabling proximal or dominant M2 occlusion. ',
     30:'Distal, codominant or non-dominant M2 occlusion. ',
-    34:'Non-dominant or low-severity M2 occlusion. ',
     41:'ASPECTS 0–5 on non-contrast CT or MRI. ',
-    42:'ASPECTS 3–5 on non-contrast CT or MRI. ',44:'ASPECTS 0–2. '
+    42:'ASPECTS 3–5 on non-contrast CT or MRI. '
   };
   // Publication years and conclusions refer to the randomised comparison.
   // Preserve co-primary outcomes, endpoint changes and separate safety findings.
@@ -525,5 +536,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,triage,documentKey,documentGroups,plain,measure,known,directions,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
 });

@@ -47,6 +47,18 @@ const route='/prediction/mechanical-thrombectomy/';
    assert.equal(await page.locator('#mt-guidelines > .mt-advice').count(),2);
    assert.ok(await page.locator('#mt-guidelines > .mt-advice[data-row="guide-35"] .mt-guideline-branch[data-row="guide-36"]').isVisible());
    assert.ok(await device.isVisible());
+   const svin=page.locator('#mt-guidelines > .mt-advice[data-row="guide-35"]');
+   const aha=page.locator('#mt-guidelines > .mt-advice[data-row="guide-23"]');
+   assert.equal(await svin.getAttribute('data-tone'),'uncertain');
+   assert.equal(await svin.getAttribute('data-direction'),'against');
+   assert.equal(await aha.getAttribute('data-tone'),'against');
+   assert.doesNotMatch(await aha.locator(':scope > h3').innerText(),/ if:$/);
+   assert.doesNotMatch(await device.locator('h4').innerText(),/ if:$/);
+   assert.match(await device.innerText(),/Scope to confirm:/);
+   assert.match(await svin.locator('.mt-guideline-branch[data-row="guide-36"] h4').innerText(),/ if:$/);
+   assert.equal(await svin.evaluate(el=>getComputedStyle(el).borderLeftColor),'rgb(119, 71, 2)');
+   assert.equal(await svin.locator(':scope > h3').evaluate(el=>getComputedStyle(el).color),'rgb(146, 46, 53)');
+
    assert.equal(await device.getAttribute('data-tone'),'against');
    assert.equal(await trial.getAttribute('data-tone'),'support');
    assert.equal(await page.locator('#mt-guidelines > .mt-advice[data-row="guide-23"]').evaluate(el=>getComputedStyle(el).borderLeftWidth),await trial.evaluate(el=>getComputedStyle(el).borderLeftWidth));
