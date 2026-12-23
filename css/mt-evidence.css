@@ -54,9 +54,34 @@
 .mt-grade { display:block; width:fit-content; max-width:100%; margin:.25rem 0 .4rem; line-height:1.4; }
 .mt-full-criteria dd strong { font-weight:600; }
 .mt-full-criteria > div:has(dt):last-child { grid-column:1/-1; }
-.mt-footnote { margin-top:1rem; font-size:.79rem; }
 .mt-result-link { margin:.4rem 0 0; }
 
 .mt-quote { margin:.75rem 0 .45rem; }
 .mt-quote-text { margin:0; font-weight:400; line-height:1.55; }
 .mt-quote-text strong { font-weight:700; }
+
+/* The recommendation, population and source stay together at narrow widths. */
+#mt-guidelines > h2 { scroll-margin-top:.75rem; margin-bottom:.85rem; }
+.mt-advice { padding:1rem 0; border-top:1px solid #cfdee2; overflow-wrap:anywhere; }
+#mt-guidelines > .mt-advice:first-of-type { border:1px solid #bbd9dc; border-left:4px solid #08788b; border-radius:.35rem; background:#f4fafb; padding:1rem 1.1rem; }
+.mt-citation { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.9rem; row-gap:.2rem; font-size:.875rem; line-height:1.45; }
+.mt-citation a { font-weight:650; text-decoration:underline; text-underline-offset:.15em; color:#006479; }
+.mt-strength { color:#425966; font-size:.82rem; }
+#mt-guidelines .mt-advice h3 { margin:.35rem 0; font-size:1.18rem; line-height:1.32; color:#102f3b; }
+#mt-guidelines > .mt-advice:first-of-type h3 { font-size:1.32rem; }
+.mt-advice p { margin:.25rem 0; line-height:1.45; }
+.mt-scope { font-size:.97rem; }
+.mt-missing,.mt-qualifier,.mt-diff,.mt-case-note { font-size:.875rem; }
+.mt-missing,.mt-diff { color:#784510; font-weight:600; }
+.mt-qualifier,.mt-case-note { color:#405962; }
+.mt-review { margin-top:.5rem; font-size:.855rem; }
+.mt-review > summary { width:fit-content; }
+.mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
+#mt-guidelines > .mt-case-group .mt-advice:last-child { padding-bottom:.15rem; }
+.mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
+@media(max-width:540px){
+  #mt-guidelines > .mt-advice:first-of-type { padding:.8rem; }
+  .mt-citation { flex-direction:column; }
+  #mt-guidelines > .mt-advice:first-of-type h3 { font-size:1.18rem; }
+  #mt-guidelines .mt-advice h3 { font-size:1.07rem; }
+}

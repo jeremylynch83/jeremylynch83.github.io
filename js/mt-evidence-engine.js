@@ -43,7 +43,7 @@
   const pres=['presentation'], punct=['puncture'], random=['randomisation'], treat=['treatment'], current=['assessment'], unspecified=[];
   const adult=n('age',18,null), low=n('nihss',0,5), nh6=n('nihss',6,null), mr01=n('mrs',0,1),
         a6=n('aspects',6,10), dis=is('disabling','yes'), severe=is('severe','yes'),
-        fav=is('favourable','yes'), salvage=is('salvage','yes'), noMass=is('mass','no'),
+        fav=is('favourable','yes'), limitedCore=is('limited','yes'), salvage=is('salvage','yes'), noMass=is('mass','no'),
         pre6=time(0,6,on,pres), late=time(6,24,lkw,pres), ba24=time(0,24,on,treat),
         small= n('aspects',0,2), big=n('aspects',3,5), pc6=n('pc',6,10), pc7=n('pc',7,10),
         ncct=is('imaging','ncct','ctp'), tissue=is('imaging','ncct','ctp','mri','mrp'),
@@ -73,8 +73,8 @@
   g(11,POST,[adult,time(0,12,on,current),n('nihss',10,null),fav,is('pmiFavourable','yes')]);
   g(12,POST,[any(time(12,24,on,current),n('age',80,null,{minOpen:true}))]);
   g(13,ANTERIOR,[time(0,6,on,treat),nh6,n('mrs',0,2),is('clinicalStatus','yes'),forSite('m2',manual('Confirm proximal anterior occlusion definition'))]);
-  g(14,ANTERIOR,[time(6,24,lkw,treat),nh6,n('mrs',0,2),salvage, is('limited','yes'),is('clinicalStatus','yes'),forSite('m2',manual('Confirm proximal anterior occlusion definition'))]);
-  g(15,['ba',...PCA],[time(0,24,lkw,treat),nh6,n('mrs',0,2),salvage,is('clinicalStatus','yes'),manual('Confirm the proximal posterior occlusion definition')]);
+  g(14,ANTERIOR,[time(6,24,lkw,treat),nh6,n('mrs',0,2),salvage,limitedCore,is('clinicalStatus','yes'),forSite('m2',manual('Confirm proximal anterior occlusion definition'))]);
+  g(15,['ba',...PCA],[time(0,24,lkw,treat),nh6,n('mrs',0,2),salvage,limitedCore,is('clinicalStatus','yes'),manual('Confirm the proximal posterior occlusion definition')]);
   g(16,LVO,[adult,pre6,nh6,mr01,n('aspects',3,10)]);
   g(17,LVO,[adult,time(6,24,on,pres),nh6,mr01,a6]);
   g(18,LVO,[n('age',18,80,{maxOpen:true}),time(6,24,on,pres),nh6,mr01,big,noMass]);
@@ -177,7 +177,7 @@
   e(53,ALL,[],'recanalised');e(54,ALL,[],'deteriorated');
   e(55,ALL,[],'reocclusion');e(56,ALL,[],'repeat');
   e(57,ALL,[],'older');e(58,ALL,[],'child');
-  e(59,ALL,[n('age',6,17)],'child');e(60,ALL,[n('age',0,6)],'child');
+  e(59,ALL,[n('age',6,18,{maxOpen:true})],'child');e(60,ALL,[n('age',0,6)],'child');
   e(61,ALL,[],'thrombocytopenia');e(62,ALL,[],'connective');e(63,ALL,[],'surgery');
   e(64,ALL,[],'endocarditis');e(65,ALL,[],'pregnancy');
   e(66,MEVO);e(67,MEVO,[low]);
@@ -216,19 +216,21 @@
     }
     if (r.type==='time') {
       const label='Time '+rangeText(r)+' h ('+r.starts.join('/')+' → '+(r.ends.length?r.ends.join('/'):'source endpoint not indexed')+')';
-      if (!has(c.hours)||!r.starts.includes(c.startClock)||!r.ends.includes(c.endClock)) return state('check',label+'; clock or endpoint not established');
-      return state(rangeOK(c.hours,r)?'consistent':'different',label);
+      const outside=has(c.hours)&&!rangeOK(c.hours,r);
+      const comparable=has(c.hours)&&r.starts.includes(c.startClock)&&r.ends.includes(c.endClock);
+      return {...state(comparable?(outside?'different':'consistent'):'check',label+(comparable?'':' · time or reference points need confirmation')),
+        time:true,outside,field:'hours',starts:r.starts,ends:r.ends};
     }
     if (r.type==='range') {
       const label=(labels[r.field]||r.field)+' '+rangeText(r);
-      if (!has(c[r.field])||!Number.isFinite(c[r.field])) return state('check',label+'; not entered');
-      return state(rangeOK(c[r.field],r)?'consistent':'different',label);
+      if (!has(c[r.field])||!Number.isFinite(c[r.field])) return {...state('check',label+' · not entered'),field:r.field};
+      return {...state(rangeOK(c[r.field],r)?'consistent':'different',label),field:r.field};
     }
     if (r.type==='set') {
       const label=(labels[r.field]||r.field)+': '+r.values.join(' / ');
-      if (!has(c[r.field])) return state('check',label+'; not entered');
-      if(r.field==='dominance'&&c[r.field]==='exact50'&&!r.values.includes('exact50'))return state('check',label+'; source definition at 50% needs review');
-      return state(r.values.includes(c[r.field])?'consistent':'different',label);
+      if (!has(c[r.field])) return {...state('check',label+' · not entered'),field:r.field};
+      if(r.field==='dominance'&&c[r.field]==='exact50'&&!r.values.includes('exact50'))return {...state('check',label+' · source definition at 50% needs review'),field:r.field};
+      return {...state(r.values.includes(c[r.field])?'consistent':'different',label),field:r.field};
     }
     throw Error('Unsupported condition: '+r.type);
   }
@@ -246,6 +248,8 @@
     if(!r) throw Error('Missing mapping '+kind+'-'+row);
     const related=(r.sites.includes(c.site)||((kind==='edge'||kind==='extra')&&r.trigger&&flagged(r.trigger,c))) && flagged(r.trigger,c);
     const checks=r.checks.map(x=>check(x,c));
+    // Age in years cannot reliably establish the lower limit in days for infants.
+    if(kind==='edge'&&row===60&&has(c.age)&&c.age<1)checks.push(state('check','Age of at least 28 days'));
     const structured=checks.filter(x=>!x.manual&&!x.notApplicable);
     const status=structured.length?statusOf(structured,'all'):'context';
     return {related,status,checks,context:r.sites};

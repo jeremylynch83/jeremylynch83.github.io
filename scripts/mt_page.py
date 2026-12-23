@@ -10,13 +10,13 @@ TRISTATES = [
     ("mass","Significant mass effect"),("salvage","Potentially salvageable tissue"),
     ("limited","Limited established infarct core (source-specific assessment)"),
     ("favourable","Favourable tissue imaging (clinical assessment)"),("largeTerritory","Large threatened territory"),
-    ("brainstem","Very extensive bilateral and/or brainstem injury"),("flair","No corresponding FLAIR hyperintensity"),
-    ("collaterals","CTA collaterals present"),("pmiFavourable","Favourable PMI (clinical assessment)"),
+    ("brainstem","Very extensive bilateral and/or brainstem injury"),("flair","No corresponding hyperintensity on fluid-attenuated inversion recovery MRI"),
+    ("collaterals","CT angiography collaterals present"),("pmiFavourable","Favourable Pons-Midbrain Index (clinical assessment)"),
     ("aphasiaVision","Aphasia and/or hemianopia"),("isolated","Isolated culprit occlusion"),
     ("function","Good / independent baseline function"),("accessibility","Accessible target"),
     ("clinicalStatus","Overall clinical status and infarct extent assessed"),
-    ("strokeCentre","Direct admission to MT centre"),("canadaTissue","Canadian guideline tissue criteria satisfied"),
-    ("mismatchDistal","DISTAL protocol-specific late mismatch satisfied"),("ivtDistals","DISTALS protocol-specific IVT ineligibility satisfied"),
+    ("strokeCentre","Direct admission to a thrombectomy centre"),("canadaTissue","Canadian guideline tissue criteria satisfied"),
+    ("mismatchDistal","DISTAL protocol-specific late mismatch satisfied"),("ivtDistals","Ineligible for intravenous thrombolysis under the DISTALS protocol"),
 ]
 
 def field_html(key,label):
@@ -65,11 +65,11 @@ def build_mt(page):
     <p class="small"><a href="/prediction/">Prediction tools</a> / Acute ischaemic stroke</p>
     <h1>{TITLE}</h1>
     {form}
-    <p class="mt-muted mt-footnote">Evidence reference, not clinically validated. Check the full original recommendations.</p>
     </div>"""
-    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=3">
-  <script defer src="/js/mt-evidence-engine.js?v=2"></script>
-  <script defer src="/js/mt-evidence-ui.js?v=3"></script>'''
+    extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=4">
+  <script defer src="/js/mt-evidence-engine.js?v=3"></script>
+  <script defer src="/js/mt-guidance.js?v=1"></script>
+  <script defer src="/js/mt-evidence-ui.js?v=4"></script>'''
     return PATH,page(PATH,TITLE,DESC,content,extra_head=extra_head)
 
 
@@ -91,4 +91,4 @@ def build_mt_archive(page):
     <p>Evidence snapshot: 21 December 2026. Quotation marks identify the indexed original source excerpts; the other fields are extracted criteria and data.</p>
     <p><a href="/data/mt/evidence.json">Machine-readable evidence snapshot (JSON)</a> · <a href="/data/mt/passages.json">Reviewed quotation and source links (JSON)</a></p>
     {''.join(records)}</div>"""
-    return archive,page(archive,"Mechanical thrombectomy source records","Original source references and indexed evidence.",content,extra_head='<meta name="robots" content="noindex"><link rel="stylesheet" href="/css/mt-evidence.css?v=3">')
+    return archive,page(archive,"Mechanical thrombectomy source records","Original source references and indexed evidence.",content,extra_head='<meta name="robots" content="noindex"><link rel="stylesheet" href="/css/mt-evidence.css?v=4">')

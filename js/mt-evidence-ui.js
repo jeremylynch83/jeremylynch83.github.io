@@ -7,10 +7,11 @@
   const results=document.getElementById('mt-case-results');
   const errors=document.getElementById('mt-errors');
   const controls=[...form.querySelectorAll('input[name],select[name]')];
+  const G=window.MTGuidance,plain=G.plain;
   const statusLabel={
-    consistent:'Entered criteria align; check full source',
-    check:'Further criteria to check',
-    different:'Entered criteria differ',
+    consistent:'Compared fields match',
+    check:'Incomplete comparison',
+    different:'Compared fields differ',
     context:'Context only'
   };
   const order={consistent:0,context:1,check:2,different:3};
@@ -56,11 +57,11 @@
   }
   const ARCHIVE='/prediction/mechanical-thrombectomy/sources/';
   const classText={
-    '1':'Strong recommendation (Class 1)',
-    '2a':'Reasonable to consider (Class 2a)',
-    '2b':'Weak recommendation; benefit less certain (Class 2b)',
-    '3 No benefit':'No benefit (Class 3; not recommended)',
-    '3':'Not recommended in the stated setting (Class 3)'
+    '1':'Class 1 · Strong recommendation',
+    '2a':'Class 2a · Moderate recommendation',
+    '2b':'Class 2b · Weak recommendation',
+    '3 No benefit':'Class 3 · No benefit',
+    '3':'Class 3 · Not recommended'
   };
   const evidenceText={
     'A':'High-quality evidence (A)',
@@ -96,7 +97,7 @@
       'Subgroup • weak / very low':'Subgroup context; weak recommendation, very low certainty evidence',
       'Observational • Class III':'Observational study (Class III study evidence, not a recommendation grade)'
     };
-    if(special[grade])return special[grade];
+    if(special[grade])return special[grade].replaceAll('; ',' · ');
     if(grade.startsWith('CEA only • '))return 'Carotid endarterectomy only: '+gradeText(grade.slice('CEA only • '.length))+'; not an MT recommendation';
     if(grade.includes(' and ')&&grade.split(' and ').every(x=>/^(?:II[ab]|III|[123][ab]?) \/ /.test(x)))return grade.split(' and ').map(gradeText).join('; ');
     const match=grade.match(/^(1|2a|2b|3 No benefit|3|IIa|IIb|III)(?: \/ (A|B-R|B-NR|C-LD|C-EO))?$/);
@@ -104,7 +105,7 @@
       const normal={IIa:'2a',IIb:'2b',III:'3'}[match[1]]||match[1];
       return classText[normal]+(match[2]?' · '+evidenceText[match[2]]:'');
     }
-    return grade;
+    return plain(grade);
   }
   function appendGrade(parent,raw){
     const readable=gradeText(raw);
@@ -144,49 +145,46 @@
   function passage(parent,row,label='Read full original passage'){
     const p=passages[row.id];
     if(!p)throw Error('Missing original source passage: '+row.id);
-    if(p.quotation){
-      const q=el('blockquote',null,'mt-quote');
-      q.append(el('span','Direct quotation · '+p.quotation.location,'mt-quote-label'));
-      const body=el('p',null,'mt-quote-text');
-      emphasise(body,p.quotation);q.append(body);
-      sourceLink(q,'Quotation source',p.quotation.url);
-      parent.append(q);
-    }
-    sourceLink(parent,label,p.url,p.location);
+    sourceLink(parent,label,p.url,plain(p.location));
     for(const extra of p.additionalLinks||[])sourceLink(parent,extra.label,extra.url);
   }
-  const fieldLabels={'Hours':'Time window (hours)','Clock':'Time measured from and to','NIHSS or deficit':'NIHSS / deficit','Pre-mRS':'Prestroke mRS','Age (y)':'Age (years)','Other criteria and scope':'Other criteria and qualifications','Indexed criteria and context':'Criteria and context'};
+  const fieldLabels={'N':'Participants','EVT / control':'Thrombectomy / control','95% CI or CrI':'95% confidence or credible interval','P or Pr':'P value or posterior probability','sICH':'Symptomatic intracranial haemorrhage','Target N':'Target enrolment','Hours':'Time window (hours)','Clock':'Time measured from and to','NIHSS or deficit':'NIHSS / deficit','Pre-mRS':'Prestroke mRS','Age (y)':'Age (years)','Other criteria and scope':'Other criteria and qualifications','Indexed criteria and context':'Criteria and context'};
   function fields(row,keys){
     const dl=el('dl',null,'mt-full-criteria');
     for(const key of keys){
       const v=row.values[key];
       if(v===undefined||v===null||v==='·'||v==='')continue;
       const item=el('div'),dd=el('dd');
-      item.append(el('dt',fieldLabels[key]||key),dd);
-      const value=row.links[key]?link(String(v),row.links[key]):el('strong',String(v));
+      item.append(el('dt',fieldLabels[key]||plain(key)),dd);
+      const label=key==='Measure'?G.measure(v):plain(v);
+      const value=row.links[key]?link(label,row.links[key]):el('strong',label);
       dd.append(value);dl.append(item);
     }
     return dl;
   }
   function record(row,keys,title){
     const card=el('article',null,'mt-record');
-    if(title)card.append(el('h3',title));
+    if(title)card.append(el('h3',plain(title)));
     card.append(fields(row,keys));
     sourceRecord(card,row);
     return card;
   }
-  function conditionList(match){
+  function checkItems(match){
     if(!match.checks.length)return null;
-    const d=el('details',null,'mt-criteria');d.append(el('summary','Compare entered criteria'));
     const u=el('ul');
     for(const c of match.checks){
       if(c.notApplicable)continue;
-      u.append(el('li',checkLabels[c.status]+': '+c.label));
+      u.append(el('li',checkLabels[c.status]+' · '+plain(c.label)));
     }
     if(!u.children.length)return null;
-    d.append(u);return d;
+    return u;
   }
-  function appendChecks(parent,m){const checks=conditionList(m);if(checks)parent.append(checks);}
+  function appendChecks(parent,m){
+    const checks=checkItems(m);
+    if(!checks)return;
+    const d=el('details',null,'mt-criteria');
+    d.append(el('summary','Compare entered criteria'),checks);parent.append(d);
+  }
   function displayStatus(m) {
     const x=el('span',statusLabel[m.status],'mt-status');x.dataset.status=m.status;return x;
   }
@@ -199,34 +197,127 @@
     for(const row of rows){const k=row.row.values[key];if(!m.has(k))m.set(k,[]);m.get(k).push(row);}
     return m;
   }
-  const guideKeys=['Hours','Clock','NIHSS or deficit','Pre-mRS','Age (y)','ASPECTS','Other criteria and scope'];
   const trialKeys=['Anatomy','Hours','Clock','NIHSS or deficit','Pre-mRS','Age (y)','ASPECTS','Imaging and scope','Selection source'];
-  function guidelineEdge(m){
-    const row=m.row,v=row.values;
-    const card=el('article',null,'mt-record');
-    card.append(el('h3',v.Topic+' · '+v['Anatomy or setting']));
-    appendGrade(card,v['Grade or design']);
-    card.append(el('span','Guideline context','mt-status'),fields(row,['Indexed criteria and context']));
-    passage(card,row,'Read full guideline passage');
-    appendChecks(card,m);sourceRecord(card,row);return card;
+  function sourceTitle(row){
+    const v=row.values;
+    const source=v.Guideline||v['Original source'];
+    const location=passages[row.id].location
+      .replace(/^PICO /,'Clinical question ').replace(' • CC 6',' · Clinical consideration 6')
+      .replace(' + 8',' and §1.4.8').replace('Abstract • direct admission','Direct admission');
+    return source+' · '+location;
   }
-  function renderGuidelines(comp,data,edges){
+  function unresolved(m,c){
+    const names=new Set();
+    function collect(item){
+      if(item.manual||item.notApplicable||item.status!=='check')return;
+      if(item.children){item.children.forEach(collect);return;}
+      if(item.time){
+        const start=item.starts.map(x=>x==='onset'?'symptom onset':plain(x)).join(' or ');
+        const end=item.ends.map(x=>x==='treatment'?'treatment start':plain(x)).join(' or ');
+        names.add(!G.known(c.hours)?'elapsed time':'time from '+start+' to '+end);
+      }else if(item.field){
+        const name=window.MTEvidence.labels[item.field]||item.field;
+        names.add(plain(name));
+      }else if(!/Age not entered|not confirmed/.test(item.label))names.add(plain(item.label));
+    }
+    m.checks.forEach(collect);
+    return [...names];
+  }
+  function summaryLine(m,c){
+    if(m.status==='different'){
+      const differences=m.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
+      return el('p','Criteria differ · '+differences.join(' · '),'mt-diff');
+    }
+    const missing=unresolved(m,c);
+    if(!missing.length)return null;
+    return el('p','Unconfirmed · '+missing.join(' · '),'mt-missing');
+  }
+  function guidelineCard(m,c){
+    const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
+    const card=el('article',null,'mt-advice');
+    card.dataset.row=row.id;
+    const header=el('div',null,'mt-citation');
+    header.append(link(sourceTitle(row),p.url));
+    let grade=v['Class / evidence']||v['Grade or design'];
+    if(row.id==='edge-29')grade='Carotid endarterectomy only';
+    if(row.id==='guide-28')grade='Imaging clarification';
+    if(row.id==='edge-60')grade='2b / B-NR';
+    const readable=gradeText(grade);
+    if(readable)header.append(el('span',readable,'mt-strength'));
+    card.append(header);
+    const missing=summaryLine(m,c);
+    if(m.status==='different')card.append(missing);
+    const h=el('h3');h.append(el('strong',summary.action));card.append(h);
+    card.append(el('p',summary.scope,'mt-scope'));
+    if(missing&&m.status!=='different')card.append(missing);
+    if(row.id==='guide-19'&&c.aspects===0)card.append(el('p','ASPECTS 0 is grouped with scores 1 and 2. There is no separate recommendation for score 0.','mt-qualifier'));
+    if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
+    if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
+    if(row.id==='guide-43')card.append(el('p','Trial-specific imaging eligibility needs separate assessment.','mt-qualifier'));
+    const d=details('Criteria and source details');d.className='mt-review';
+    const organisation={
+      'AHA/ASA':'American Heart Association and American Stroke Association',
+      'AHA':'American Heart Association correction',
+      'NICE':'National Institute for Health and Care Excellence',
+      'ESO/ESMINT':'European Stroke Organisation and European Society of Minimally Invasive Neurological Therapy',
+      'SVIN':'Society of Vascular and Interventional Neurology',
+      'SNIS':'Society of NeuroInterventional Surgery',
+      'Canada':'Canadian Stroke Best Practice Recommendations',
+      'UK':'National Clinical Guideline for Stroke for the UK and Ireland'
+    }[(v.Guideline||v['Original source']).split(' ')[0]];
+    if(organisation)d.append(el('p','Recommendation summarised from '+organisation+'.','mt-muted'));
+    if(summary.detail)d.append(el('p',summary.detail));
+    if(row.id.startsWith('guide-')&&G.quotedRows.has(row.row)){
+      const q=p.quotation,block=el('blockquote',null,'mt-quote');
+      block.append(el('span','Original recommendation · '+q.location.replace('PICO ','Clinical question '),'mt-quote-label'));
+      const body=el('p',null,'mt-quote-text');
+      emphasise(body,q);block.append(body);
+      const definitions={EVT:'endovascular thrombectomy',BMT:'best medical treatment',MT:'mechanical thrombectomy',IVT:'intravenous thrombolysis',ACA:'anterior cerebral artery'};
+      const keys=Object.keys(definitions).filter(key=>q.text.split(/[^A-Za-z]+/).includes(key));
+      if(keys.length)block.append(el('small',keys.map(key=>key+' = '+definitions[key]).join(' · ')));
+      sourceLink(block,'Original wording',q.url);
+      d.append(block);
+    }
+    const checks=checkItems(m);
+    if(checks)d.append(checks);
+    for(const entry of p.additionalLinks||[])sourceLink(d,entry.label,entry.url);
+    for(const entry of m.notes){
+      const note=entry.row.values;
+      const line=el('p',null,'mt-context');
+      line.append(link(plain(note.Topic+' · '+note['Anatomy or setting']),ARCHIVE+'#'+entry.row.id));
+      d.append(line);
+    }
+    sourceRecord(d,row);card.append(d);
+    return card;
+  }
+  function renderGuidelines(comp,c,edges){
     if(!comp.guide.length&&!edges.length)return null;
     const s=section('Guideline recommendations','mt-guidelines');
-    const guides=by(sorted(comp.guide),'Guideline'),contexts=by(sorted(edges),'Original source');
-    for(const source of new Set([...guides.keys(),...contexts.keys()])){
-      const d=details(source,true);
-      for(const m of guides.get(source)||[]){
-        const row=m.row,v=row.values;
-        const card=el('article',null,'mt-record');
-        card.append(el('h3',v.Anatomy+' · '+v.Location));
-        appendGrade(card,v['Class / evidence']);
-        card.append(displayStatus(m),el('h4','Full indexed recommendation criteria','mt-subheading'),fields(row,guideKeys));
-        passage(card,row,'Read full guideline recommendation');
-        appendChecks(card,m);sourceRecord(card,row);d.append(card);
+    const {main,more,different,notes,beyond}=G.triage(comp,edges,c);
+    if(!main.length&&!more.length&&!different.length&&!notes.length)return null;
+    if(comp.contextOnly){
+      const missing=[c.age===null?'Age not entered':null,c.confirmed===null?'Persistent occlusion not confirmed':null].filter(Boolean);
+      s.append(el('p',missing.join(' · ')+'. Showing adult guideline populations.','mt-case-note'));
+    }
+    if(beyond&&comp.guide.length&&c.site!=='ica-e'){
+      s.append(el('p','No thrombectomy recommendation in this index specifically addresses treatment beyond 24 hours. The time reference points vary by source.','mt-case-note'));
+    }else if(!main.length&&comp.guide.length){
+      s.append(el('p','The available entries do not establish a match for this presentation.','mt-case-note'));
+    }
+    for(const m of main)s.append(guidelineCard(m,c));
+    for(const [name,items] of [['Other guidance and qualifications',more],['Recommendations for different criteria',different]]){
+      if(!items.length)continue;
+      const group=details(name+' ('+items.length+')');
+      for(const m of items)group.append(guidelineCard(m,c));
+      s.append(group);
+    }
+    if(notes.length){
+      const group=details('Related guideline references');
+      for(const m of notes){
+        const v=m.row.values;
+        sourceLink(group,plain(v.Topic+' · '+v['Anatomy or setting'])+' · '+sourceTitle(m.row),passages[m.row.id].url);
       }
-      for(const m of contexts.get(source)||[])d.append(guidelineEdge(m));
-      s.append(d);
+      s.append(group);
     }
     return s;
   }
@@ -237,13 +328,16 @@
     for(const trial of new Set([...groups.keys(),...contexts.keys()])){
       const matches=groups.get(trial)||[],contextRows=contexts.get(trial)||[];
       const outcomes=data.result.rows.filter(x=>x.values['Trial paper']===trial);
-      const extracts=data.tquote.rows.filter(x=>x.values['Trial paper']===trial);
-      const d=details(trial,matches.some(m=>m.status!=='different')||contextRows.length>0);
-      if(outcomes.length){const v=outcomes[0].values;d.querySelector('summary').append(el('span',' · '+v.Outcome+' · '+v.Measure+' '+v.Estimate,'mt-muted'));}
+      const d=details(trial);
+      if(outcomes.length){
+        const v=outcomes[0].values;
+        const numerical=v.Estimate&&v.Estimate!=='·'?G.measure(v.Measure)+' '+v.Estimate:v['EVT / control'];
+        d.querySelector('summary').append(el('span',' · '+plain(v.Outcome)+' · '+numerical,'mt-muted'));
+      }
       for(const m of matches){
         const row=m.row,v=row.values;
         const card=el('article',null,'mt-record');
-        card.append(el('h3',v.Group),displayStatus(m),fields(row,trialKeys));
+        card.append(el('h3',plain(v.Group)),displayStatus(m),fields(row,trialKeys));
         passage(card,row,'Read full trial selection criteria');
         appendChecks(card,m);sourceRecord(card,row);d.append(card);
       }
@@ -251,7 +345,6 @@
         const card=record(result,['N','EVT / control','Measure','Estimate','95% CI or CrI','P or Pr','Mortality','sICH','Analysis and safety'],result.values.Outcome);
         sourceLink(card,'Original trial results',result.links['Trial paper']);d.append(card);
       }
-      for(const q of extracts){const card=el('article',null,'mt-record');passage(card,q,'Read the complete trial paper');d.append(card);}
       for(const m of contextRows)d.append(contextCard(m));
       s.append(d);
     }
@@ -260,7 +353,7 @@
   function contextCard(m){
     const row=m.row,v=row.values;
     const card=el('article',null,'mt-record');
-    card.append(el('h3',v['Anatomy or setting']||v['Original source']||v.Trial||v.Topic));
+    card.append(el('h3',plain(v['Anatomy or setting']||v['Original source']||v.Trial||v.Topic)));
     appendGrade(card,v['Grade or design']||v.Design);
     if(v['Indexed criteria and context']){
       card.append(fields(row,['Indexed criteria and context']));
@@ -278,7 +371,7 @@
     if(!matches.length)return null;
     const s=section(title,id);
     for(const [group,rows] of by(sorted(matches),groupKey)){
-      const d=details(group,open);
+      const d=details(plain(group),open);
       for(const m of rows)d.append(contextCard(m));
       s.append(d);
     }
@@ -288,7 +381,7 @@
   let revision=0;
   function loadData(){
     if(!dataPromise)dataPromise=Promise.all([
-      '/data/mt/evidence.json','/data/mt/passages.json?v=1'
+      '/data/mt/evidence.json','/data/mt/passages.json?v=2'
     ].map(url=>fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}))).then(([x,review])=>{
       const map=Object.fromEntries(x.sheets.map(s=>[s.id,s]));
       if(review.version!==1||!review.records)throw Error('Source passage review unavailable');
@@ -296,6 +389,7 @@
         for(const row of map[kind].rows){
           const record=review.records[row.id];
           if(!record||typeof record.url!=='string'||!record.url.startsWith('https://'))throw Error('Missing source passage '+row.id);
+          if(kind==='guide'&&!G.descriptions[row.id])throw Error('Missing recommendation '+row.id);
         }
       }
       passages=review.records;
@@ -322,19 +416,15 @@
       // Omit empty sections. Guideline context stays alongside the originating guideline;
       // non-guideline contexts retain their actual study type.
       const sections=[
-        renderGuidelines(comp,map,guideEdges),
+        renderGuidelines(comp,c,guideEdges),
         renderTrials(comp,map,trialEdges),
-        simpleSection('Additional evidence','mt-additional',[...comp.extra,...otherEdges],'Topic',true),
-        simpleSection('Ongoing MeVO trials','mt-ongoing',comp.ongoing,'Trial')
+        simpleSection('Additional evidence','mt-additional',[...comp.extra,...otherEdges],'Topic',false),
+        simpleSection('Ongoing medium vessel occlusion trials','mt-ongoing',comp.ongoing,'Trial')
       ].filter(Boolean);
       if(!sections.length){
         results.replaceChildren(el('p','No matching evidence for the selected details.'));
       }else{
         results.replaceChildren(...sections);
-        if(comp.contextOnly){
-          const missing=[c.age===null?'Age not entered; adult evidence shown':null,c.confirmed===null?'Persistent occlusion not confirmed':null].filter(Boolean);
-          results.prepend(el('p',missing.join(' · '),'mt-muted'));
-        }
         const heading=sections[0].querySelector('h2');heading.tabIndex=-1;
         heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'auto'});
       }

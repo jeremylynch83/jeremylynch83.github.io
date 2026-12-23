@@ -30,34 +30,34 @@
         </label>
         <label for="age">Age (years)<input type="number" id="age" name="age" min="0" max="120" step="any" placeholder="Unknown"></label>
         <label for="nihss">Current NIHSS<input type="number" id="nihss" name="nihss" min="0" max="42" step="1" placeholder="Unknown"></label>
-        <label for="mrs">Prestroke mRS
+        <label for="mrs">Prestroke modified Rankin Scale (mRS)
           <select id="mrs" name="mrs"><option value="">Unknown</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
         </label>
         <label for="disabling">Disabling deficit<select id="disabling" name="disabling"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         <label for="severe">Severe clinical deficit (clinical assessment)<select id="severe" name="severe"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         <label for="hours">Elapsed time (hours)<input type="number" id="hours" name="hours" min="0" max="10000" step="any" placeholder="Unknown"></label>
         <label for="startClock">Time measured from
-          <select id="startClock" name="startClock"><option value="">Unknown</option><option value="onset">Known symptom onset</option><option value="lkw">Last known / seen well</option><option value="estimated">Estimated occlusion onset</option><option value="lkw-no-vertigo">Last symptom-free except isolated vertigo</option><option value="sleep-midpoint">Sleep midpoint</option></select>
+          <select id="startClock" name="startClock"><option value="">Unknown</option><option value="onset">Known symptom onset</option><option value="lkw">Last known well</option><option value="estimated">Estimated occlusion onset</option><option value="lkw-no-vertigo">Last symptom-free except isolated vertigo</option><option value="sleep-midpoint">Sleep midpoint</option></select>
         </label>
         <label for="endClock">Time measured to
           <select id="endClock" name="endClock"><option value="">Unknown</option><option value="presentation">Presentation / hospital admission</option><option value="assessment">Current assessment</option><option value="puncture">Actual or anticipated puncture</option><option value="randomisation">Trial randomisation time</option><option value="treatment">Actual or anticipated treatment start</option><option value="completion">Expected treatment completion</option></select>
         </label>
         <label for="aspects">Anterior ASPECTS (0–10)<input type="number" id="aspects" name="aspects" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
-        <label for="pc">Posterior pc-ASPECTS (0–10)<input type="number" id="pc" name="pc" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
+        <label for="pc">Posterior circulation ASPECTS (0–10)<input type="number" id="pc" name="pc" min="0" max="10" step="1" placeholder="Unknown / not applicable"></label>
         <div class="mt-conditional" data-site="m2" hidden>
           <label for="m2position">M2 segment<select id="m2position" name="m2position"><option value="">Unknown</option><option value="proximal">Proximal</option><option value="distal">Distal</option></select></label>
           <label for="dominance">M2 arterial territory<select id="dominance" name="dominance"><option value="">Unknown</option><option value="dominant">Dominant (&gt;50% MCA territory)</option><option value="exact50">Exactly 50% MCA territory</option><option value="codominant">Codominant</option><option value="nondominant">Non-dominant</option></select></label>
           <small>Arterial territory, not dominant hemisphere. Source definitions differ at exactly 50%.</small>
         </div>
         <div class="mt-conditional" data-site="ba" hidden><label for="baposition">Basilar segment<select id="baposition" name="baposition"><option value="">Unknown</option><option value="proximal">Proximal</option><option value="middle">Middle</option><option value="distal">Distal</option></select></label></div>
-        <label for="ivt">Intravenous thrombolysis (IVT)<select id="ivt" name="ivt"><option value="">Unknown</option><option value="eligible">Eligible, not yet given</option><option value="given">Given</option><option value="ineligible">Ineligible / contraindicated</option></select></label>
+        <label for="ivt">Intravenous thrombolysis<select id="ivt" name="ivt"><option value="">Unknown</option><option value="eligible">Eligible, not yet given</option><option value="given">Given</option><option value="ineligible">Ineligible / contraindicated</option></select></label>
         <label for="tandem">Tandem cervical and intracranial lesion<select id="tandem" name="tandem"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
       </div>
     </fieldset>
     <details class="mt-options" id="mt-imaging">
-      <summary>Additional imaging, IVT and selection details</summary>
+      <summary>Additional imaging, thrombolysis and selection details</summary>
       <div class="mt-fields">
-        <label for="imaging">Tissue imaging available<select id="imaging" name="imaging"><option value="">Unknown</option><option value="ncct">NCCT, no advanced imaging</option><option value="ctp">NCCT + CT perfusion</option><option value="mri">MRI / DWI without perfusion</option><option value="mrp">MRI with perfusion</option><option value="none">No tissue imaging result available</option></select></label>
+        <label for="imaging">Tissue imaging available<select id="imaging" name="imaging"><option value="">Unknown</option><option value="ncct">Non-contrast CT only</option><option value="ctp">Non-contrast CT with CT perfusion</option><option value="mri">Diffusion-weighted MRI without perfusion</option><option value="mrp">MRI with perfusion</option><option value="none">No tissue imaging result available</option></select></label>
         <label for="core">Estimated core (mL)<input id="core" name="core" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
         <label for="mismatch">Mismatch volume (mL)<input id="mismatch" name="mismatch" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
         <label for="ratio">Mismatch ratio<input id="ratio" name="ratio" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
@@ -65,7 +65,7 @@
         <label for="territory">Affected target territory (%)<input id="territory" name="territory" type="number" min="0" max="100" step="any" placeholder="Unknown"></label>
         <label for="diameter">Occluded vessel diameter (mm)<input id="diameter" name="diameter" type="number" min="0" max="20" step="any" placeholder="Unknown"></label>
         <label for="tmax4">Tmax &gt;4 s lesion (mL)<input id="tmax4" name="tmax4" type="number" min="0" max="1000" step="any" placeholder="Unknown"></label>
-        <label for="response">Clinical response after IVT<select id="response" name="response"><option value="">Unknown / not given</option><option value="improved">Improved</option><option value="poor">Poor response</option><option value="worse">Deteriorated</option></select></label>
+        <label for="response">Clinical response after intravenous thrombolysis<select id="response" name="response"><option value="">Unknown / not given</option><option value="improved">Improved</option><option value="poor">Poor response</option><option value="worse">Deteriorated</option></select></label>
         <!-- generated tri-state additional clinical details -->
         {{TRISTATES}}
         <label for="device">Proposed procedure device<select id="device" name="device"><option value="">Unknown / not chosen</option><option value="stent-retriever">Stent retriever</option><option value="other">Other</option></select></label>
@@ -77,11 +77,11 @@
       <div class="mt-checks">
         <label><input type="checkbox" name="flags" value="pseudo"> Cervical ICA pseudo-occlusion suspected</label>
         <label><input type="checkbox" name="flags" value="multiple"> Simultaneous multivessel occlusions</label>
-        <label><input type="checkbox" name="flags" value="improved"> Improvement after IVT / during transfer</label>
+        <label><input type="checkbox" name="flags" value="improved"> Improvement after intravenous thrombolysis / during transfer</label>
         <label><input type="checkbox" name="flags" value="recanalised"> Documented recanalisation after improvement</label>
         <label><input type="checkbox" name="flags" value="deteriorated"> Deterioration during transfer</label>
-        <label><input type="checkbox" name="flags" value="reocclusion"> Re-occlusion following MT</label>
-        <label><input type="checkbox" name="flags" value="repeat"> Repeat MT under consideration</label>
+        <label><input type="checkbox" name="flags" value="reocclusion"> Re-occlusion following thrombectomy</label>
+        <label><input type="checkbox" name="flags" value="repeat"> Repeat thrombectomy under consideration</label>
         <label><input type="checkbox" name="flags" value="thrombocytopenia"> Thrombocytopenia</label>
         <label><input type="checkbox" name="flags" value="connective"> Connective tissue disease</label>
         <label><input type="checkbox" name="flags" value="surgery"> Recent surgery</label>
