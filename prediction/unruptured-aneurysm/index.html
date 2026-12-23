@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unruptured aneurysm comparison calculators | NeuroTool</title>
-  <meta name="description" content="Compare the existing unruptured aneurysm scores with shared clinical inputs.">
+  <meta name="description" content="Compare PHASES, ISUIA and UIATS with shared clinical inputs, including illustrative lifetime rupture risk.">
   <link rel="canonical" href="https://www.neurotool.org/prediction/unruptured-aneurysm/">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/bootstrap.min.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/css/bootstrap-vue.min.css">
   <script defer src="/js/polyfill.min.js"></script>
   <script defer src="/js/neurotool-checks.js"></script>
+  <script defer src="/js/aneurysm-projection.js"></script>
   <script defer src="/scores.js"></script>
   <script defer src="/js/vue.min.js"></script>
   <script defer src="/js/bootstrap-vue.min.js"></script>
@@ -30,7 +31,7 @@
   </header>
   <main class="container prediction-main">
     <p class="small"><a href="/prediction/">Prediction tools</a> / Unruptured aneurysm</p>
-    <h1>Unruptured aneurysm comparison calculators</h1><p>Compare the existing unruptured aneurysm scores with shared clinical inputs.</p>
+    <h1>Unruptured aneurysm comparison calculators</h1><p>Compare PHASES, ISUIA and UIATS with shared clinical inputs, including illustrative lifetime rupture risk.</p>
         <noscript><p>The interactive calculator requires JavaScript. The original publications and related tools remain available below.</p></noscript>
     <div id="prediction-app" v-cloak>
       <div v-if="comparison" class="mb-3">
@@ -63,6 +64,24 @@
           <div class="card-body">
             <h2 class="h5">{{ displayName(result.name) }}</h2>
             <p class="mb-2">{{ displayName(result.summary) }}</p>
+            <div v-if="result.name === 'PHASES' && result.projection" class="border rounded p-3 mt-3 mb-2">
+              <h3 class="h6 font-weight-bold mt-0">Illustrative long-term rupture risk (not validated)</h3>
+              <table class="table table-sm mb-2">
+                <thead>
+                  <tr><th scope="col">UK life table</th><th scope="col">10-year risk</th><th scope="col">Lifetime risk</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in result.projection" :key="row.sex">
+                    <th scope="row">{{ row.sex === 'male' ? 'Male' : 'Female' }}</th>
+                    <td>{{ (row.tenYear * 100).toFixed(1) }}%</td>
+                    <td class="font-weight-bold">{{ (row.lifetime * 100).toFixed(1) }}%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="small mb-2">Assumes an untreated aneurysm with a constant rupture hazard derived from the five-year PHASES risk, accounting for age- and sex-specific UK all-cause mortality as a proxy for competing mortality. The published five-year risk above is not adjusted for competing mortality and may exceed the hypothetical lifetime risk at advanced ages.</p>
+              <p class="small mb-0"><strong>These are hypothetical projections, not validated individual risk predictions.</strong> The <a href="https://doi.org/10.1016/S1474-4422(13)70263-1">PHASES authors</a> explicitly caution against lifetime extrapolation because rupture and growth risks change over time. Mortality source: <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/nationallifetablesunitedkingdomreferencetables">ONS UK 2023–2025 life tables</a> (general population, exponential residual survival from age 100). Comorbidity, future growth, risk-factor changes and treatment are not modelled.</p>
+            </div>
+            <p v-else-if="result.name === 'PHASES' && result.projectionUnavailable" class="small text-muted mb-2">Long-term projections are unavailable for this input (supported ages 18–100).</p>
             <details v-if="result.body || result.ref || result.image">
               <summary>More information</summary>
               <p v-if="result.body">{{ result.body }}</p>
@@ -76,7 +95,7 @@
 
     <p class="text-muted small">For healthcare professionals. Interpret the result with the original publication, patient context and current clinical guidance. The calculator alone cannot establish a treatment indication.</p>
     
-    <section aria-label="Original publications"><h2>Original publications</h2><ul><li><a href="https://doi.org/10.1016/S1474-4422(13)70263-1">Greving et al. (2014)</a></li><li><a href="https://doi.org/10.1016/s0140-6736(03)13860-3">Wiebers et al. (2003)</a></li><li><a href="https://doi.org/10.1212/WNL.0000000000001891">Etminan et al. (2015)</a></li></ul></section>
+    <section aria-label="Original publications"><h2>Original publications</h2><ul><li><a href="https://doi.org/10.1016/S1474-4422(13)70263-1">Greving et al. (2014)</a></li><li><a href="https://doi.org/10.1016/s0140-6736(03)13860-3">Wiebers et al. (2003)</a></li><li><a href="https://doi.org/10.1212/WNL.0000000000001891">Etminan et al. (2015)</a></li><li><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/nationallifetablesunitedkingdomreferencetables">ONS UK national life tables (2023–2025)</a></li></ul></section>
     <h2>Related calculators</h2><ul><li><a href="/prediction/phases/">PHASES score calculator</a></li><li><a href="/prediction/isuia/">ISUIA aneurysm rupture risk calculator</a></li><li><a href="/prediction/uiats/">UIATS aneurysm treatment score calculator</a></li></ul>
   </main>
   <footer class="container prediction-footer">

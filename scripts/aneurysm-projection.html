@@ -1,0 +1,18 @@
+            <div v-if="result.name === 'PHASES' && result.projection" class="border rounded p-3 mt-3 mb-2">
+              <h3 class="h6 font-weight-bold mt-0">Illustrative long-term rupture risk (not validated)</h3>
+              <table class="table table-sm mb-2">
+                <thead>
+                  <tr><th scope="col">UK life table</th><th scope="col">10-year risk</th><th scope="col">Lifetime risk</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="row in result.projection" :key="row.sex">
+                    <th scope="row">{{ row.sex === 'male' ? 'Male' : 'Female' }}</th>
+                    <td>{{ (row.tenYear * 100).toFixed(1) }}%</td>
+                    <td class="font-weight-bold">{{ (row.lifetime * 100).toFixed(1) }}%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="small mb-2">Assumes an untreated aneurysm with a constant rupture hazard derived from the five-year PHASES risk, accounting for age- and sex-specific UK all-cause mortality as a proxy for competing mortality. The published five-year risk above is not adjusted for competing mortality and may exceed the hypothetical lifetime risk at advanced ages.</p>
+              <p class="small mb-0"><strong>These are hypothetical projections, not validated individual risk predictions.</strong> The <a href="https://doi.org/10.1016/S1474-4422(13)70263-1">PHASES authors</a> explicitly caution against lifetime extrapolation because rupture and growth risks change over time. Mortality source: <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/nationallifetablesunitedkingdomreferencetables">ONS UK 2023–2025 life tables</a> (general population, exponential residual survival from age 100). Comorbidity, future growth, risk-factor changes and treatment are not modelled.</p>
+            </div>
+            <p v-else-if="result.name === 'PHASES' && result.projectionUnavailable" class="small text-muted mb-2">Long-term projections are unavailable for this input (supported ages 18–100).</p>

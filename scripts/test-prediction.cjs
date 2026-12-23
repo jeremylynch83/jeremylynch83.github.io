@@ -8,7 +8,7 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const checks = require('../js/neurotool-checks.js');
 
 function engine() {
-    const ctx = {NeuroToolChecks: checks, console: {log(){}}, get_var: (name, fields) => fields.find(x => x.name === name)};
+    const ctx = {NeuroToolChecks: checks, NeuroToolAneurysmProjection: require("../js/aneurysm-projection.js"), console: {log(){}}, get_var: (name, fields) => fields.find(x => x.name === name)};
     vm.createContext(ctx);
     vm.runInContext(read('scores.js'), ctx);
     return ctx;

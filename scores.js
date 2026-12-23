@@ -22,16 +22,6 @@ aneurysm_risk = {
         }
     ],
     variables: [
-        /*{
-            name: "lifespan",
-            score: "PHASES/ISUIA/UIATS",
-            type: "number",
-            text: "Expected lifespan (years)",
-            selected: null,
-            phases_score: function () {
-                return 0;
-            }
-        },*/
         {
             name: "size",
             score: "PHASES/ISUIA/UIATS",
@@ -282,6 +272,19 @@ aneurysm_risk = {
                 return total;
 
             }
+        },
+        {
+            name: "projection_sex",
+            score: "PHASES",
+            type: "select",
+            text: "Sex for lifetime estimate (optional)",
+            options: [
+                {value: null, text: "Not specified (show both)"},
+                {value: "male", text: "Male"},
+                {value: "female", text: "Female"}
+            ],
+            selected: null,
+            phases_score: function () { return 0; }
         },
         {
             name: "other_sah",
@@ -724,20 +727,14 @@ aneurysm_risk = {
         /////////
         // PHASES
         /////////
-        const phases_table = {
-            0: "0.4\% (0.1–1.5\%)",
-            1: "0.4\% (0.1–1.5\%)",
-            2: "0.4\% (0.1–1.5\%)",
-            3: "0.7\% (0.2–1.5\%)",
-            4: "0.9\% (0.3–2.0\%)",
-            5: "1.3\% (0.8–2.4\%)",
-            6: "1.7\% (1.1–2.7\%)",
-            7: "2.4\% (1.6–3.3\%)",
-            8: "3.2\% (2.3–4.4\%)",
-            9: "4.3\% (2.9–6.1\%)",
-            10: "5.3\% (3.5–8.0\%)",
-            11: "7.2\% (5.0–10.2\%)",
-        }
+        // Greving et al., Figure 3: percentage and published 95% confidence interval.
+        const phases_table = [
+            [0.4, "0.1–1.5"], [0.4, "0.1–1.5"], [0.4, "0.1–1.5"],
+            [0.7, "0.2–1.5"], [0.9, "0.3–2.0"], [1.3, "0.8–2.4"],
+            [1.7, "1.1–2.7"], [2.4, "1.6–3.3"], [3.2, "2.3–4.4"],
+            [4.3, "2.9–6.1"], [5.3, "3.5–8.0"], [7.2, "5.0–10.2"],
+            [17.8, "15.2–20.7"]
+        ];
         var total = 0;
         for (var n = 0; n < this.variables.length; n++) {
             if (this.variables[n].score.includes("PHASES")) {
@@ -745,11 +742,18 @@ aneurysm_risk = {
             }
         }
         var risk = null;
+        let projection = null, projectionUnavailable = false;
 
         if (this.selected.includes("PHASES") && !phasesIssue) {
-            if (total >= 12) risk = "17.8% (15.2–20.7%)";
-            else risk = phases_table[total];
+            const [percent, interval] = phases_table[Math.min(total, 12)];
+            risk = percent.toFixed(1) + "% (" + interval + "%)";
             text = "PHASES score " + total + ". " + risk + " estimated 5-year risk of rupture.";
+            const age = Number(get_var("Age", this.variables).selected);
+            const sex = get_var("projection_sex", this.variables).selected;
+            if (typeof NeuroToolAneurysmProjection !== "undefined") {
+                projection = NeuroToolAneurysmProjection.project(percent / 100, age, sex);
+            }
+            projectionUnavailable = !projection;
         }
 
         this.results.push({
@@ -757,6 +761,8 @@ aneurysm_risk = {
             visible: false,
             ref: "(1) Greving JP, Wermer MJ, Brown RD Jr, et al. Development of the PHASES score for prediction of risk of rupture of intracranial aneurysms: a pooled analysis of six prospective cohort studies. Lancet Neurol. 2014 Jan;13(1):59-66. doi: 10.1016/S1474-4422(13)70263-1.",
             summary: text,
+            projection,
+            projectionUnavailable,
             body: "",
             image: 'phases.svg'
         });

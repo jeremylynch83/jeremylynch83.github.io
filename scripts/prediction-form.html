@@ -30,6 +30,7 @@
           <div class="card-body">
             <h2 class="h5">{{ displayName(result.name) }}</h2>
             <p class="mb-2">{{ displayName(result.summary) }}</p>
+            <!-- aneurysm-projection -->
             <details v-if="result.body || result.ref || result.image">
               <summary>More information</summary>
               <p v-if="result.body">{{ result.body }}</p>

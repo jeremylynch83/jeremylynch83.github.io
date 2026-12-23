@@ -164,7 +164,7 @@ test('recorded incompatible and undocumented DMSO entries are distinct', () => {
 
 function newAneurysmScores() {
     const checks = require('../js/neurotool-checks.js');
-    const ctx = {NeuroToolChecks: checks, get_var: (name, fields) => fields.find(field => field.name === name)};
+    const ctx = {NeuroToolChecks: checks, NeuroToolAneurysmProjection: require("../js/aneurysm-projection.js"), get_var: (name, fields) => fields.find(field => field.name === name)};
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../scores.js'), 'utf8'), ctx);
     const score = ctx.aneurysm_risk;
     const set = values => {
@@ -190,7 +190,10 @@ test('blank and partially answered aneurysm forms withhold each score independen
     set({Age: '55', ethnicity: 'american', hypertension: 0});
     const complete = calculate();
     assert.match(complete.PHASES, /^PHASES score 0.*5-year risk/);
-    assert.doesNotMatch(complete.PHASES + complete.ISUIA, /lifetime risk/);
+    const phases = score.results.find(result => result.name === 'PHASES');
+    assert.equal(phases.projection.length, 2);
+    assert.ok(phases.projection.every(row => row.lifetime > row.tenYear));
+    assert.equal(score.results.find(result => result.name === 'ISUIA').projection, undefined);
     assert.equal(aneurysmInputIssue('PHASES', score.variables), '');
 });
 
