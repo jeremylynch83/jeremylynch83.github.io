@@ -213,6 +213,68 @@
     return {main,more,different,notes,beyond};
   }
 
+  // Group by guideline document rather than by individual recommendation or
+  // organisation. The AHA correction belongs to its 2026 guideline; documents
+  // from the same organisation in different years remain independent sources.
+  function documentKey(row){
+    const key=row.values.Guideline||row.values['Original source'];
+    return key==='AHA correction'?'AHA/ASA 2026':key;
+  }
+  const qualificationRows=new Set(['guide-12','guide-26','guide-27','guide-28','guide-50','guide-63']);
+  const tableRestatement={'guide-32':'guide-29','guide-33':'guide-30','guide-34':'guide-31'};
+  const exceptions={'guide-35':'guide-36','guide-37':'guide-38','guide-39':'guide-40'};
+  function documentGroups(triaged,c){
+    const docs=new Map();
+    for(const m of [...triaged.main,...triaged.more,...triaged.different]){
+      const key=documentKey(m.row);
+      if(!docs.has(key))docs.set(key,[]);
+      docs.get(key).push(m);
+    }
+    const groups=[];
+    for(const [key,members] of docs){
+      const applicable=members.filter(m=>m.status!=='different');
+      const byId=id=>members.find(m=>m.row.id===id);
+      const repeat=m=>{
+        const original=byId(tableRestatement[m.row.id]);
+        return !!original&&original.status!=='different'&&
+          (original.status===m.status||original.status==='consistent')&&
+          !(m.status!=='different'&&remaining(m,c).length===0&&remaining(original,c).length>0);
+      };
+      const procedural=m=>!qualificationRows.has(m.row.id)&&!repeat(m);
+      const primary=applicable.filter(procedural);
+      const sourcePrimary=members.filter(procedural);
+      // Do not let device-specific or imaging advice stand in for a procedural
+      // indication in a document whose actual procedure recommendations differ.
+      let lead=primary[0]||sourcePrimary[0]||applicable[0]||members[0];
+      // The distal SVIN table gives a general recommendation and a selected
+      // exception in the same row. Default to the general recommendation unless
+      // the source-specific exception's indexed conditions are satisfied.
+      for(const [generalId,exceptionId] of Object.entries(exceptions)){
+        const general=applicable.find(m=>m.row.id===generalId);
+        const exception=applicable.find(m=>m.row.id===exceptionId);
+        if(general&&exception){
+          lead=remaining(exception,c).length?general:exception;
+          break;
+        }
+      }
+      const others=[];
+      for(const m of members){
+        if(m===lead)continue;
+        const id=m.row.id;
+        const label=qualificationRows.has(id)?
+          (id==='guide-26'?'Device-specific qualification':id==='guide-28'||id==='guide-50'?'Imaging qualification':'Qualification'):
+          exceptions[lead.row.id]===id?'Selected exception':
+          exceptions[id]===lead.row.id?'General recommendation':
+          tableRestatement[id]?'Summary table qualification':'Alternative clinical criteria';
+        others.push({match:m,label,collapsed:m.status==='different'||repeat(m)});
+      }
+      groups.push({key,lead,others,qualificationOnly:!sourcePrimary.length,different:lead.status==='different'});
+    }
+    const rank=tone=>tone==='support'?0:tone==='against'?2:1;
+    return groups.sort((a,b)=>Number(a.different)-Number(b.different)||
+      rank(directions[a.lead.row.id])-rank(directions[b.lead.row.id]));
+  }
+
   // Expand shorthand in display fields only. Source text, names and URLs are immutable.
   const terms={
     LKW:'last known well',LSW:'last seen well',LVO:'large vessel occlusion',LVOs:'large vessel occlusions',
@@ -463,5 +525,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,triage,plain,measure,known,directions,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,triage,documentKey,documentGroups,plain,measure,known,directions,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
 });

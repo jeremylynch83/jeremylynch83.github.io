@@ -185,7 +185,6 @@
   function sorted(rows){return [...rows].sort((a,b)=>order[a.status]-order[b.status]||a.row.row-b.row.row);}
   // Within each relevance group, group by direction before the existing clinical priority.
   const directionRank=tone=>tone==='support'?0:tone==='against'?2:1;
-  const guidelineOrder=rows=>[...rows].sort((a,b)=>directionRank(G.directions[a.row.id])-directionRank(G.directions[b.row.id]));
   const trialTone=info=>info.result===G.favours?'support':info.result===G.neutral?'against':'uncertain';
   function by(rows,key){
     const m=new Map();
@@ -206,11 +205,11 @@
     for(const condition of conditions)list.append(el('li',condition));
     return list;
   }
-  function recommendation(card,m,c,summary){
+  function recommendation(card,m,c,summary,nested=false){
     const different=m.status==='different';
     const pending=G.remaining(m,c);
     if(different)card.append(el('p','Different criteria · Requires '+G.differences(m,c).join(' AND '),'mt-diff'));
-    const h=el('h3');
+    const h=el(nested?'h4':'h3');
     const lead=pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
     const action=lead||summary.action;
     h.append(el('strong',action));
@@ -237,15 +236,16 @@
       card.append(routes);
     }
   }
-  function guidelineCard(m,c){
+  function guidelineStatement(m,c,nested=false,label=''){
     const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
-    const card=el('article',null,'mt-advice');
+    const card=el(nested?'div':'article',null,nested?'mt-guideline-branch':'mt-advice');
     card.dataset.row=row.id;
     card.dataset.tone=G.directions[row.id];
     if(m.status==='different')card.dataset.relevance='different';
     else if(m.contextual)card.dataset.relevance='context';
     const header=el('div',null,'mt-citation');
-    header.append(link(sourceTitle(row),p.url));
+    if(nested)header.append(el('strong',label,'mt-branch-label'));
+    header.append(link(nested?sourceTitle(row).split(' · ').slice(1).join(' · '):sourceTitle(row),p.url));
     let grade=v['Class / evidence']||v['Grade or design'];
     if(row.id==='edge-29')grade='Carotid endarterectomy only';
     if(row.id==='guide-28')grade='Imaging clarification';
@@ -253,13 +253,19 @@
     const readable=gradeText(grade);
     if(readable)header.append(el('span',readable,'mt-strength'));
     card.append(header);
-    recommendation(card,m,c,summary);
+    recommendation(card,m,c,summary,nested);
     if(m.broaderAnatomy)card.append(el('p','The source describes a broader occlusion category. Applicability to the selected segment needs confirmation.','mt-qualifier'));
     if(row.id==='guide-19'&&c.aspects===0)card.append(el('p','ASPECTS 0 is grouped with scores 1 and 2. There is no separate recommendation for score 0.','mt-qualifier'));
     if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
     if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
     if(row.id==='guide-43')card.append(el('p','Trial-specific imaging eligibility needs separate assessment.','mt-qualifier'));
-    const d=details('Criteria and source details');d.className='mt-review';
+    return card;
+  }
+  function guidelineSource(m){
+    const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
+    const d=el('article',null,'mt-record');
+    d.dataset.sourceRow=row.id;
+    const h=el('h4');h.append(link(sourceTitle(row),p.url));d.append(h);
     const organisation={
       'AHA/ASA':'American Heart Association and American Stroke Association',
       'AHA':'American Heart Association correction',
@@ -292,23 +298,48 @@
       line.append(link(plain(note.Topic+' · '+note['Anatomy or setting']),ARCHIVE+'#'+entry.row.id));
       d.append(line);
     }
-    sourceRecord(d,row);card.append(d);
+    sourceRecord(d,row);return d;
+  }
+  function guidelineCard(group,c){
+    const {key,lead,others,qualificationOnly}=group;
+    const card=guidelineStatement(lead,c);
+    card.dataset.guideline=key;
+    if(qualificationOnly)card.prepend(el('p','Qualification only · Not a stand-alone indication for thrombectomy','mt-qualifier'));
+    const d=details('Criteria and source details');d.className='mt-review';
+    d.append(guidelineSource(lead));
+    for(const item of others){
+      const {match,label,collapsed}=item;
+      const statement=guidelineStatement(match,c,true,label);
+      if(collapsed){
+        // Every recommendation remains available with its own grade and source,
+        // including known differences and overlapping summary-table statements.
+        d.append(statement,guidelineSource(match));
+      }else{
+        card.append(statement);
+        d.append(guidelineSource(match));
+      }
+    }
+    card.append(d);
     return card;
   }
   function renderGuidelines(comp,c,edges){
     if(!comp.guide.length&&!edges.length)return null;
     const s=section('Guideline recommendations','mt-guidelines');
-    const {main,more,different,notes,beyond}=G.triage(comp,edges,c);
+    const triaged=G.triage(comp,edges,c);
+    const {main,more,different,notes,beyond}=triaged;
     if(!main.length&&!more.length&&!different.length&&!notes.length)return null;
     if(beyond&&comp.guide.length&&c.site!=='ica-e'){
       s.append(el('p','No thrombectomy recommendation in this index specifically addresses treatment beyond 24 hours. The time reference points vary by source.','mt-case-note'));
     }
-    // All returned recommendation cards are visible. Known differences remain
-    // separate from matching or potentially applicable guidance.
-    for(const m of guidelineOrder([...main,...more]))s.append(guidelineCard(m,c));
-    if(different.length){
-      s.append(el('h3','Recommendations for different criteria','mt-other-guidance'));
-      for(const m of guidelineOrder(different))s.append(guidelineCard(m,c));
+    // One entry per genuine guideline document; alternative clauses and
+    // qualifications belong inside it, not in competing result cards.
+    let differentHeading=false;
+    for(const group of G.documentGroups(triaged,c)){
+      if(group.different&&!differentHeading){
+        s.append(el('h3','Guidelines for different criteria','mt-other-guidance'));
+        differentHeading=true;
+      }
+      s.append(guidelineCard(group,c));
     }
     if(notes.length){
       const group=details('Related guideline references');

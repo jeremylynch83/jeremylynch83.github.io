@@ -93,6 +93,13 @@
 .mt-advice .mt-pending { color:var(--accent,#774702); font-weight:600; }
 .mt-advice .mt-differences { color:#253d48; font-size:.88rem; }
 .mt-advice .mt-trial-routes li { margin:.25rem 0; }
+/* A single guideline card includes its conditional exceptions and procedural qualifications. */
+.mt-guideline-branch { margin:.8rem 0 0; padding:.65rem 0 0; border-top:1px solid rgba(83,100,108,.25); }
+.mt-guideline-branch h4 { margin:.3rem 0; font-size:1.04rem; line-height:1.4; color:var(--accent,#774702); }
+.mt-guideline-branch .mt-citation { font-size:.82rem; gap:.2rem .75rem; }
+.mt-guideline-branch .mt-pending,.mt-guideline-branch .mt-scope { font-size:.9rem; }
+.mt-branch-label { color:#314953; font-weight:700; }
+.mt-review > .mt-record h4 { font-size:.9rem; margin:.25rem 0; }
 .mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
 @media(max-width:540px){
   #mt-tool .mt-section > .mt-advice { padding:.8rem; }

@@ -33,6 +33,9 @@ async function render(values){
 const find=(tree,id)=>tree.walk().find(el=>el.id===id);
 const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
 const cards=tree=>find(tree,'mt-guidelines').children.filter(x=>x.className==='mt-advice');
+const rows=tree=>find(tree,'mt-guidelines').walk().filter(x=>x.dataset.row);
+const owner=(tree,id)=>cards(tree).find(card=>card.dataset.row===id||card.walk().some(x=>x.dataset.row===id));
+const visibleBranch=(tree,id)=>{const card=owner(tree,id);return card&&(card.dataset.row===id||card.children.some(x=>x.dataset.row===id));};
 const front=tree=>cards(tree).filter(x=>!x.dataset.relevance).map(x=>x.dataset.row);
 const trialCards=tree=>find(tree,'mt-trials')?.children.filter(x=>x.className==='mt-advice')||[];
 const rank=tone=>tone==='support'?0:tone==='against'?2:1;
@@ -87,13 +90,22 @@ test('recommendation quotations are verbatim, selectively bolded and never taken
 });
 test('M3 routine use, selected cases and discordant general guidance appear together',async()=>{
  const r=await render({...base,site:'m3'});
- assert.deepEqual(front(r),['guide-36','guide-35','guide-23']);
- assert.deepEqual(cards(r).map(x=>x.dataset.row),['guide-36','guide-35','guide-23','guide-26']);
- assert.deepEqual(cards(r).map(x=>x.dataset.tone),['uncertain','against','against','against']);
- assert.match(visible(cards(r)[1]),/Routine thrombectomy is not recommended/);
- assert.match(visible(cards(r)[0]),/Severe deficit, favourable imaging and poor response to intravenous thrombolysis/);
- assert.match(visible(cards(r)[2]),/Class 3 · No benefit/);
- assert.ok(!front(await render({...base,site:'m3',response:'improved'})).includes('guide-36'));
+ assert.deepEqual(front(r),['guide-35','guide-23']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.guideline),['SVIN 2026','AHA/ASA 2026']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.tone),['against','against']);
+ assert.match(heading(cards(r)[0]),/Routine thrombectomy is not recommended/);
+ assert.match(visible(cards(r)[0]),/Selected exception.*Class 2b.*severe deficit.*favourable imaging.*poor response to intravenous thrombolysis/i);
+ assert.equal(owner(r,'guide-35'),owner(r,'guide-36'));
+ assert.equal(owner(r,'guide-23'),owner(r,'guide-26'));
+ assert.match(visible(cards(r)[1]),/Device-specific qualification.*Stent retrievers/);
+ assert.equal(cards(r)[0].children.filter(x=>x.className==='mt-review').length,1);
+ const excluded=await render({...base,site:'m3',response:'improved'});
+ assert.equal(owner(excluded,'guide-36').dataset.row,'guide-35');
+ assert.ok(!visibleBranch(excluded,'guide-36'));
+ const selected=await render({...base,site:'m3',severe:'yes',favourable:'yes',response:'poor'});
+ assert.equal(owner(selected,'guide-35').dataset.row,'guide-36');
+ assert.equal(owner(selected,'guide-36').dataset.tone,'uncertain');
+ assert.match(visible(owner(selected,'guide-36')),/General recommendation.*Routine thrombectomy is not recommended/);
  const trials=find(r,'mt-trials');
  for(const name of ['ESCAPE-MeVO','DISTAL','DISCOUNT','ORIENTAL-MeVO','DISTALS'])assert.ok(trials.textContent.includes(name));
  assert.match(trials.textContent,/58.6% \/ 46.6%/);
@@ -112,7 +124,7 @@ test('anatomy, severity and time change reading order without losing a source',a
   const r=await render(state);
   assert.equal(sameGroup(r,'guide-'+lead)[0],'guide-'+lead,JSON.stringify(c));
   const expected=engine.compare(data,state).guide.map(m=>m.row.id).sort();
-  const actual=cards(r).map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
+  const actual=rows(r).map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
   assert.deepEqual(actual,expected);
  }
 });
@@ -156,7 +168,7 @@ test('NICE proximal posterior assessment includes the limited infarct criterion'
  assert.equal(engine.review('guide',15,{...state,limited:null}).status,'check');
 });
 
-const heading=card=>card.querySelector('h3').textContent;
+const heading=card=>card.children.find(x=>['h3','h4'].includes(x.tagName)).textContent;
 const byRow=(tree,id)=>find(tree,'mt-guidelines').walk().find(x=>x.dataset.row===id);
 const trialSummary=(tree,name)=>trialCards(tree).find(x=>x.dataset.trial===name);
 const trialResult=(tree,name)=>heading(trialSummary(tree,name));
@@ -164,8 +176,10 @@ const trialVisible=(tree,name)=>visible(trialSummary(tree,name));
 test('missing basilar NIHSS shows distinct conditional directions, each from its own guideline',async()=>{
  const state={...base,site:'ba',pc:7,nihss:'',endClock:'treatment'};
  const r=await render(state);
- assert.ok(front(r).indexOf('guide-24')<front(r).indexOf('guide-25'));
- assert.ok(front(r).indexOf('guide-25')<front(r).indexOf('guide-47'));
+ assert.equal(owner(r,'guide-24'),owner(r,'guide-25'));
+ assert.equal(owner(r,'guide-24').dataset.row,'guide-24');
+ assert.ok(visibleBranch(r,'guide-25'));
+ assert.ok(cards(r).indexOf(owner(r,'guide-24'))<cards(r).indexOf(owner(r,'guide-47')));
  assert.deepEqual(['guide-24','guide-25','guide-47'].map(id=>byRow(r,id).dataset.tone),['support','uncertain','against']);
  assert.equal(heading(byRow(r,'guide-24')),'Thrombectomy is recommended if:');
  assert.deepEqual(pending(byRow(r,'guide-24')),['NIHSS ≥10']);
@@ -279,7 +293,7 @@ test('NICE receives a high reading priority while specialised or current guidanc
  assert.equal(byRow(distal,'guide-13').dataset.relevance,'context');
  assert.match(visible(byRow(distal,'guide-13')),/broader occlusion category/);
 });
-test('all anatomy-related recommendations are visible, with known differences last',async()=>{
+test('all anatomy-related recommendations remain accessible within one card per document, with nonmatching documents last',async()=>{
  for (const input of [
   {site:'m1'}, {site:'m1',aspects:0},{site:'m1',hours:10},{site:'m1',nihss:3},
   {site:'m2'}, {site:'m3'}, {site:'m3',response:'improved'}, {site:'m4'},
@@ -287,7 +301,19 @@ test('all anatomy-related recommendations are visible, with known differences la
  ]){
   const c={...base,...input},r=await render(c),shown=cards(r);
   const expected=engine.compare(data,c).guide;
-  assert.deepEqual(shown.map(x=>x.dataset.row).filter(id=>id.startsWith('guide-')).sort(),expected.map(x=>x.row.id).sort());
+  assert.deepEqual(rows(r).map(x=>x.dataset.row).filter(id=>id.startsWith('guide-')).sort(),expected.map(x=>x.row.id).sort());
+  assert.equal(new Set(shown.map(x=>x.dataset.guideline)).size,shown.length);
+  for(const m of expected){
+   const statement=byRow(r,m.row.id);
+   assert.equal(owner(r,m.row.id).dataset.guideline,guidance.documentKey(m.row));
+   assert.equal(statement.dataset.relevance==='different',m.status==='different');
+   assert.equal(statement.querySelector('a').href,source(m.row.id));
+   const records=owner(r,m.row.id).walk().filter(x=>x.dataset.sourceRow===m.row.id);
+   assert.equal(records.length,1);
+   assert.equal(records[0].querySelector('a').href,source(m.row.id));
+   if(guidance.quotedRows.has(m.row.row))assert.ok(records[0].querySelector('blockquote').textContent.includes(review.records[m.row.id].quotation.text));
+   if(m.status==='different'&&statement!==owner(r,m.row.id))assert.ok(!visibleBranch(r,m.row.id));
+  }
   let pastDifferent=false;
   for(const card of shown){
    const row=expected.find(m=>m.row.id===card.dataset.row);
@@ -400,4 +426,48 @@ test('all indexed guide and trial structured conditions format without unsupport
   }
  }
  assert.equal([...covered].filter(x=>x.startsWith('trial-')).length,data.sheets.find(s=>s.id==='trial').rows.length);
+});
+
+test('distal procedure exceptions never replace routine recommendations until the indexed exception conditions match',async()=>{
+ for(const [site,general,exception,criteria] of [
+  ['m3','guide-35','guide-36',{severe:'yes',favourable:'yes',response:'poor'}],
+  ['a3','guide-37','guide-38',{isolated:'yes',disabling:'yes',largeTerritory:'yes',favourable:'yes',function:'yes'}],
+  ['p3','guide-39','guide-40',{isolated:'yes',ivt:'ineligible'}]
+ ]){
+  const unknown=await render({site}),selected=await render({...base,site,...criteria});
+  assert.equal(owner(unknown,general),owner(unknown,exception));
+  assert.equal(owner(unknown,general).dataset.row,general);
+  assert.equal(owner(selected,exception).dataset.row,exception);
+  assert.equal(owner(selected,exception).dataset.tone,'uncertain');
+  assert.ok(visibleBranch(selected,general));
+  assert.match(visible(owner(unknown,general)),/Selected exception/);
+ }
+});
+test('separate documents from the same organisation remain independent, corrections and device qualifications are nested',async()=>{
+ const large=await render({site:'m1'});
+ assert.ok(cards(large).some(c=>c.dataset.guideline==='AHA/ASA 2026'));
+ assert.ok(!cards(large).some(c=>c.dataset.guideline==='AHA correction'));
+ assert.equal(owner(large,'guide-28'),owner(large,'guide-16'));
+ assert.match(visible(owner(large,'guide-28')),/Imaging qualification/);
+ const distal=await render({site:'m3'});
+ assert.ok(cards(distal).some(x=>x.dataset.guideline==='SVIN 2026'));
+ assert.equal(cards(distal).length,2);
+ assert.ok(!cards(distal).some(x=>x.dataset.row==='guide-26'));
+ const anterior=await render({...base,aspects:0});
+ assert.ok(cards(anterior).some(x=>x.dataset.guideline==='SVIN 2025'));
+ assert.ok(cards(anterior).some(x=>x.dataset.guideline==='ESO/ESMINT 2019'));
+ assert.ok(cards(anterior).some(x=>x.dataset.guideline==='ESO/ESMINT 2022'));
+ const multi=await render({...base,flags:'thrombocytopenia'});
+ assert.equal(owner(multi,'guide-57'),owner(multi,'guide-58'));
+ assert.equal(cards(multi).filter(x=>x.dataset.guideline==='SNIS 2022').length,1);
+ const low=await render({...base,nihss:3});
+ assert.ok(owner(low,'guide-16').dataset.relevance==='different');
+ assert.notEqual(owner(low,'guide-16').dataset.row,'guide-28');
+});
+
+test('a summary-table statement with more definite applicability is not hidden as a duplicate',async()=>{
+ const r=await render({site:'m2',m2position:'proximal',dominance:'nondominant'});
+ assert.equal(owner(r,'guide-31'),owner(r,'guide-34'));
+ assert.ok(visibleBranch(r,'guide-34'));
+ assert.match(visible(owner(r,'guide-34')),/Routine thrombectomy is not recommended for non-dominant or low-severity M2 occlusions/);
 });
