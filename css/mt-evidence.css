@@ -91,8 +91,13 @@
 .mt-review { margin-top:.5rem; font-size:.855rem; }
 .mt-review > summary { width:fit-content; }
 .mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
-#mt-guidelines > .mt-case-group .mt-advice h3 { color:#102f3b; }
-#mt-guidelines > .mt-case-group .mt-advice:last-child { padding-bottom:.15rem; }
+#mt-guidelines > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
+#mt-guidelines > .mt-advice[data-relevance] {
+  border:1px solid #d6e2e6; background:white; padding:.75rem .9rem;
+}
+#mt-guidelines > .mt-advice[data-relevance] h3 { color:#253d48; font-size:1.07rem; }
+#mt-guidelines > .mt-advice[data-relevance] .mt-scope { font-size:.88rem; }
+#mt-guidelines > .mt-advice[data-relevance="different"] .mt-diff { color:#5a4836; }
 .mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
 @media(max-width:540px){
   #mt-guidelines > .mt-advice { padding:.8rem; }

@@ -173,7 +173,7 @@
     if(!match.checks.length)return null;
     const u=el('ul');
     for(const c of match.checks){
-      if(c.notApplicable)continue;
+      if(c.notApplicable||['Age not entered; adult source criteria','Persistent occlusion not confirmed'].includes(c.label))continue;
       u.append(el('li',checkLabels[c.status]+' · '+plain(c.label)));
     }
     if(!u.children.length)return null;
@@ -211,7 +211,7 @@
     const pending=G.remaining(m,c);
     if(different){
       const differences=m.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
-      card.append(el('p','Criteria differ · '+differences.join(' · '),'mt-diff'));
+      card.append(el('p','Different criteria · '+differences.join(' · '),'mt-diff'));
     }
     const h=el('h3');
     const lead=pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
@@ -229,6 +229,8 @@
     const card=el('article',null,'mt-advice');
     card.dataset.row=row.id;
     card.dataset.tone=G.directions[row.id];
+    if(m.status==='different')card.dataset.relevance='different';
+    else if(m.contextual)card.dataset.relevance='context';
     const header=el('div',null,'mt-citation');
     header.append(link(sourceTitle(row),p.url));
     let grade=v['Class / evidence']||v['Grade or design'];
@@ -239,6 +241,7 @@
     if(readable)header.append(el('span',readable,'mt-strength'));
     card.append(header);
     recommendation(card,m,c,summary);
+    if(m.broaderAnatomy)card.append(el('p','The source describes a broader occlusion category. Applicability to the selected segment needs confirmation.','mt-qualifier'));
     if(row.id==='guide-19'&&c.aspects===0)card.append(el('p','ASPECTS 0 is grouped with scores 1 and 2. There is no separate recommendation for score 0.','mt-qualifier'));
     if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
     if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
@@ -284,21 +287,15 @@
     const s=section('Guideline recommendations','mt-guidelines');
     const {main,more,different,notes,beyond}=G.triage(comp,edges,c);
     if(!main.length&&!more.length&&!different.length&&!notes.length)return null;
-    if(comp.contextOnly){
-      const missing=[c.age===null?'Age not entered':null,c.confirmed===null?'Persistent occlusion not confirmed':null].filter(Boolean);
-      s.append(el('p',missing.join(' · ')+'. Showing adult guideline populations.','mt-case-note'));
-    }
     if(beyond&&comp.guide.length&&c.site!=='ica-e'){
       s.append(el('p','No thrombectomy recommendation in this index specifically addresses treatment beyond 24 hours. The time reference points vary by source.','mt-case-note'));
-    }else if(!main.length&&comp.guide.length){
-      s.append(el('p','The available entries do not establish a match for this presentation.','mt-case-note'));
     }
-    for(const m of main)s.append(guidelineCard(m,c));
-    for(const [name,items] of [['Other guidance and qualifications',more],['Recommendations for different criteria',different]]){
-      if(!items.length)continue;
-      const group=details(name+' ('+items.length+')');
-      for(const m of items)group.append(guidelineCard(m,c));
-      s.append(group);
+    // All returned recommendation cards are visible. Known differences remain
+    // separate from matching or potentially applicable guidance.
+    for(const m of [...main,...more])s.append(guidelineCard(m,c));
+    if(different.length){
+      s.append(el('h3','Recommendations for different criteria','mt-other-guidance'));
+      for(const m of different)s.append(guidelineCard(m,c));
     }
     if(notes.length){
       const group=details('Related guideline references');
@@ -430,8 +427,7 @@
       const sections=[
         renderGuidelines(comp,c,guideEdges),
         renderTrials(comp,map,trialEdges,c),
-        simpleSection('Additional evidence','mt-additional',[...comp.extra,...otherEdges],'Topic',false),
-        simpleSection('Ongoing medium vessel occlusion trials','mt-ongoing',comp.ongoing,'Trial')
+        simpleSection('Additional evidence','mt-additional',[...comp.extra,...otherEdges],'Topic',false)
       ].filter(Boolean);
       if(!sections.length){
         results.replaceChildren(el('p','No matching evidence for the selected details.'));

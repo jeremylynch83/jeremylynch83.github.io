@@ -33,7 +33,7 @@ async function render(values){
 const find=(tree,id)=>tree.walk().find(el=>el.id===id);
 const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
 const cards=tree=>find(tree,'mt-guidelines').children.filter(x=>x.className==='mt-advice');
-const front=tree=>cards(tree).map(x=>x.dataset.row);
+const front=tree=>cards(tree).filter(x=>!x.dataset.relevance).map(x=>x.dataset.row);
 const source=id=>review.records[id].url;
 const visible=tree=>tree.tagName==='details'&&!tree.open?tree.querySelector('summary').textContent:tree._text+tree.children.map(visible).join(' ');
 test('recommendation first, applicable criteria and linked class in the same card',async()=>{
@@ -61,7 +61,7 @@ test('basilar severity, imaging thresholds, uncertainty and different guidelines
  assert.equal(front(await render({...c,nihss:10}))[0],'guide-24');
  assert.equal(front(await render({...c,brainstem:'yes'}))[0],'guide-49');
  const partial=await render({site:'ba',nihss:7,pc:6});
- assert.match(visible(partial),/Age not entered/);
+ assert.doesNotMatch(visible(partial),/Age not entered|Persistent occlusion not confirmed|Showing adult guideline populations/);
  assert.ok(!front(partial).includes('guide-49'));
  assert.match(visible(cards(partial)[0]),/if age ≥18 AND treatment start ≤24 hours from symptom onset AND prestroke mRS ≤1/);
  assert.doesNotMatch(partial.textContent,/Further criteria to check|Criteria met/);
@@ -73,7 +73,7 @@ test('recommendation quotations are verbatim, selectively bolded and never taken
  assert.ok(qb.textContent.includes('“'+q.text+'”'));
  assert.ok(qb.walk().some(el=>el.tagName==='strong'&&el.textContent===q.emphasis[0]));
  assert.equal(find(r,'mt-trials').querySelector('blockquote'),undefined);
- for(const group of ['mt-trials','mt-additional','mt-ongoing']){
+ for(const group of ['mt-trials','mt-additional']){
   const section=find(await render({...base,site:'m3'}),group);
   assert.equal(section.querySelector('blockquote'),undefined);
   assert.ok(section.children.filter(x=>x.tagName==='details').every(x=>!x.open));
@@ -104,7 +104,7 @@ test('anatomy, severity and time change reading order without losing a source',a
   const r=await render(state);
   assert.equal(front(r)[0],'guide-'+lead,JSON.stringify(c));
   const expected=engine.compare(data,state).guide.map(m=>m.row.id).sort();
-  const actual=find(r,'mt-guidelines').walk().map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
+  const actual=cards(r).map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
   assert.deepEqual(actual,expected);
  }
 });
@@ -154,8 +154,8 @@ const trialSummary=(tree,name)=>find(tree,'mt-trials').children.filter(x=>x.tagN
 test('missing basilar NIHSS shows distinct conditional directions, each from its own guideline',async()=>{
  const state={...base,site:'ba',pc:7,nihss:'',endClock:'treatment'};
  const r=await render(state);
- assert.deepEqual(front(r),['guide-24','guide-25','guide-47']);
- assert.deepEqual(cards(r).map(x=>x.dataset.tone),['support','uncertain','against']);
+ assert.deepEqual(front(r).slice(0,3),['guide-24','guide-25','guide-47']);
+ assert.deepEqual(cards(r).slice(0,3).map(x=>x.dataset.tone),['support','uncertain','against']);
  assert.equal(heading(cards(r)[0]),'Thrombectomy is recommended if NIHSS ≥10');
  assert.match(heading(cards(r)[1]),/uncertain if NIHSS 6–9$/);
  assert.match(heading(cards(r)[2]),/medical treatment alone.*if presentation ≤24 hours from last known well AND NIHSS ≤9/);
@@ -171,7 +171,8 @@ test('only pending criteria appear and no negative recommendation is inferred',a
  assert.doesNotMatch(heading(byRow(r,'guide-19')),/NIHSS|hours|age/);
  const changed=await render({...base,aspects:0,mass:'yes'});
  assert.ok(!front(changed).includes('guide-19'));
- assert.ok(!cards(changed).some(x=>x.dataset.tone==='against'));
+ assert.ok(!cards(changed).some(x=>!x.dataset.relevance&&x.dataset.tone==='against'));
+ assert.equal(byRow(changed,'guide-19').dataset.relevance,'different');
  const m3=await render({...base,site:'m3',severe:'yes'});
  assert.match(heading(byRow(m3,'guide-36')),/if favourable imaging AND poor response to intravenous thrombolysis$/);
  const m2=await render({...base,site:'m2'});
@@ -235,4 +236,57 @@ test('functional results, safety and imaging outcomes remain separate when trial
  const isolated=await render({...base,site:'ica-e'});
  assert.match(trialSummary(isolated,'SELECT2').textContent,/isolated cervical occlusion is unconfirmed/);
  assert.equal(trialSummary(isolated,'SELECT2').querySelector('strong').dataset.tone,'neutral');
+});
+
+
+test('NICE receives a high reading priority while specialised or current guidance remains first',async()=>{
+ for(const [input,lead,nice,maxIndex] of [
+  [{},16,13,1],
+  [{hours:9},17,14,1],
+  [{aspects:0},19,13,2],
+  [{hours:10,aspects:3},18,14,2],
+  [{site:'ba',pc:7,nihss:7,endClock:'treatment'},25,15,2],
+  [{site:'ba',pc:7,nihss:15,endClock:'treatment'},24,15,2],
+ ]){
+  const r=await render({...base,...input}),ids=front(r);
+  assert.equal(ids[0],'guide-'+lead,JSON.stringify(input));
+  assert.ok(ids.includes('guide-'+nice)&&ids.indexOf('guide-'+nice)<=maxIndex,JSON.stringify(ids));
+ }
+ const partial=front(await render({site:'m1'}));
+ assert.equal(partial[0],'guide-16');
+ assert.ok(partial.indexOf('guide-13')>=0&&partial.indexOf('guide-13')<=3);
+ const distal=await render({...base,site:'m2',m2position:'distal',dominance:'nondominant',disabling:'yes'});
+ assert.equal(front(distal)[0],'guide-30');
+ assert.equal(byRow(distal,'guide-13').dataset.relevance,'context');
+ assert.match(visible(byRow(distal,'guide-13')),/broader occlusion category/);
+});
+test('all anatomy-related recommendations are visible, with known differences last',async()=>{
+ for (const input of [
+  {site:'m1'}, {site:'m1',aspects:0},{site:'m1',hours:10},{site:'m1',nihss:3},
+  {site:'m2'}, {site:'m3'}, {site:'m3',response:'improved'}, {site:'m4'},
+  {site:'a1'}, {site:'a3'}, {site:'p2'}, {site:'ba',pc:7}, {site:'va'}, {site:'ba',pc:6,nihss:7}
+ ]){
+  const c={...base,...input},r=await render(c),shown=cards(r);
+  const expected=engine.compare(data,c).guide;
+  assert.deepEqual(shown.map(x=>x.dataset.row).filter(id=>id.startsWith('guide-')).sort(),expected.map(x=>x.row.id).sort());
+  let pastDifferent=false;
+  for(const card of shown){
+   const row=expected.find(m=>m.row.id===card.dataset.row);
+   if(!row)continue;
+   assert.equal(card.dataset.relevance==='different',row.status==='different');
+   if(row.status==='different'){
+    pastDifferent=true;
+    assert.match(visible(card),/Different criteria/);
+   }else assert.equal(pastDifferent,false,'non-conflicting guidance after different criteria');
+   assert.ok(card.children.includes(card.querySelector('h3')));
+  }
+  assert.equal(find(r,'mt-ongoing'),undefined);
+  assert.doesNotMatch(visible(r),/Showing adult guideline populations|Persistent occlusion not confirmed|Age not entered/);
+ }
+ const incomplete=await render({site:'ba',nihss:7,pc:7});
+ assert.doesNotMatch(incomplete.textContent,/Showing adult guideline populations|Persistent occlusion not confirmed|Age not entered/);
+ assert.match(heading(byRow(incomplete,'guide-25')),/if age ≥18/);
+ const m3=await render({...base,site:'m3'});
+ assert.equal(find(m3,'mt-ongoing'),undefined);
+ assert.ok(engine.compare(data,{...base,site:'m3'}).ongoing.length>0);
 });

@@ -121,7 +121,7 @@
     else if(anterior){
       if(low)order.push(53,54,55);
       order.push(16,17,18,19,20,21);
-      if(core||c.imaging==='ctp')order.push(41,42,44,43);
+      if(core||!known(c.aspects)||c.imaging==='ctp')order.push(41,42,44,43);
       order.push(13,14,7,8,9,10,51);
     }
     const pos=i=>order.includes(i)?order.indexOf(i):100+i;
@@ -135,17 +135,20 @@
       const otherWindow=timeRule?.status==='check'&&timeRule.outside;
       const uncertainScope=(c.site==='m2'&&[7,8,13,14,51,53,54,55,63].includes(i))||
         (['p2','p3'].includes(c.site)&&i===15);
+      // Lower confidence in relevance is separate from the source's direction.
+      const broader={...m,contextual:true,
+        broaderAnatomy:uncertainScope};
       if(m.status==='different')different.push(m);
       else if(relatedIds.has(i)){
         if((i===27&&c.tandem!=='yes')||
            (i===26&&c.device!=='stent-retriever')||(i===63&&c.strokeCentre!=='yes')||
-           (i===12&&m.status!=='consistent')||otherWindow||uncertainScope)more.push(m);
+           (i===12&&m.status!=='consistent')||otherWindow||uncertainScope)more.push(broader);
         else related.push(m);
       }
       else if(beyond||otherWindow||uncertainScope||(i===49&&c.brainstem!=='yes')||
               (i===48&&!known(c.pc))||(!order.includes(i))||
-              ([41,42,44].includes(i)&&!core)||(i===43&&c.imaging!=='ctp')||
-              (i===51&&low&&anterior))more.push(m);
+              ([41,42,44].includes(i)&&known(c.aspects)&&!core)||(i===43&&c.imaging!=='ctp')||
+              (i===51&&low&&anterior))more.push(broader);
       else active.push(m);
     }
     // Show the clinically important alternatives together. A different grade is
@@ -161,6 +164,7 @@
         if(c.site==='m2'&&[22,23,29,30,31,32,33,34].includes(n))return 1;
         if([35,36,37,38,39,40].includes(n))return 1;
         if(!anterior&&n===23)return 2;
+        if([13,14,15].includes(n))return 2; // NICE: UK relevance after pathology-specific statements.
         if(anterior&&[16,17,18,19,20,21,41,42,43,44].includes(n))return 1;
         return 3;
       };
@@ -168,13 +172,18 @@
         pos(aID)-pos(bID)||quality(a)-quality(b)||aID-bID;
     };
     active.sort(compare);
-    const frontLimit=3;
+    // When few inputs are entered many disease-specific alternatives may remain.
+    // Keep the UK recommendation within the first four cards if its scope and
+    // time window have not been set aside for qualification.
+    const isNice=m=>[13,14,15].includes(m.row.row);
+    if(active.findIndex(isNice)>3){
+      const rest=active.filter(m=>!isNice(m));
+      active.splice(0,active.length,...rest.slice(0,3),...active.filter(isNice),...rest.slice(3));
+    }
     for(const m of active){
-      const group=m.row.values.Guideline;
-      // Keep repeated versions of the same M2 advice available in the details.
+      // Table restatements remain visible, after the main-text recommendations.
       const repeat={32:29,33:30,34:31}[m.row.row];
-      if(main.length>=frontLimit||(repeat&&main.some(x=>x.row.row===repeat))||
-        (main.filter(x=>x.row.values.Guideline===group).length>=2&&!low))more.push(m);
+      if(repeat&&active.some(x=>x.row.row===repeat))more.push({...m,contextual:false});
       else main.push(m);
     }
     for(const m of edges){
@@ -191,15 +200,16 @@
       const ageOrder=c.age<1?[58,60]:c.age>=6?[59,60,58]:[60,58];
       main.sort((a,b)=>ageOrder.indexOf(a.row.row)-ageOrder.indexOf(b.row.row));
     }
-    more.sort(compare);
     const explicit=related.filter(m=>[27,56,57,58,59,60,61,62,63].includes(m.row.row));
     for(const m of explicit){
       if(c.site!=='ica-e'&&!beyond)main.push(m);
-      else more.push(m);
+      else more.push({...m,contextual:true});
     }
     const other=related.filter(m=>!explicit.includes(m));
     if(!beyond)main.push(...other.filter(m=>m.row.row===12));
-    more.push(...other.filter(m=>beyond||m.row.row!==12));
+    more.push(...other.filter(m=>beyond||m.row.row!==12).map(m=>({...m,contextual:true})));
+    more.sort(compare);
+    different.sort(compare);
     return {main,more,different,notes,beyond};
   }
 
