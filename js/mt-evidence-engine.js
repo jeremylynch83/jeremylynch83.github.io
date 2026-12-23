@@ -208,6 +208,11 @@
     return (r.min==null||(r.minOpen?value>r.min:value>=r.min)) && (r.max==null||(r.maxOpen?value<r.max:value<=r.max));
   }
   function check(r,c) {
+    const result=evaluate(r,c);
+    // Keep the active child rule for site-specific conditional text.
+    return result.rule?result:{...result,rule:r};
+  }
+  function evaluate(r,c) {
     if (r.type==='manual') return {...state('check',r.label),manual:true};
     if (r.type==='forSite') return c.site===r.site?{...check(r.child,c),manual:false}:{...state('consistent','Criterion applies only to '+r.site),notApplicable:true};
     if (r.type==='any'||r.type==='all') {

@@ -206,36 +206,29 @@
       .replace(' + 8',' and §1.4.8').replace('Abstract • direct admission','Direct admission');
     return source+' · '+location;
   }
-  function unresolved(m,c){
-    const names=new Set();
-    function collect(item){
-      if(item.manual||item.notApplicable||item.status!=='check')return;
-      if(item.children){item.children.forEach(collect);return;}
-      if(item.time){
-        const start=item.starts.map(x=>x==='onset'?'symptom onset':plain(x)).join(' or ');
-        const end=item.ends.map(x=>x==='treatment'?'treatment start':plain(x)).join(' or ');
-        names.add(!G.known(c.hours)?'elapsed time':'time from '+start+' to '+end);
-      }else if(item.field){
-        const name=window.MTEvidence.labels[item.field]||item.field;
-        names.add(plain(name));
-      }else if(!/Age not entered|not confirmed/.test(item.label))names.add(plain(item.label));
-    }
-    m.checks.forEach(collect);
-    return [...names];
-  }
-  function summaryLine(m,c){
-    if(m.status==='different'){
+  function recommendation(card,m,c,summary){
+    const different=m.status==='different';
+    const pending=G.remaining(m,c);
+    if(different){
       const differences=m.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
-      return el('p','Criteria differ · '+differences.join(' · '),'mt-diff');
+      card.append(el('p','Criteria differ · '+differences.join(' · '),'mt-diff'));
     }
-    const missing=unresolved(m,c);
-    if(!missing.length)return null;
-    return el('p','Unconfirmed · '+missing.join(' · '),'mt-missing');
+    const h=el('h3');
+    const lead=pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
+    h.append(el('strong',lead||summary.action));
+    if(pending.length){
+      // Keep conditional phrasing attached to the action, even on a small screen.
+      const intro=/\bif\b/.test(lead||summary.action)?' · also requires ':' if ';
+      h.append(el('span',intro+pending.join(' AND '),'mt-condition'));
+    }
+    card.append(h);
+    card.append(el('p',(lead&&G.population[m.row.row]||'')+summary.scope,'mt-scope'));
   }
   function guidelineCard(m,c){
     const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
     const card=el('article',null,'mt-advice');
     card.dataset.row=row.id;
+    card.dataset.tone=G.directions[row.id];
     const header=el('div',null,'mt-citation');
     header.append(link(sourceTitle(row),p.url));
     let grade=v['Class / evidence']||v['Grade or design'];
@@ -245,11 +238,7 @@
     const readable=gradeText(grade);
     if(readable)header.append(el('span',readable,'mt-strength'));
     card.append(header);
-    const missing=summaryLine(m,c);
-    if(m.status==='different')card.append(missing);
-    const h=el('h3');h.append(el('strong',summary.action));card.append(h);
-    card.append(el('p',summary.scope,'mt-scope'));
-    if(missing&&m.status!=='different')card.append(missing);
+    recommendation(card,m,c,summary);
     if(row.id==='guide-19'&&c.aspects===0)card.append(el('p','ASPECTS 0 is grouped with scores 1 and 2. There is no separate recommendation for score 0.','mt-qualifier'));
     if(row.id==='guide-29'&&c.dominance==='exact50')card.append(el('p','This source usually defines dominance as more than 50% of the territory. The American guideline includes exactly 50%.','mt-qualifier'));
     if(row.id==='guide-54'||row.id==='guide-55')card.append(el('p','Expert opinion from 2019, before the MILD-MT trial.','mt-qualifier'));
@@ -321,19 +310,38 @@
     }
     return s;
   }
-  function renderTrials(comp,data,edges){
+  function renderTrials(comp,data,edges,c){
     if(!comp.trial.length&&!edges.length)return null;
     const s=section('Randomised trial evidence','mt-trials');
+    s.append(el('p','Overall trial results · Thrombectomy versus control. The comparison below covers the entered criteria only.','mt-case-note'));
     const groups=by(sorted(comp.trial),'Trial paper'),contexts=by(sorted(edges),'Original source');
     for(const trial of new Set([...groups.keys(),...contexts.keys()])){
       const matches=groups.get(trial)||[],contextRows=contexts.get(trial)||[];
       const outcomes=data.result.rows.filter(x=>x.values['Trial paper']===trial);
-      const d=details(trial);
-      if(outcomes.length){
-        const v=outcomes[0].values;
-        const numerical=v.Estimate&&v.Estimate!=='·'?G.measure(v.Measure)+' '+v.Estimate:v['EVT / control'];
-        d.querySelector('summary').append(el('span',' · '+plain(v.Outcome)+' · '+numerical,'mt-muted'));
+      const info=G.trials[trial];
+      const d=details(trial+' ('+info.year+')');
+      const head=d.querySelector('summary');
+      const match=matches[0]; // grouped in order of closest comparison
+      const outside=match.status==='different';
+      const isolated=c.site==='ica-e';
+      const tone=info.result===G.favours?'support':info.result===G.neutral?'neutral':'uncertain';
+      const finding=el('strong',info.result,'mt-finding');
+      finding.dataset.tone=outside||isolated?'neutral':tone;
+      head.append(finding);
+      const relevance=el('span',null,'mt-relevance');
+      if(isolated)relevance.append(el('strong','Evidence for isolated cervical occlusion is unconfirmed. '));
+      relevance.append(displayStatus(match));
+      if(outside){
+        const criteria=match.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
+        relevance.append(el('span',(matches.length>1?'Example group · ':'')+criteria.join(' · ')));
       }
+      head.append(relevance);
+      if(info.note)head.append(el('span',info.note,'mt-trial-note'));
+      for(const outcome of outcomes)head.append(el('span',G.trialEstimate(outcome),'mt-estimate'));
+      const safety=G.trialSafety(outcomes[0]);
+      if(safety)head.append(el('span',safety,'mt-safety'));
+      sourceLink(d,'Original '+(trial==='DISTALS'?'conference abstract':'publication'),outcomes[0].links['Trial paper']);
+      if(trial==='DAWN')d.append(el('p','For functional independence, the abstract reports a 95% credible interval of 24 to 44 percentage points. The results text gives 21 to 44.','mt-qualifier'));
       for(const m of matches){
         const row=m.row,v=row.values;
         const card=el('article',null,'mt-record');
@@ -343,7 +351,7 @@
       }
       for(const result of outcomes){
         const card=record(result,['N','EVT / control','Measure','Estimate','95% CI or CrI','P or Pr','Mortality','sICH','Analysis and safety'],result.values.Outcome);
-        sourceLink(card,'Original trial results',result.links['Trial paper']);d.append(card);
+        d.append(card);
       }
       for(const m of contextRows)d.append(contextCard(m));
       s.append(d);
@@ -392,6 +400,10 @@
           if(kind==='guide'&&!G.descriptions[row.id])throw Error('Missing recommendation '+row.id);
         }
       }
+      for(const row of map.trial.rows){
+        const name=row.values['Trial paper'];
+        if(!G.trials[name]||!map.result.rows.some(x=>x.values['Trial paper']===name))throw Error('Missing trial result '+name);
+      }
       passages=review.records;
       return {raw:x,map};
     }).catch(e=>{dataPromise=null;throw e;});
@@ -417,7 +429,7 @@
       // non-guideline contexts retain their actual study type.
       const sections=[
         renderGuidelines(comp,c,guideEdges),
-        renderTrials(comp,map,trialEdges),
+        renderTrials(comp,map,trialEdges,c),
         simpleSection('Additional evidence','mt-additional',[...comp.extra,...otherEdges],'Topic',false),
         simpleSection('Ongoing medium vessel occlusion trials','mt-ongoing',comp.ongoing,'Trial')
       ].filter(Boolean);

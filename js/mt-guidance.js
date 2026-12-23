@@ -232,5 +232,162 @@
       .replace(/Δ/g,'difference').replace(/\b(?:see |and )?(?:U4|Z17|Z19)\b/g,'').replace(/\s*[•·]\s*$/,'').trim();
   }
   const measure=value=>plain(value).replace(/\bOR\b/g,'odds ratio');
-  return {descriptions,quotedRows,triage,plain,measure,known};
+
+  // Direction is specific to the recommendation, not implied by its grade.
+  // A Class 2b statement may describe uncertainty rather than support treatment.
+  const directions={};
+  function direction(tone,ids){
+    for(const id of ids)directions[typeof id==='number'?'guide-'+id:id]=tone;
+  }
+  direction('support',[13,14,16,17,18,19,20,22,24,29,32,41,42,43,51,'edge-59']);
+  direction('consider',[7,8,9,10,11,15,21,27,30,33,36,38,40,45,46,52,54,62,'edge-58','edge-60']);
+  direction('against',[23,31,34,35,37,39,47,49]);
+  direction('uncertain',[12,25,44,48,55]);
+  direction('context',[26,28,50,53,56,57,58,59,60,61,63,'edge-29']);
+
+  // Derive the remaining conditions from the very same comparison tree as the
+  // detailed checks. Drop rejected alternatives and whole satisfied branches.
+  const conditionTerms={
+    mass:'no significant mass effect',severe:'severe deficit',favourable:'favourable imaging',
+    salvage:'salvageable tissue',limited:'limited established infarction',largeTerritory:'large territory at risk',
+    function:'independent baseline function',isolated:'isolated culprit occlusion',
+    clinicalStatus:'clinical status and infarct extent reviewed',pmiFavourable:'favourable Pons-Midbrain Index',
+    canadaTissue:'Canadian tissue criteria met',accessibility:'accessible target',strokeCentre:'direct admission to a thrombectomy centre',
+    tandem:'tandem occlusion',brainstem:'very extensive bilateral or brainstem injury',device:'stent retriever planned'
+  };
+  function setCondition(r,c){
+    const first=r.values[0];
+    switch(r.field){
+      case 'disabling':return first==='yes'?'disabling deficit':'non-disabling deficit';
+      case 'ivt':return first==='ineligible'?'ineligible for intravenous thrombolysis':'eligible for or given intravenous thrombolysis';
+      case 'response':return first==='poor'?'poor response to intravenous thrombolysis':'deterioration despite intravenous thrombolysis';
+      case 'imaging':return first==='ncct'?'non-contrast CT or MRI':r.values.length===1?'CT perfusion':'CT or MR perfusion';
+      case 'm2position':return first+' M2';
+      case 'dominance':
+        if(c.dominance==='exact50')return 'the source’s definition of '+(first==='dominant'?'dominance':'non-dominance'+(r.values.length>1?' or codominance':''))+' is met at 50%';
+        if(first==='dominant')return 'M2 supplies '+(r.values.includes('exact50')?'≥50%':'>50%')+' of the middle cerebral artery territory';
+        return r.values.length>1?'non-dominant or codominant M2':'non-dominant M2';
+      default:return conditionTerms[r.field];
+    }
+  }
+  function interval(r){
+    const {min,max,minOpen,maxOpen}=r;
+    if(min===max)return String(min);
+    if(max==null)return (minOpen?'>':'≥')+min;
+    if(min===0)return (maxOpen?'<':'≤')+max;
+    if(!minOpen&&!maxOpen)return min+'–'+max;
+    return (minOpen?'>':'≥')+min+' and '+(maxOpen?'<':'≤')+max;
+  }
+  function condition(item,c,id){
+    if(item.status!=='check'||item.manual||item.notApplicable)return '';
+    const r=item.rule;
+    if(!r)return item.label==='Age of at least 28 days'?'age ≥28 days':'';
+    if(item.children){
+      const parts=item.children.map(x=>condition(x,c,id)).filter(Boolean);
+      return parts.length<2?(parts[0]||''):'('+parts.join(r.type==='any'?' OR ':' AND ')+')';
+    }
+    if(item.time){
+      const start=r.starts.includes('lkw')?'last known well':'symptom onset';
+      const end={presentation:'presentation',assessment:'assessment',treatment:'treatment start'}[r.ends[0]];
+      return end+' '+interval(r)+' hours from '+start;
+    }
+    if(r.type==='range'){
+      if(['guide-31','guide-34'].includes(id)&&r.field==='nihss')return 'low stroke severity';
+      const label={age:'age',mrs:'prestroke mRS',aspects:'ASPECTS',nihss:'NIHSS',pc:'posterior circulation ASPECTS',mismatch:'perfusion mismatch'}[r.field];
+      return label+' '+interval(r)+(r.field==='mismatch'?' mL':'');
+    }
+    if(r.type!=='set')return '';
+    // SVIN stresses tissue salvageability without making it a prerequisite.
+    if(id==='guide-29'&&r.field==='salvage')return '';
+    if(id==='guide-11'&&r.field==='favourable')return 'favourable posterior circulation ASPECTS';
+    return setCondition(r,c);
+  }
+  function remaining(m,c){
+    if(m.status==='different')return [];
+    return m.checks.map(x=>condition(x,c,m.row.id)).filter(Boolean);
+  }
+  // Use shorter leads when the unresolved criteria immediately follow.
+  // The full population and qualifications are still displayed underneath.
+  const conditionalActions={
+    8:'Consider thrombectomy',9:'Consider thrombectomy regardless of core volume',
+    10:'Consider thrombectomy',11:'Consider thrombectomy',13:'Offer thrombectomy as soon as possible',
+    14:'Offer thrombectomy as soon as possible',15:'Consider thrombectomy as soon as possible',
+    18:'Thrombectomy is recommended for selected patients',19:'Thrombectomy is reasonable for selected patients',
+    20:'Thrombectomy is reasonable',21:'Thrombectomy may be reasonable',
+    22:'Thrombectomy is reasonable despite uncertain benefit',
+    24:'Thrombectomy is recommended',29:'Thrombectomy is reasonable',30:'Thrombectomy may be considered',
+    31:'Routine thrombectomy is not recommended',34:'Routine thrombectomy is not recommended',
+    37:'Routine thrombectomy is not recommended',39:'Routine thrombectomy is not recommended',
+    41:'Thrombectomy is recommended',42:'Thrombectomy is recommended',
+    44:'The benefit of thrombectomy is uncertain',51:'Offer thrombectomy'
+  };
+  // Retain the source population when a shortened lead omits a qualifier.
+  const population={
+    8:'When intravenous thrombolysis is contraindicated. ',
+    9:'6–12 hours since last known well. ',
+    10:'12–24 hours since last known well with perfusion mismatch >15 mL. ',
+    11:'Within 12 hours of onset. ',13:'Within 6 hours of onset. ',
+    18:'ASPECTS 3–5. ',19:'ASPECTS 0–2. ',24:'Within 24 hours of symptom onset. ',
+    29:'Disabling proximal or dominant M2 occlusion. ',
+    30:'Distal, codominant or non-dominant M2 occlusion. ',
+    34:'Non-dominant or low-severity M2 occlusion. ',
+    41:'ASPECTS 0–5 on non-contrast CT or MRI. ',
+    42:'ASPECTS 3–5 on non-contrast CT or MRI. ',44:'ASPECTS 0–2. '
+  };
+  // Publication years and conclusions refer to the randomised comparison.
+  // Preserve co-primary outcomes, endpoint changes and separate safety findings.
+  const trials={};
+  function trial(name,year,result,note='',safety=''){
+    trials[name]={year,result,note,safety};
+  }
+  const favours='Favours thrombectomy',neutral='No demonstrated functional benefit';
+  trial('MILD-MT',2026,favours,'Mild stroke with substantial tissue at risk on perfusion imaging.','Serious procedure-related complications in 19 of 144 assigned to thrombectomy.');
+  trial('DAWN',2018,favours,'Both co-primary outcomes favoured thrombectomy.');
+  trial('DEFUSE 3',2018,favours);
+  trial('MR CLEAN-LATE',2023,favours);
+  trial('RESCUE-Japan LIMIT',2022,favours);
+  trial('SELECT2',2023,favours);
+  trial('ANGEL-ASPECT',2023,favours);
+  trial('TENSION',2023,favours);
+  trial('LASTE',2024,favours);
+  trial('TESLA',2024,neutral,'The prespecified Bayesian threshold for superiority was not reached.');
+  trial('BEST',2020,'Inconclusive','No clear benefit by intention to treat. Early termination and crossover limited interpretation.');
+  trial('BASICS',2021,neutral);
+  trial('ATTENTION',2022,favours);
+  trial('BAOCHE',2022,favours,'Benefit on the revised primary outcome. The original outcome showed no clear difference.');
+  trial('ESCAPE-MeVO',2025,neutral);
+  trial('DISTAL',2025,neutral);
+  trial('DISCOUNT',2026,neutral,'Stopped early for futility and safety concerns.');
+  trial('ORIENTAL-MeVO',2026,favours,'Prespecified alternative endpoint in moderate to severe stroke.');
+  trial('LATE-MT',2026,favours,'Selected patients at 24–72 hours with salvageable tissue.');
+  trial('DISTALS',2026,'Improved reperfusion','Conference abstract. Functional benefit remains uncertain. Disability at 90 days was a secondary outcome.');
+
+  function trialEstimate(row){
+    const v=row.values,ci=v['95% CI or CrI'];
+    const prefix={21:'Revised primary outcome · ',22:'Original outcome · '}[row.row]||'';
+    const endpoint=plain(v.Outcome).replace(' • ',' at ');
+    const values=v['EVT / control'];
+    const arms=values.includes('%')?' · '+values.replace(' / ',' vs '):'';
+    if(v.Estimate==='·')return endpoint+arms+' · P'+v['P or Pr'];
+    const credible=ci.endsWith(' CrI');
+    const units=row.row===9?' percentage points':'';
+    const effect=measure(v.Measure).replace(' (percentage points)','')+' '+v.Estimate+units;
+    const bounds=ci==='·'?'':' (95% '+(credible?'credible':'confidence')+' interval '+ci.replace(' CrI','')+')';
+    return prefix+endpoint+arms+' · '+effect+bounds+(row.row===9?' in the abstract':'');
+  }
+  function trialSafety(row){
+    const v=row.values,info=trials[v['Trial paper']];
+    const percentages=value=>value.split(' / ').map(x=>x+'%').join(' vs ');
+    const findings=[];
+    if(info.safety)findings.push(info.safety);
+    if([23,27].includes(row.row))findings.push('90-day mortality '+percentages(v.Mortality));
+    // The source uses counts for MILD-MT, as-treated rates for DISCOUNT and
+    // intention-to-treat rates for DISTALS. BEST has no indexed bleeding rate.
+    if(v.sICH!=='·'){
+      const bleeding=row.row===7?'3 cases in each arm':percentages(v.sICH.replace(/ as treated| • ITT/,''));
+      findings.push('Symptomatic intracranial haemorrhage '+bleeding+(row.row===25?' (as treated)':''));
+    }
+    return findings.join(' · ').replace('. · ','. ');
+  }
+  return {descriptions,quotedRows,triage,plain,measure,known,directions,conditionalActions,population,remaining,trials,trialEstimate,trialSafety,favours,neutral};
 });

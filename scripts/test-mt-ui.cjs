@@ -63,7 +63,7 @@ test('basilar severity, imaging thresholds, uncertainty and different guidelines
  const partial=await render({site:'ba',nihss:7,pc:6});
  assert.match(visible(partial),/Age not entered/);
  assert.ok(!front(partial).includes('guide-49'));
- assert.match(visible(cards(partial)[0]),/Unconfirmed .*elapsed time/);
+ assert.match(visible(cards(partial)[0]),/if age ≥18 AND treatment start ≤24 hours from symptom onset AND prestroke mRS ≤1/);
  assert.doesNotMatch(partial.textContent,/Further criteria to check|Criteria met/);
 });
 test('recommendation quotations are verbatim, selectively bolded and never taken from trial reports',async()=>{
@@ -146,4 +146,93 @@ test('NICE proximal posterior assessment includes the limited infarct criterion'
  const state={...base,site:'ba',salvage:'yes',clinicalStatus:'yes',endClock:'treatment'};
  assert.equal(engine.review('guide',15,{...state,limited:'no'}).status,'different');
  assert.equal(engine.review('guide',15,{...state,limited:null}).status,'check');
+});
+
+const heading=card=>card.querySelector('h3').textContent;
+const byRow=(tree,id)=>find(tree,'mt-guidelines').walk().find(x=>x.dataset.row===id);
+const trialSummary=(tree,name)=>find(tree,'mt-trials').children.filter(x=>x.tagName==='details').map(x=>x.querySelector('summary')).find(x=>x.textContent.startsWith(name+' ('));
+test('missing basilar NIHSS shows distinct conditional directions, each from its own guideline',async()=>{
+ const state={...base,site:'ba',pc:7,nihss:'',endClock:'treatment'};
+ const r=await render(state);
+ assert.deepEqual(front(r),['guide-24','guide-25','guide-47']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.tone),['support','uncertain','against']);
+ assert.equal(heading(cards(r)[0]),'Thrombectomy is recommended if NIHSS ≥10');
+ assert.match(heading(cards(r)[1]),/uncertain if NIHSS 6–9$/);
+ assert.match(heading(cards(r)[2]),/medical treatment alone.*if presentation ≤24 hours from last known well AND NIHSS ≤9/);
+ assert.equal(cards(r)[2].querySelector('a').href,source('guide-47'));
+ const complete=await render({...state,nihss:10});
+ assert.doesNotMatch(heading(cards(complete)[0]),/ if /);
+ assert.ok(!front(complete).includes('guide-47'));
+ assert.ok(!front(await render({...state,pc:6})).includes('guide-47'));
+});
+test('only pending criteria appear and no negative recommendation is inferred',async()=>{
+ const r=await render({...base,aspects:0,mass:''});
+ assert.match(heading(byRow(r,'guide-19')),/reasonable.* if no significant mass effect$/);
+ assert.doesNotMatch(heading(byRow(r,'guide-19')),/NIHSS|hours|age/);
+ const changed=await render({...base,aspects:0,mass:'yes'});
+ assert.ok(!front(changed).includes('guide-19'));
+ assert.ok(!cards(changed).some(x=>x.dataset.tone==='against'));
+ const m3=await render({...base,site:'m3',severe:'yes'});
+ assert.match(heading(byRow(m3,'guide-36')),/if favourable imaging AND poor response to intravenous thrombolysis$/);
+ const m2=await render({...base,site:'m2'});
+ assert.match(heading(byRow(m2,'guide-23')),/distal M2 OR \(proximal M2 AND non-dominant or codominant M2\)/);
+ const p=await render({...base,site:'p2'});
+ assert.match(heading(byRow(p,'guide-40')),/\(severe deficit AND disabling deficit\) OR ineligible for intravenous thrombolysis/);
+ const partial=await render({...base,site:'p2',severe:'no'});
+ assert.match(heading(byRow(partial,'guide-40')),/if ineligible for intravenous thrombolysis$/);
+ const enough=await render({...base,site:'p2',ivt:'ineligible'});
+ assert.doesNotMatch(heading(byRow(enough,'guide-40')),/ if /);
+});
+test('all guideline cards have a direction, no missing or raw conditions across anatomies',async()=>{
+ const seen=new Set();
+ for(const site of ['m1','ica-e','m2','m3','m4','a1','a2','a3','p1','p2','p3','ba','biva','va']){
+  const r=await render({site});
+  for(const x of find(r,'mt-guidelines').walk().filter(x=>x.dataset.row)){
+   seen.add(x.dataset.row);
+   assert.ok(x.dataset.tone,x.dataset.row);
+   assert.doesNotMatch(heading(x),/undefined|null|\b(?:lkw|LKW|IVT|ctp|mrp|pmiFavourable)\b/);
+  }
+ }
+ assert.deepEqual(Object.keys(guidance.directions).sort(),Object.keys(guidance.descriptions).sort());
+ assert.ok(seen.size>=49);
+});
+test('every RCT has a visible year, conclusion, effect and relevance, with a linked original',async()=>{
+ const seen=new Set();
+ for(const site of ['m1','m2','m3','ba']){
+  const r=await render({...base,site});
+  const trials=find(r,'mt-trials').children.filter(x=>x.tagName==='details');
+  for(const d of trials){
+   assert.equal(d.open,false);
+   const head=d.querySelector('summary'),name=head._text.split(' (')[0];
+   seen.add(name);
+   assert.match(head._text,/\(20\d\d\)$/);
+   assert.ok(head.querySelector('strong').textContent);
+   assert.ok(head.walk().some(x=>x.className==='mt-status'));
+   assert.match(head.textContent,/95% (?:confidence|credible) interval|86.3% vs 27.7%/);
+   assert.doesNotMatch(head.textContent,/undefined|null|%%|\b(?:sICH|EVT|LKW|IVT|ITT)\b/);
+   const rows=data.sheets.find(x=>x.id==='result').rows.filter(x=>x.values['Trial paper']===name);
+   assert.equal(d.querySelector('a').href,rows[0].links['Trial paper']);
+   assert.equal(head.walk().filter(x=>x.className==='mt-estimate').length,rows.length);
+  }
+ }
+ assert.deepEqual([...seen].sort(),Object.keys(guidance.trials).sort());
+ assert.equal(seen.size,20);
+});
+test('functional results, safety and imaging outcomes remain separate when trial details are closed',async()=>{
+ const r=await render({...base,site:'m3'});
+ for(const trial of ['ESCAPE-MeVO','DISTAL','DISCOUNT'])assert.equal(trialSummary(r,trial).querySelector('strong').textContent,'No demonstrated functional benefit');
+ assert.match(trialSummary(r,'ORIENTAL-MeVO').textContent,/Favours thrombectomy.*58.6% vs 46.6%.*1.07 to 1.44.*4.7% vs 2.2%/);
+ assert.match(trialSummary(r,'DISCOUNT').textContent,/11% vs 3% \(as treated\)/);
+ assert.match(trialSummary(r,'ESCAPE-MeVO').textContent,/mortality 13.3% vs 8.4%/);
+ assert.match(trialSummary(r,'DISTALS').textContent,/Improved reperfusion.*Functional benefit remains uncertain/);
+ const late=await render({...base,hours:35});
+ assert.match(trialSummary(late,'LATE-MT').textContent,/Favours thrombectomy.*mortality 6.0% vs 1.8%.*4.8% vs 0%/);
+ assert.match(trialSummary(late,'DAWN').textContent,/credible interval 1.1 to 3.0.*credible interval 24 to 44/);
+ assert.match(trialSummary(late,'TESLA').textContent,/No demonstrated functional benefit.*Bayesian/);
+ const ba=await render({...base,site:'ba'});
+ assert.match(trialSummary(ba,'BAOCHE').textContent,/Revised primary outcome.*1.81.*Original outcome.*1.21/);
+ assert.match(trialSummary(ba,'BEST').textContent,/Inconclusive/);
+ const isolated=await render({...base,site:'ica-e'});
+ assert.match(trialSummary(isolated,'SELECT2').textContent,/isolated cervical occlusion is unconfirmed/);
+ assert.equal(trialSummary(isolated,'SELECT2').querySelector('strong').dataset.tone,'neutral');
 });
