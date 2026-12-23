@@ -15,19 +15,21 @@ class Element {
  focus(){}
  scrollIntoView(){}
 }
-async function render(values){
+async function render(values,capture=null){
  const form=new Element('form'),results=new Element('section'),errors=new Element('div'),workspace=new Element('section');
- const state={site:'',confirmed:'',age:'',nihss:'',mrs:'',aspects:'',hours:'', ...values};
+ const {confirmed:legacyEngineFixture,...formValues}=values;
+ const state={site:'',age:'',nihss:'',mrs:'',aspects:'',hours:'', ...formValues};
  const fields=Object.keys(state).map(name=>({name,value:String(state[name]),type:name==='flags'?'checkbox':['age','nihss','aspects','hours','pc','platelets','mismatch','core','diameter','ratio','territory','tmax4','pmi'].includes(name)?'number':'select',checked:name==='flags',checkValidity:()=>true}));
  form.elements=Object.fromEntries(fields.map(x=>[x.name,x]));
  form.querySelectorAll=selector=>selector==='[data-site]'?[]:fields;
  form.closest=()=>workspace;
  const document={getElementById:id=>({'mt-form':form,'mt-case-results':results,'mt-errors':errors})[id],
    createElement:tag=>new Element(tag),createTextNode:t=>{const e=new Element('#text');e.textContent=t;return e;}};
- const context=vm.createContext({document,window:{MTEvidence:engine,MTGuidance:guidance},console,fetch:async(url)=>({ok:true,json:async()=>url.includes('/passages.json')?review:data}),setTimeout});
+ const context=vm.createContext({document,window:{MTEvidence:{...engine,compare:(data,c)=>{if(capture)capture.case=c;return engine.compare(data,c);}},MTGuidance:guidance},console,fetch:async(url)=>({ok:true,json:async()=>url.includes('/passages.json')?review:data}),setTimeout});
  vm.runInContext(ui,context);
  await form.handlers.submit({preventDefault(){}});
- assert.equal(errors.hidden,true,errors.textContent);
+ if(capture)capture.error=errors.hidden?null:errors.textContent;
+ else assert.equal(errors.hidden,true,errors.textContent);
  return results;
 }
 const find=(tree,id)=>tree.walk().find(el=>el.id===id);
@@ -185,7 +187,7 @@ test('isolated cervical carotid disease, children and very late presentations do
  const late=await render({...base,hours:32,startClock:'lkw'});
  assert.equal(front(late).length,0);assert.match(visible(late),/beyond 24 hours/);
  assert.ok(late.textContent.includes('LATE-MT'));
- const resolved=await render({site:'m3',confirmed:'resolved',age:65});
+ const resolved=await render({site:'resolved',age:65});
  assert.equal(find(resolved,'mt-trials'),undefined);
  assert.equal(find(resolved,'mt-ongoing'),undefined);
 });
@@ -680,6 +682,42 @@ test('paediatric treatment pathways retain timing, specialist experience and sal
  assert.equal(owner(younger,'edge-60').dataset.tone,'support');
  assert.ok(pending(byRow(younger,'edge-60')).includes('neurointerventionalist with paediatric experience'));
  assert.equal(owner(await render({...child,age:3,salvage:'no'}),'edge-60').dataset.tone,'uncertain');
- const recanalised=await render({...child,confirmed:'resolved'});
+ const recanalised=await render({...child,site:'resolved'});
  assert.equal(owner(recanalised,'edge-59').dataset.tone,'uncertain');
+});
+
+test('single current occlusion selector preserves confirmed, uncertain, absent, multiple and recanalised states',async()=>{
+ const html=fs.readFileSync(__dirname+'/../scripts/mt-form.html','utf8');
+ assert.match(html,/Current confirmed occlusion location/);
+ assert.doesNotMatch(html,/name="confirmed"|Current vascular imaging/);
+ const formSites=[...html.match(/<select id="site"[^>]*>([\s\S]*?)<\/select>/)[1].matchAll(/<option value="([^"]+)"/g)].map(x=>x[1]);
+ const nonTargets={none:'absent',resolved:'resolved',suspected:'suspected',multi:'multiple'};
+ for(const site of formSites){
+  const c={};
+  const r=await render({site,age:65},c);
+  assert.equal(c.error,null,site);
+  assert.equal(c.case.confirmed,nonTargets[site]||'confirmed',site);
+  assert.equal(c.case.site,site==='resolved'?'none':site);
+  if(Object.hasOwn(nonTargets,site)){
+   assert.equal(find(r,'mt-trials'),undefined,site);
+   const matched=engine.compare(data,c.case);
+   assert.equal(matched.activeTarget,false,site);
+   assert.equal(matched.guide.length,0,site);
+   if(site==='resolved')assert.ok(matched.edge.some(x=>x.row.id==='edge-53'));
+   if(site==='none')assert.ok(!matched.edge.some(x=>x.row.id==='edge-53'));
+  }else{
+   assert.equal(engine.compare(data,c.case).activeTarget,true,site);
+   assert.ok(find(r,'mt-trials'),site);
+  }
+ }
+ for(const site of Object.keys(nonTargets)){
+  const r=await render({site,age:10});
+  const guide=find(r,'mt-guidelines');
+  assert.ok(!guide||guide.children.every(x=>x.dataset.tone!=='support'),site);
+ }
+ const conflict={};await render({site:'m1',flags:'recanalised'},conflict);
+ assert.match(conflict.error,/Documented recanalisation and persistent occlusion both selected/);
+ const unselected={};await render({},unselected);assert.match(unselected.error,/Select a location/);
+ const flagged={};await render({site:'none',flags:'recanalised'},flagged);
+ assert.equal(flagged.case.confirmed,'resolved');
 });

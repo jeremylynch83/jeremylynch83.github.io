@@ -3,7 +3,7 @@
     <fieldset>
       <legend>Clinical and occlusion details</legend>
       <div class="mt-fields">
-        <label for="site">Occlusion location
+        <label for="site">Current confirmed occlusion location
           <select id="site" name="site">
             <option value="">Select location</option>
             <optgroup label="Internal carotid / proximal MCA">
@@ -19,13 +19,11 @@
             </optgroup>
             <optgroup label="Vertebrobasilar"><option value="ba">Basilar artery</option><option value="va">Intracranial vertebral artery</option><option value="biva">Bilateral intracranial vertebral arteries</option></optgroup>
             <option value="multi">Simultaneous occlusions, no single culprit selected</option>
-            <option value="none">No current target</option>
-          </select>
-        </label>
-        <label for="confirmed">Current vascular imaging
-          <select id="confirmed" name="confirmed">
-            <option value="">Unknown / not reassessed</option><option value="confirmed">Persistent target confirmed</option>
-            <option value="resolved">Documented recanalisation</option><option value="suspected">Suspected or equivocal occlusion</option>
+            <optgroup label="No confirmed target">
+              <option value="none">No current occlusion</option>
+              <option value="resolved">Documented recanalisation</option>
+              <option value="suspected">Suspected or equivocal occlusion</option>
+            </optgroup>
           </select>
         </label>
         <label for="age">Age (years)<input type="number" id="age" name="age" min="0" max="120" step="any" placeholder="Unknown"></label>

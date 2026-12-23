@@ -17,7 +17,8 @@ const route='/prediction/mechanical-thrombectomy/';
    const button=page.getByRole('button',{name:'Compare evidence',exact:true});
    await button.click();assert.equal(await page.locator('#mt-errors').isVisible(),true);
    await page.locator('#site').selectOption('m1');
-   await page.locator('#confirmed').selectOption('confirmed');
+   assert.equal(await page.locator('#confirmed').count(),0);
+   assert.ok(await page.getByLabel('Current confirmed occlusion location').isVisible());
    await page.locator('#age').fill('65');await page.locator('#nihss').fill('15');await page.locator('#mrs').selectOption('0');
    await page.locator('#aspects').fill('0');await page.locator('#hours').fill('4');
    await page.locator('#startClock').selectOption('onset');await page.locator('#endClock').selectOption('presentation');
@@ -81,9 +82,14 @@ const route='/prediction/mechanical-thrombectomy/';
    assert.equal(await svin.getAttribute('data-tone'),'against');
    assert.match(await svin.locator(':scope > h3').innerText(),/Routine thrombectomy is not recommended/);
    assert.equal(await svin.evaluate(el=>getComputedStyle(el).borderLeftColor),'rgb(146, 46, 53)');
-   await page.locator('#confirmed').selectOption('resolved');await button.click();
+   await page.locator('#site').selectOption('resolved');await button.click();
    await page.waitForFunction(()=>!document.querySelector('#mt-case-results').textContent.includes('Loading the evidence snapshot'));
    assert.equal(await page.locator('#mt-trials').count(),0);
+   for(const site of ['none','suspected','multi']){
+    await page.locator('#site').selectOption(site);await button.click();
+    await page.waitForFunction(()=>!document.querySelector('#mt-case-results').textContent.includes('Loading the evidence snapshot'));
+    assert.equal(await page.locator('#mt-trials').count(),0);
+   }
    assert.doesNotMatch(await page.locator('#mt-case-results').innerText(),/Evidence for selected case|comparison withheld/);
    await page.getByRole('button',{name:'Reset',exact:true}).click();
    assert.equal(await page.locator('#site').inputValue(),'');

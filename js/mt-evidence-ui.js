@@ -34,6 +34,17 @@
       if(input.type==='number'||input.name==='mrs') c[input.name]=input.value===''?null:Number(input.value);
       else c[input.name]=input.value||null;
     }
+    // A named current confirmed occlusion is an explicit status selection.
+    // Keep the existing evidence-engine input contract. Do not infer a
+    // previously occluded vessel or a single target in the alternative cases.
+    switch(c.site){
+      case null: case undefined: c.confirmed=null;break;
+      case 'none': c.confirmed=c.flags.includes('recanalised')?'resolved':'absent';break;
+      case 'resolved': c.site='none';c.confirmed='resolved';break;
+      case 'suspected': c.confirmed='suspected';break;
+      case 'multi': c.confirmed='multiple';break;
+      default: c.confirmed='confirmed';break;
+    }
     return c;
   }
   function validate(c){
@@ -43,10 +54,9 @@
         input.focus();return 'Review '+(input.labels?.[0]?.textContent.trim()||input.name)+': '+input.validationMessage;
       }
     }
-    if(c.site==='none'&&c.confirmed==='confirmed')return 'Select a current target or record recanalisation / an uncertain target.';
     if(c.site==='ica-e'&&c.tandem==='yes')return 'Isolated cervical ICA and a confirmed tandem intracranial occlusion are different settings. Select the intracranial culprit for a tandem lesion.';
     if(c.isolated==='yes'&&c.tandem==='yes')return 'An isolated culprit and a tandem lesion are different settings. Review the anatomy entries.';
-    if(c.flags.includes('recanalised')&&c.confirmed==='confirmed'&&!c.flags.includes('reocclusion'))return 'Documented recanalisation and persistent occlusion both selected. Record the current target status or specify re-occlusion.';
+    if(c.flags.includes('recanalised')&&c.confirmed==='confirmed'&&!c.flags.includes('reocclusion'))return 'Documented recanalisation and persistent occlusion both selected. Select documented recanalisation or specify re-occlusion.';
     return null;
   }
   const ARCHIVE='/prediction/mechanical-thrombectomy/sources/';
