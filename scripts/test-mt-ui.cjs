@@ -18,7 +18,7 @@ class Element {
 async function render(values,capture=null){
  const form=new Element('form'),results=new Element('section'),errors=new Element('div'),workspace=new Element('section');
  const {confirmed:legacyEngineFixture,...formValues}=values;
- const state={site:'',age:'',nihss:'',mrs:'',aspects:'',hours:'', ...formValues};
+ const state={site:'',age:'',nihss:'',mrs:'',aspects:'',hours:'',deficit:'', ...formValues};
  const fields=Object.keys(state).map(name=>({name,value:String(state[name]),type:name==='flags'?'checkbox':['age','nihss','aspects','hours','pc','platelets','mismatch','core','diameter','ratio','territory','tmax4','pmi'].includes(name)?'number':'select',checked:name==='flags',checkValidity:()=>true}));
  form.elements=Object.fromEntries(fields.map(x=>[x.name,x]));
  form.querySelectorAll=selector=>selector==='[data-site]'?[]:fields;
@@ -33,7 +33,7 @@ async function render(values,capture=null){
  return results;
 }
 const find=(tree,id)=>tree.walk().find(el=>el.id===id);
-const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
+const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,deficit:'unknown',mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
 const cards=tree=>find(tree,'mt-guidelines').children.filter(x=>x.className==='mt-advice');
 const rows=tree=>find(tree,'mt-guidelines').walk().filter(x=>x.dataset.row);
 const owner=(tree,id)=>cards(tree).find(card=>card.dataset.row===id||card.walk().some(x=>x.dataset.row===id));
@@ -125,8 +125,8 @@ test('outstanding criteria are not duplicated in details and every complete inde
    for(const text of pending(statement))assert.ok(!(record.children.find(x=>x.className==='mt-matched')?.children||[]).some(x=>x.textContent===text),statement.dataset.row);
   }
  }
- for(const severe of ['', 'no']){
-  const r=await render({site:'m3',severe});
+ for(const deficit of ['', 'disabling-not-severe']){
+  const r=await render({site:'m3',deficit});
   const card=cards(r).find(x=>x.dataset.guideline==='SVIN 2026');
   const q=review.records['guide-36'].summaryQuotation;
   assert.equal(card.children.find(x=>x.tagName==='blockquote').querySelector('a').textContent,'“'+q.text+'”');
@@ -152,7 +152,7 @@ test('M3 routine use, selected cases and discordant general guidance appear toge
  assert.equal(owner(excluded,'guide-36').dataset.row,'guide-35');
  assert.equal(owner(excluded,'guide-36').dataset.tone,'against');
  assert.ok(!visibleBranch(excluded,'guide-36'));
- const selected=await render({...base,site:'m3',severe:'yes',favourable:'yes',response:'poor'});
+ const selected=await render({...base,site:'m3',deficit:'severe',favourable:'yes',response:'poor'});
  assert.equal(owner(selected,'guide-35').dataset.row,'guide-36');
  assert.equal(owner(selected,'guide-36').dataset.tone,'support');
  assert.match(visible(owner(selected,'guide-36')),/Routine use.*Routine thrombectomy is not recommended/);
@@ -164,16 +164,16 @@ test('M3 routine use, selected cases and discordant general guidance appear toge
 test('anatomy, severity and time change reading order without losing a source',async()=>{
  for(const [c,lead] of [
   [{},16],[{hours:9},17],[{hours:9,aspects:4},18],[{hours:12,aspects:0},44],
-  [{nihss:3,disabling:'yes'},54],[{mrs:2},20],[{mrs:3},21],
+  [{nihss:3,deficit:'disabling'},54],[{mrs:2},20],[{mrs:3},21],
   [{site:'m2',m2position:'proximal',dominance:'dominant'},22],
-  [{site:'m2',m2position:'distal',dominance:'nondominant',disabling:'yes'},30],
-  [{site:'m2',m2position:'distal',nihss:3,disabling:'no'},31],
+  [{site:'m2',m2position:'distal',dominance:'nondominant',deficit:'disabling'},30],
+  [{site:'m2',m2position:'distal',nihss:3,deficit:'non-disabling'},31],
   [{site:'a1'},23],[{site:'a3'},38],[{site:'p3'},40],[{site:'va'},11]
  ]){
   const state={...base,...c};
   const r=await render(state);
   assert.equal(sameGroup(r,'guide-'+lead)[0],'guide-'+lead,JSON.stringify(c));
-  const expected=engine.compare(data,state).guide.map(m=>m.row.id).sort();
+  const expected=engine.compare(data,{...state,...engine.deficitAssessment(state.nihss,state.deficit)}).guide.map(m=>m.row.id).sort();
   const actual=rows(r).map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
   assert.deepEqual(actual,expected);
  }
@@ -260,13 +260,13 @@ test('only pending criteria appear and no negative recommendation is inferred',a
  assert.ok(!front(changed).includes('guide-19'));
  assert.ok(!cards(changed).some(x=>!x.dataset.relevance&&x.dataset.tone==='against'));
  assert.equal(byRow(changed,'guide-19').dataset.relevance,'different');
- const m3=await render({...base,site:'m3',severe:'yes'});
+ const m3=await render({...base,site:'m3',deficit:'severe'});
  assert.deepEqual(pending(byRow(m3,'guide-36')),['favourable imaging','poor response to intravenous thrombolysis']);
  const m2=await render({...base,site:'m2'});
  assert.deepEqual(pending(byRow(m2,'guide-23')),['(distal M2 OR (proximal M2 AND non-dominant or codominant M2))']);
  const p=await render({...base,site:'p2'});
  assert.deepEqual(pending(byRow(p,'guide-40')),['((severe deficit AND disabling deficit) OR ineligible for intravenous thrombolysis)']);
- const partial=await render({...base,site:'p2',severe:'no'});
+ const partial=await render({...base,site:'p2',deficit:'disabling-not-severe'});
  assert.deepEqual(pending(byRow(partial,'guide-40')),['ineligible for intravenous thrombolysis']);
  const enough=await render({...base,site:'p2',ivt:'ineligible'});
  assert.doesNotMatch(heading(byRow(enough,'guide-40')),/ if:/);
@@ -354,7 +354,7 @@ test('NICE receives a high reading priority while specialised or current guidanc
  const partial=front(await render({site:'m1'}));
  assert.equal(partial[0],'guide-16');
  assert.ok(partial.indexOf('guide-13')>=0&&partial.indexOf('guide-13')<=3);
- const distal=await render({...base,site:'m2',m2position:'distal',dominance:'nondominant',disabling:'yes'});
+ const distal=await render({...base,site:'m2',m2position:'distal',dominance:'nondominant',deficit:'disabling'});
  assert.equal(sameGroup(distal,'guide-30')[0],'guide-30');
  assert.equal(byRow(distal,'guide-13').dataset.relevance,'context');
  assert.match(visible(byRow(distal,'guide-13')),/broader occlusion category/);
@@ -446,7 +446,7 @@ test('RCT conditions follow the actual source clocks and disappear when satisfie
   'randomisation <12 hours from last known well or symptom onset',
   'disabling deficit','concordant deficit and no protocol-defined daily care exclusion'
  ]);
- const b=await render({...state,hours:3,startClock:'onset',endClock:'randomisation',disabling:'yes'});
+ const b=await render({...state,hours:3,startClock:'onset',endClock:'randomisation',deficit:'disabling'});
  assert.deepEqual(pending(trialSummary(b,'ESCAPE-MeVO')),['concordant deficit and no protocol-defined daily care exclusion']);
  assert.equal(trialSummary(b,'ESCAPE-MeVO').dataset.tone,'against');
  const good=await render({...state,nihss:8,hours:4,startClock:'onset',endClock:'randomisation'});
@@ -500,8 +500,8 @@ test('all indexed guide and trial structured conditions format without unsupport
 
 test('distal conditional treatment leads the document even when indexed criteria are outstanding',async()=>{
  for(const [site,general,exception,criteria] of [
-  ['m3','guide-35','guide-36',{severe:'yes',favourable:'yes',response:'poor'}],
-  ['a3','guide-37','guide-38',{isolated:'yes',disabling:'yes',largeTerritory:'yes',favourable:'yes',function:'yes'}],
+  ['m3','guide-35','guide-36',{deficit:'severe',favourable:'yes',response:'poor'}],
+  ['a3','guide-37','guide-38',{isolated:'yes',deficit:'disabling',largeTerritory:'yes',favourable:'yes',function:'yes'}],
   ['p3','guide-39','guide-40',{isolated:'yes',ivt:'ineligible'}]
  ]){
   const unknown=await render({site}),selected=await render({...base,site,...criteria});
@@ -566,12 +566,12 @@ test('negative recommendations keep their scope separate from treatment conditio
 
 test('mixed guideline tone depends on still-possible procedure options, including alternative pathways',async()=>{
  for(const [site,general,exception,rejected] of [
-  ['m3','guide-35','guide-36',[{severe:'no'},{favourable:'no'},{response:'improved'}]],
-  ['m4','guide-35','guide-36',[{severe:'no'}]],
-  ['a2','guide-37','guide-38',[{disabling:'no'},{largeTerritory:'no'},{favourable:'no'},{function:'no'}]],
+  ['m3','guide-35','guide-36',[{deficit:'disabling-not-severe'},{favourable:'no'},{response:'improved'}]],
+  ['m4','guide-35','guide-36',[{deficit:'disabling-not-severe'}]],
+  ['a2','guide-37','guide-38',[{deficit:'non-disabling'},{largeTerritory:'no'},{favourable:'no'},{function:'no'}]],
   ['a3','guide-37','guide-38',[{favourable:'no'}]],
-  ['p2','guide-39','guide-40',[{severe:'no',ivt:'eligible'},{disabling:'no',ivt:'eligible'}]],
-  ['p3','guide-39','guide-40',[{severe:'no',ivt:'eligible'}]]
+  ['p2','guide-39','guide-40',[{deficit:'disabling-not-severe',ivt:'eligible'},{deficit:'non-disabling',ivt:'eligible'}]],
+  ['p3','guide-39','guide-40',[{deficit:'disabling-not-severe',ivt:'eligible'}]]
  ]){
   const initial=await render({...base,site});
   assert.equal(owner(initial,general).dataset.tone,'support');
@@ -582,7 +582,7 @@ test('mixed guideline tone depends on still-possible procedure options, includin
    assert.equal(visibleBranch(r,exception),false);
   }
  }
- const alternative=await render({...base,site:'p2',severe:'no'});
+ const alternative=await render({...base,site:'p2',deficit:'disabling-not-severe'});
  assert.equal(owner(alternative,'guide-39').dataset.tone,'support');
  assert.deepEqual(pending(byRow(alternative,'guide-40')),['ineligible for intravenous thrombolysis']);
  // Unknown M2 anatomy can permit both a favourable and a negative AHA
@@ -612,7 +612,7 @@ test('Canadian source details contain only new matched criteria and unique clini
  assert.equal(owner(r,'guide-51').textContent.match(/The stroke physician and neurointerventionalist should review the brain tissue criteria together\./g).length,1);
  assert.doesNotMatch(record.textContent,/Offer thrombectomy|Canadian tissue criteria|independent baseline function|disabling deficit|accessible target|Check ·|Recommendation summarised/);
  assert.equal(record.querySelector('a').href,'/prediction/mechanical-thrombectomy/sources/#guide-51');
- const complete=await render({...base,endClock:'assessment',disabling:'yes',function:'yes',accessibility:'yes',canadaTissue:'yes'});
+ const complete=await render({...base,endClock:'assessment',deficit:'disabling',function:'yes',accessibility:'yes',canadaTissue:'yes'});
  const completeCard=owner(complete,'guide-51');
  const full=completeCard.walk().find(x=>x.dataset.sourceRow==='guide-51');
  assert.equal(pending(byRow(complete,'guide-51')).length,0);
@@ -643,7 +643,7 @@ test('Canadian medium-vessel conditional support retains otherwise-eligible crit
   assert.ok(pending(row).includes('accessible target'));
   assert.ok(pending(row).includes('Canadian tissue criteria met'));
   assert.ok(pending(row).includes('consultation between a stroke physician and neurointerventionalist'));
-  for(const rejected of [{disabling:'no'},{function:'no'},{accessibility:'no'},{canadaTissue:'no'},{age:18}]){
+  for(const rejected of [{deficit:'non-disabling'},{function:'no'},{accessibility:'no'},{canadaTissue:'no'},{age:18}]){
    const excluded=await render({...base,site,...rejected});
    assert.equal(byRow(excluded,'guide-52').dataset.relevance,'different');
    assert.equal(owner(excluded,'guide-52').dataset.tone,'uncertain','No applicable explicit recommendation against treatment');
@@ -679,7 +679,7 @@ test('every conditional recommendation uses the same document-level rule; risk m
   assert.match(visible(snis),/Qualification only/);
  }
  for(const site of ['ica-t','ica-i','ica-e','m1','m2','m3','m4','a1','a2','a3','p1','p2','p3','ba','va','biva']){
-  for(const c of [{site},{...base,site},{...base,site,nihss:3,disabling:'no'},{...base,site,age:85,aspects:0,hours:32}]){
+  for(const c of [{site},{...base,site},{...base,site,nihss:3,deficit:'non-disabling'},{...base,site,age:85,aspects:0,hours:32}]){
    const r=await render(c);
    const comp=engine.compare(data,c);
    for(const card of cards(r)){
@@ -755,4 +755,37 @@ test('single current occlusion selector preserves confirmed, uncertain, absent, 
  const unselected={};await render({},unselected);assert.match(unselected.error,/Select a location/);
  const flagged={};await render({site:'none',flags:'recanalised'},flagged);
  assert.equal(flagged.case.confirmed,'resolved');
+});
+
+test('one clinical-deficit input supports inferred disability, explicit override and independent source criteria',async()=>{
+ const state={site:'m1',age:65,hours:4,startClock:'onset',endClock:'assessment',function:'yes',accessibility:'yes',canadaTissue:'yes'};
+ for(const nihss of [0,5,6,9,10,42]){
+  const capture={};
+  const r=await render({...state,nihss},capture);
+  const card=byRow(r,'guide-51');
+  const inferred=nihss>=10;
+  assert.equal(capture.case.disabling,inferred?'yes':null);
+  assert.equal(capture.case.severe,null);
+  assert.equal(capture.case.disablingInferred,inferred);
+  assert.equal(pending(card).includes('disabling deficit'),!inferred);
+  if(inferred){
+   const record=owner(r,'guide-51').walk().find(x=>x.dataset.sourceRow==='guide-51');
+   assert.match(record.textContent,/disabling deficit \(inferred from NIHSS ≥10\)/);
+  }
+ }
+ const overridden=await render({...state,nihss:10,deficit:'non-disabling'});
+ assert.equal(byRow(overridden,'guide-51').dataset.relevance,'different');
+ const unknown=await render({...state,nihss:10,deficit:'unknown'});
+ assert.ok(pending(byRow(unknown,'guide-51')).includes('disabling deficit'));
+ const low=await render({...state,nihss:2,deficit:'severe'});
+ assert.ok(!pending(byRow(low,'guide-51')).includes('disabling deficit'));
+ const severe={site:'m3',age:65,nihss:42,favourable:'yes',response:'poor'};
+ const m3=await render(severe);
+ assert.deepEqual(pending(byRow(m3,'guide-36')),['severe deficit']);
+ const clinical=await render({...severe,deficit:'severe'});
+ assert.deepEqual(pending(byRow(clinical,'guide-36')),[]);
+ const notSevere=await render({...severe,deficit:'disabling-not-severe'});
+ assert.equal(owner(notSevere,'guide-36').dataset.tone,'against');
+ const trial=await render({...severe,nihss:10});
+ assert.ok(visible(trialSummary(trial,'DISTALS')).includes('disabling deficit'));
 });

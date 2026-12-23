@@ -14,6 +14,11 @@
   const link=(text,href)=>{const a=el('a',text);a.href=href;return a;};
   const details=(title,open=false)=>{const d=el('details',null,'mt-case-group');d.open=open;d.append(el('summary',title));return d;};
   function updateConditional(){
+    const option=document.getElementById('mt-deficit-default');
+    if(option){
+      const value=form.elements.nihss.value;
+      option.textContent=window.MTEvidence.deficitDefaultLabel(value===''?null:Number(value));
+    }
     for(const field of form.querySelectorAll('[data-site]')){
       const visible=field.dataset.site===form.elements.site.value;
       field.hidden=!visible;
@@ -34,6 +39,9 @@
       if(input.type==='number'||input.name==='mrs') c[input.name]=input.value===''?null:Number(input.value);
       else c[input.name]=input.value||null;
     }
+    // One clinical assessment selector supplies the independent evidence fields.
+    // No inferred severe deficit; explicit overrides survive NIHSS edits.
+    Object.assign(c,window.MTEvidence.deficitAssessment(c.nihss,c.deficit));
     // A named current confirmed occlusion is an explicit status selection.
     // Keep the existing evidence-engine input contract. Do not infer a
     // previously occluded vessel or a single target in the alternative cases.
@@ -337,12 +345,11 @@
     // For a partially entered case, the already matched criteria are new
     // information. For a fully specified or differing case the full scope
     // is already shown. Never echo the unresolved or differing checklist.
-    if(G.remaining(m,c).length){
-      const matched=G.matched(m,c).filter(text=>!shown.includes(normalize(text)));
-      if(matched.length){
-        d.append(el('p','Matched entered criteria:','mt-criteria-label'));
-        d.append(conditionList(matched,'mt-matched'));
-      }
+    const outstanding=G.remaining(m,c).length;
+    const matched=G.matched(m,c).filter(text=>(outstanding||text.includes('inferred from NIHSS'))&&!shown.includes(normalize(text)));
+    if(matched.length){
+      d.append(el('p',matched.some(text=>text.includes('inferred from NIHSS'))?'Matched criteria:':'Matched entered criteria:','mt-criteria-label'));
+      d.append(conditionList(matched,'mt-matched'));
     }
     for(const entry of p.additionalLinks||[]){
       const key=entry.label+' '+entry.url;

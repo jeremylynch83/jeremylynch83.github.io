@@ -495,7 +495,8 @@
     // SVIN stresses tissue salvageability without making it a prerequisite.
     if(id==='guide-29'&&r.field==='salvage'&&state==='check')return '';
     if(id==='guide-11'&&r.field==='favourable')return 'favourable posterior circulation ASPECTS';
-    return setCondition(r,c);
+    const term=setCondition(r,c);
+    return item.inferred&&state==='consistent'?term+' (inferred from NIHSS ≥10)':term;
   }
   function remaining(m,c){
     if(m.status==='different')return [];

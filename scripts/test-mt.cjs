@@ -218,3 +218,41 @@ test('summary quotations are short reviewed source passages with valid emphasis 
   if(!q.text.endsWith('.'))assert.equal(q.trailingEllipsis,true);
  }
 });
+
+test('clinical-deficit defaults apply at NIHSS 10, never infer severity or low-score non-disability',()=>{
+ for(const score of [null,undefined,'',0,2,5,6,9,-1,43,10.5,NaN]){
+  assert.deepEqual(engine.deficitAssessment(score,null),{disabling:null,severe:null,disablingInferred:false});
+ }
+ for(const score of [10,15,42]){
+  assert.deepEqual(engine.deficitAssessment(score,null),{disabling:'yes',severe:null,disablingInferred:true});
+ }
+ assert.equal(engine.deficitDefaultLabel(5),'Not assessed');
+ assert.equal(engine.deficitDefaultLabel(6),'Not assessed (likely disabling)');
+ assert.equal(engine.deficitDefaultLabel(9),'Not assessed (likely disabling)');
+ assert.match(engine.deficitDefaultLabel(10),/Disabling \(inferred from NIHSS ≥10\)/);
+ assert.equal(engine.deficitDefaultLabel(null),'Not assessed');
+ for(const score of [null,2,10,42]){
+  for(const [choice,disabling,severe] of [
+   ['unknown',null,null],['non-disabling','no','no'],['disabling','yes',null],
+   ['disabling-not-severe','yes','no'],['severe','yes','yes']
+  ])assert.deepEqual(engine.deficitAssessment(score,choice),{disabling,severe,disablingInferred:false});
+ }
+});
+
+test('inference is provisional guideline evidence, not a substitute for trial-specific functional assessment',()=>{
+ const c={...base,site:'m3',nihss:10,...engine.deficitAssessment(10,null)};
+ const m3=engine.review('guide',36,c);
+ assert.equal(m3.checks.find(x=>x.field==='severe').status,'check');
+ const canada=engine.review('guide',51,{...c,site:'m1'});
+ const dis=canada.checks.find(x=>x.field==='disabling');
+ assert.equal(dis.status,'consistent');assert.equal(dis.inferred,true);
+ assert.match(dis.label,/inferred from NIHSS ≥10/);
+ const distals=engine.review('trial',41,c);
+ assert.equal(distals.checks.find(x=>x.field==='disabling').status,'check');
+ const assessed=engine.review('trial',41,{...c,...engine.deficitAssessment(10,'disabling')});
+ assert.equal(assessed.checks.find(x=>x.field==='disabling').status,'consistent');
+ const escape=engine.review('trial',33,c);
+ assert.equal(escape.checks.find(x=>x.rule?.type==='any').status,'consistent');
+ const svin=engine.review('guide',33,{...base,site:'m2',m2position:'distal',nihss:6,...engine.deficitAssessment(6,null)});
+ assert.equal(svin.status,'consistent');
+});

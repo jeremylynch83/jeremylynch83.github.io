@@ -31,8 +31,16 @@
         <label for="mrs">Prestroke modified Rankin Scale (mRS)
           <select id="mrs" name="mrs"><option value="">Unknown</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
         </label>
-        <label for="disabling">Disabling deficit<select id="disabling" name="disabling"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
-        <label for="severe">Severe clinical deficit (clinical assessment)<select id="severe" name="severe"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        <label for="deficit">Clinical deficit
+          <select id="deficit" name="deficit">
+            <option id="mt-deficit-default" value="">Not assessed</option>
+            <option value="non-disabling">Non-disabling</option>
+            <option value="disabling">Disabling (severity not assessed)</option>
+            <option value="disabling-not-severe">Disabling, not severe</option>
+            <option value="severe">Severely disabling</option>
+            <option value="unknown">Unknown (no inference)</option>
+          </select>
+        </label>
         <label for="hours">Elapsed time (hours)<input type="number" id="hours" name="hours" min="0" max="10000" step="any" placeholder="Unknown"></label>
         <label for="startClock">Time measured from
           <select id="startClock" name="startClock"><option value="">Unknown</option><option value="onset">Known symptom onset</option><option value="lkw">Last known well</option><option value="estimated">Estimated occlusion onset</option><option value="lkw-no-vertigo">Last symptom-free except isolated vertigo</option><option value="sleep-midpoint">Sleep midpoint</option></select>

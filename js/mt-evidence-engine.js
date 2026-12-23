@@ -32,6 +32,26 @@
     canadaTissue:'Canadian tissue criteria'
   };
   const has = (v) => v !== null && v !== undefined && v !== '' && v !== 'unknown';
+  // Editorial convenience, not a guideline-derived NIHSS definition.
+  // A high score may provisionally suggest disability, never severe disability.
+  // An explicit clinical assessment (including an unknown override) takes priority.
+  function deficitAssessment(nihss,deficit) {
+    const assessed={
+      'non-disabling':{disabling:'no',severe:'no'},
+      'disabling':{disabling:'yes',severe:null},
+      'disabling-not-severe':{disabling:'yes',severe:'no'},
+      'severe':{disabling:'yes',severe:'yes'},
+      'unknown':{disabling:null,severe:null}
+    };
+    if(Object.hasOwn(assessed,deficit))return {...assessed[deficit],disablingInferred:false};
+    const valid=Number.isInteger(nihss)&&nihss>=0&&nihss<=42;
+    const inferred=!has(deficit)&&valid&&nihss>=10;
+    return {disabling:inferred?'yes':null,severe:null,disablingInferred:inferred};
+  }
+  function deficitDefaultLabel(nihss) {
+    if(deficitAssessment(nihss,null).disablingInferred)return 'Disabling (inferred from NIHSS ≥10)';
+    return Number.isInteger(nihss)&&nihss>=6&&nihss<10?'Not assessed (likely disabling)':'Not assessed';
+  }
   const n = (field,min,max,opts={}) => ({field,type:'range',min,max,...opts});
   const is = (field,...values) => ({field,type:'set',values});
   const manual = label => ({type:'manual',label});
@@ -247,7 +267,9 @@
       const label=(labels[r.field]||r.field)+': '+r.values.join(' / ');
       if (!has(c[r.field])) return {...state('check',label+' · not entered'),field:r.field};
       if(r.field==='dominance'&&c[r.field]==='exact50'&&!r.values.includes('exact50'))return {...state('check',label+' · source definition at 50% needs review'),field:r.field};
-      return {...state(r.values.includes(c[r.field])?'consistent':'different',label),field:r.field};
+      const consistent=r.values.includes(c[r.field]);
+      const inferred=consistent&&r.field==='disabling'&&c.disablingInferred===true;
+      return {...state(consistent?'consistent':'different',label+(inferred?' · inferred from NIHSS ≥10':'')),field:r.field,inferred};
     }
     throw Error('Unsupported condition: '+r.type);
   }
@@ -264,7 +286,12 @@
     const r=maps[kind][row];
     if(!r) throw Error('Missing mapping '+kind+'-'+row);
     const related=(r.sites.includes(c.site)||((kind==='edge'||kind==='extra')&&r.trigger&&flagged(r.trigger,c))) && flagged(r.trigger,c);
-    const checks=r.checks.map(x=>check(x,c));
+    // Trial protocols retain independent clinical disability assessments.
+    // A numeric NIHSS route may already suffice; never replace a required
+    // investigator-assessed deficit with the app's editorial inference.
+    const criteriaCase=c.disablingInferred&&['trial','ongoing'].includes(kind)
+      ?{...c,disabling:null,disablingInferred:false}:c;
+    const checks=r.checks.map(x=>check(x,criteriaCase));
     // Age in years cannot reliably establish the lower limit in days for infants.
     if(kind==='edge'&&row===60&&has(c.age)&&c.age<1)checks.push(state('check','Age of at least 28 days'));
     const structured=checks.filter(x=>!x.manual&&!x.notApplicable);
@@ -301,5 +328,5 @@
     // differs: opposing, historical and overlapping grades must remain visible.
     return result;
   }
-  return {maps,check,review,compare,has,labels,evidenceSHA};
+  return {maps,check,review,compare,has,labels,evidenceSHA,deficitAssessment,deficitDefaultLabel};
 });
