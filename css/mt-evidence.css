@@ -60,8 +60,8 @@
 #mt-tool [data-tone="support"] { --accent:#126546; --outline:#b9dfcf; --wash:#effaf4; }
 #mt-tool [data-tone="uncertain"] { --accent:#774702; --outline:#edd6a2; --wash:#fffaec; }
 #mt-tool [data-tone="against"] { --accent:#922e35; --outline:#edc5c6; --wash:#fff5f5; }
-/* A document may contain conflicting procedural recommendations. Its card
-   uses the aggregate tone; each statement retains its own direction. */
+/* A document's tone reflects its still-possible treatment pathways.
+   Subordinate statements retain their own source direction. */
 #mt-tool [data-direction="support"] { --statement-ink:#126546; }
 #mt-tool [data-direction="uncertain"] { --statement-ink:#774702; }
 #mt-tool [data-direction="against"] { --statement-ink:#922e35; }
@@ -89,17 +89,19 @@
 .mt-review > summary { width:fit-content; }
 .mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
 #mt-tool .mt-section > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
-/* Direction colours never depend on completeness or applicability. Known
-   non-matches are explicitly labelled and use a dashed left edge. */
+/* Known non-matches are explicitly labelled and use a dashed left edge.
+   A guideline with no applicable procedural statement uses yellow. Trial
+   colours still denote the overall study result, not patient eligibility. */
 #mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"] { border-left-style:dashed; }
 #mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#253d48; font-weight:700; }
+#mt-tool .mt-advice[data-guideline][data-relevance="different"] { --statement-ink:var(--accent,#774702); }
 .mt-advice .mt-criteria-label { font-size:.92rem; font-weight:650; color:#253d48; margin:.45rem 0 .15rem; }
 .mt-advice .mt-pending,.mt-advice .mt-differences { margin:.35rem 0 .55rem; padding-left:1.25rem; font-size:.97rem; line-height:1.45; }
 .mt-advice .mt-pending { color:var(--statement-ink,var(--accent,#774702)); font-weight:600; }
 .mt-advice .mt-pending[data-criteria="scope"] { color:#253d48; font-weight:400; }
 .mt-advice .mt-differences { color:#253d48; font-size:.88rem; }
 .mt-advice .mt-trial-routes li { margin:.25rem 0; }
-/* A single guideline card includes its conditional exceptions and procedural qualifications. */
+/* A single guideline card leads with treatment criteria and groups the other recommendations. */
 .mt-guideline-branch { margin:.8rem 0 0; padding:.65rem 0 0; border-top:1px solid rgba(83,100,108,.25); }
 .mt-guideline-branch h4 { margin:.3rem 0; font-size:1.04rem; line-height:1.4; color:var(--statement-ink,var(--accent,#774702)); }
 .mt-guideline-branch .mt-citation { font-size:.82rem; gap:.2rem .75rem; }

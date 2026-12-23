@@ -104,13 +104,17 @@
   g(42,LVO,[n('age',18,80),time(6,24,on,pres),mr01,big,tissue]);
   g(43,LVO,[n('age',18,80),time(6,24,on,pres),mr01,is('imaging','ctp'),manual('Check SELECT2 and ANGEL-ASPECT selection criteria')]);
   g(44,LVO,[n('age',18,80),time(6,24,on,pres),mr01,small,tissue]);
-  for (const [row,window] of [[45,time(0,6,lkw,pres)],[46,late]]) g(row,['ba'],[adult,window,n('nihss',10,null),pc7,manual('IVT and ICAD caveats')]);
+  for (const [row,window] of [[45,time(0,6,lkw,pres)],[46,late]]) g(row,['ba'],[adult,window,n('nihss',10,null),pc7,is('brainstem','no'),manual('IVT and ICAD caveats')]);
   g(47,['ba'],[adult,time(0,24,lkw,pres),n('nihss',0,9),pc7]);
   g(48,['ba'],[adult,n('pc',0,6)]);
   g(49,['ba'],[adult,is('brainstem','yes')]);
   g(50,['ba'],[adult]);
-  g(51,[...ANTERIOR,'ba'],[n('age',18,null,{minOpen:true}),time(0,24,lkw,current),dis,is('function','yes'),is('accessibility','yes'),is('canadaTissue','yes')]);
-  g(52,['m2','a2','p2']);
+  // Clinical consideration 6 explicitly requires patients with medium-vessel
+  // occlusions to be otherwise eligible under the same non-anatomical criteria
+  // as the main recommendation, and to undergo specialist consultation.
+  const canadianCriteria=[n('age',18,null,{minOpen:true}),time(0,24,lkw,current),dis,is('function','yes'),is('accessibility','yes'),is('canadaTissue','yes')];
+  g(51,[...ANTERIOR,'ba'],canadianCriteria);
+  g(52,['m2','a2','p2'],[...canadianCriteria,manual('Consult stroke physician and neurointerventionalist')]);
   g(53,ANTERIOR,[adult,time(0,24,lkw,current),low]);
   g(54,ANTERIOR,[adult,low,any(dis,is('response','worse')),manual('Unable to enrol in a trial')]);
   g(55,ANTERIOR,[adult,low,is('disabling','no'),manual('Unable to enrol in a trial')]);
@@ -177,7 +181,15 @@
   e(53,ALL,[],'recanalised');e(54,ALL,[],'deteriorated');
   e(55,ALL,[],'reocclusion');e(56,ALL,[],'repeat');
   e(57,ALL,[],'older');e(58,ALL,[],'child');
-  e(59,ALL,[n('age',6,18,{maxOpen:true})],'child');e(60,ALL,[n('age',0,6)],'child');
+  // The paediatric source contains two alternative windows for children
+  // aged 6 or older and a distinct younger-child recommendation. Preserve
+  // the source-specific requirements when showing a conditional green card.
+  const paediatricTarget=[is('confirmed','confirmed'),manual('Confirm acute neurological symptoms and paediatric large vessel occlusion')];
+  e(59,ALL,[n('age',6,18,{maxOpen:true}),...paediatricTarget,
+    any(all(time(0,6,on,treat),manual('Experienced neurointerventionalist')),
+        all(time(6,24,on,treat),salvage))],'child');
+  e(60,ALL,[n('age',0,6),...paediatricTarget,time(0,24,on,treat),salvage,
+    manual('Neurointerventionalist with paediatric experience')],'child');
   e(61,ALL,[],'thrombocytopenia');e(62,ALL,[],'connective');e(63,ALL,[],'surgery');
   e(64,ALL,[],'endocarditis');e(65,ALL,[],'pregnancy');
   e(66,MEVO);e(67,MEVO,[low]);
@@ -272,6 +284,9 @@
       result[s.id]=s.rows.map(row=>({row,...review(s.id,row.row,c)})).filter(r=>{
         if(!r.related) return false;
         if(['guide','trial','ongoing'].includes(s.id)) return canBrowse;
+        if(s.id==='edge'&&[59,60].includes(r.row.row)){
+          return has(c.age)&&(r.row.row===59?c.age>=6&&c.age<18:c.age>=0&&c.age<=6);
+        }
         return r.status!=='different'; // other scenarios remain browsable in the full library
       });
     }

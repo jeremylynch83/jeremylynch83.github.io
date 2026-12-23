@@ -57,7 +57,7 @@
   add(42,'Thrombectomy is recommended for ASPECTS 3–5 on non-contrast CT or MRI',late+core);
   add(43,'Thrombectomy is recommended when the specified CT perfusion criteria are met',late+core+'Review the SELECT2 and ANGEL-ASPECT imaging criteria in the source.');
   add(44,'The benefit of thrombectomy is uncertain for ASPECTS 0–2',late+core+'Assessment by non-contrast CT or MRI.');
-  const european='Basilar occlusion, NIHSS ≥10 and posterior circulation ASPECTS 7–10. ';
+  const european='Basilar occlusion, NIHSS ≥10 and posterior circulation ASPECTS 7–10, without very extensive bilateral or brainstem ischaemic injury. ';
   const caveats='The trials varied in use of intravenous thrombolysis and prevalence of intracranial atherosclerosis. Benefit appeared greater for proximal and middle than distal occlusions.';
   add(45,'Thrombectomy plus best medical treatment is suggested',european+'Presentation within 6 hours of last seen well.',caveats);
   add(46,'Thrombectomy plus best medical treatment is suggested',european+'Presentation 6–24 hours after last known well.',caveats);
@@ -220,9 +220,10 @@
     const key=row.values.Guideline||row.values['Original source'];
     return key==='AHA correction'?'AHA/ASA 2026':key;
   }
-  const qualificationRows=new Set(['guide-12','guide-26','guide-27','guide-28','guide-50','guide-63']);
+  // These statements qualify treatment or address a specific risk, rather
+  // than supplying independent grounds to perform thrombectomy.
+  const qualificationRows=new Set([12,26,27,28,50,56,57,58,59,60,61,62,63].map(n=>'guide-'+n).concat('edge-58'));
   const tableRestatement={'guide-32':'guide-29','guide-33':'guide-30','guide-34':'guide-31'};
-  const exceptions={'guide-35':'guide-36','guide-37':'guide-38','guide-39':'guide-40'};
   function documentGroups(triaged,c){
     const docs=new Map();
     for(const m of [...triaged.main,...triaged.more,...triaged.different]){
@@ -243,39 +244,36 @@
       const procedural=m=>!qualificationRows.has(m.row.id)&&!repeat(m);
       const primary=applicable.filter(procedural);
       const sourcePrimary=members.filter(procedural);
-      // Do not let device-specific or imaging advice stand in for a procedural
-      // indication in a document whose actual procedure recommendations differ.
-      let lead=primary[0]||sourcePrimary[0]||applicable[0]||members[0];
-      // The distal SVIN table gives a general recommendation and a selected
-      // exception in the same row. Default to the general recommendation unless
-      // the source-specific exception's indexed conditions are satisfied.
-      for(const [generalId,exceptionId] of Object.entries(exceptions)){
-        const general=applicable.find(m=>m.row.id===generalId);
-        const exception=applicable.find(m=>m.row.id===exceptionId);
-        if(general&&exception){
-          lead=remaining(exception,c).length?general:exception;
-          break;
-        }
-      }
+      // The document's direction depends on whether an explicit procedural
+      // treatment option is still possible. Missing fields leave its source
+      // conditions outstanding; known differences exclude that route only.
+      // Do not promote a research, device or risk-factor qualification.
+      const positive=primary.filter(m=>supportsProcedure(m.row.id));
+      const negative=primary.filter(m=>directions[m.row.id]==='against');
+      // Do not promote a contextual negative with missing scope (e.g. an
+      // unreported extensive brainstem lesion) above a relevant statement
+      // of uncertainty. A known or directly relevant negative remains red.
+      const directNegative=negative.find(m=>!m.contextual||m.status==='consistent');
+      const uncertainty=primary.find(m=>directions[m.row.id]==='uncertain');
+      const lead=positive[0]||directNegative||uncertainty||negative[0]||sourcePrimary[0]||applicable[0]||members[0];
+      const tone=positive.length?'support':negative.includes(lead)?'against':'uncertain';
       const others=[];
       for(const m of members){
         if(m===lead)continue;
         const id=m.row.id;
         const label=qualificationRows.has(id)?
           (id==='guide-26'?'Device-specific qualification':id==='guide-28'||id==='guide-50'?'Imaging qualification':'Qualification'):
-          exceptions[lead.row.id]===id?'Selected exception':
-          exceptions[id]===lead.row.id?'General recommendation':
-          tableRestatement[id]?'Summary table qualification':'Alternative clinical criteria';
+          directions[id]==='against'?
+            (descriptions[id].action.startsWith('Routine thrombectomy')?'Routine use':'Recommendation against treatment'):
+          tableRestatement[id]?'Summary table qualification':
+          supportsProcedure(id)?'Alternative treatment criteria':'Additional guidance';
         others.push({match:m,label,collapsed:m.status==='different'||repeat(m)});
       }
-      // A negative routine recommendation with a potentially applicable
-      // positive pathway is mixed guidance, even when that pathway is weak or
-      // some of its selection criteria are unknown. Qualifications alone do
-      // not establish a procedural indication. Keep the individual grades
-      // and directions intact and do not infer benefit from missing inputs.
-      const mixed=primary.some(m=>directions[m.row.id]==='against')&&
-        primary.some(m=>supportsProcedure(m.row.id));
-      const tone=mixed?'uncertain':directions[lead.row.id];
+      // Keep the possible treatment pathways together and the countervailing
+      // or qualifying guidance subordinate. No recommendation is discarded.
+      const branchRank=item=>qualificationRows.has(item.match.row.id)?3:
+        supportsProcedure(item.match.row.id)?0:directions[item.match.row.id]==='against'?2:1;
+      others.sort((a,b)=>Number(a.collapsed)-Number(b.collapsed)||branchRank(a)-branchRank(b));
       groups.push({key,lead,others,tone,qualificationOnly:!sourcePrimary.length,different:lead.status==='different'});
     }
     const rank=tone=>tone==='support'?0:tone==='against'?2:1;
@@ -319,16 +317,15 @@
   function direction(tone,ids){
     for(const id of ids)directions[typeof id==='number'?'guide-'+id:id]=tone;
   }
-  direction('support',[13,14,16,17,18,19,20,22,24,29,32,41,42,43,51,'edge-59']);
+  // Green denotes a recommendation that permits treatment under stated
+  // criteria. It does NOT imply a strong recommendation or proven benefit.
+  direction('support',[7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,24,29,30,32,33,36,38,40,41,42,43,45,46,51,52,54,'edge-59','edge-60']);
   direction('against',[23,26,31,34,35,37,39,47,49]);
-  // Contextual, weak and inconclusive statements share the yellow palette.
-  direction('uncertain',[7,8,9,10,11,12,15,21,25,27,28,30,33,36,38,40,44,45,46,48,50,52,53,54,55,56,57,58,59,60,61,62,63,'edge-29','edge-58','edge-60']);
+  // Uncertainty, trial enrolment and qualifications are not positive
+  // procedural recommendations, including risk modifiers with Class 2a/2b.
+  direction('uncertain',[12,25,27,28,44,48,50,53,55,56,57,58,59,60,61,62,63,'edge-29','edge-58']);
 
-  // Distinguish explicit treatment options from evidence gaps, research
-  // recommendations and risk/device qualifications that cannot justify MT.
-  const weakSupport=new Set([7,8,9,10,11,15,21,30,33,36,38,40,45,46,52,54,62].map(n=>'guide-'+n).concat('edge-60'));
-  const supportsProcedure=id=>!qualificationRows.has(id)&&
-    (directions[id]==='support'||weakSupport.has(id));
+  const supportsProcedure=id=>!qualificationRows.has(id)&&directions[id]==='support';
 
   // Derive the remaining conditions from the very same comparison tree as the
   // detailed checks. Drop rejected alternatives and whole satisfied branches.
@@ -363,6 +360,10 @@
     'Confirm the proximal posterior occlusion definition':'confirm proximal posterior occlusion definition',
     'Check SELECT2 and ANGEL-ASPECT selection criteria':'confirm source-specific CT perfusion selection criteria (SELECT2 and ANGEL-ASPECT)',
     'Unable to enrol in a trial':'unable to enrol in a randomised trial',
+    'Consult stroke physician and neurointerventionalist':'consultation between a stroke physician and neurointerventionalist',
+    'Confirm acute neurological symptoms and paediatric large vessel occlusion':'acute neurological symptoms and paediatric large vessel occlusion confirmed',
+    'Experienced neurointerventionalist':'experienced neurointerventionalist',
+    'Neurointerventionalist with paediatric experience':'neurointerventionalist with paediatric experience',
     'Perfusion-confirmed substantial at-risk tissue':'perfusion-confirmed substantial tissue at risk',
     'ASPECTS ≥6 if CTP; protocol alternatives':'if using CT perfusion, review ASPECTS ≥6 and protocol alternatives',
     'EVT start ≤60 minutes after randomisation':'thrombectomy start ≤60 minutes after randomisation',
@@ -376,9 +377,11 @@
   function setCondition(r,c){
     const first=r.values[0];
     switch(r.field){
+      case 'confirmed':return 'current target occlusion confirmed';
       case 'disabling':return first==='yes'?'disabling deficit':'non-disabling deficit';
       case 'ivt':return first==='ineligible'?'ineligible for intravenous thrombolysis':'eligible for or given intravenous thrombolysis';
       case 'response':return first==='poor'?'poor response to intravenous thrombolysis':'deterioration despite intravenous thrombolysis';
+      case 'brainstem':return first==='no'?'no very extensive bilateral or brainstem ischaemic injury':'very extensive bilateral or brainstem injury';
       case 'imaging':{
         if(r.values.length===4)return 'non-contrast CT or diffusion-weighted MRI';
         if(r.values.length===3)return 'CT perfusion or diffusion-weighted MRI';
