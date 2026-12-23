@@ -553,7 +553,7 @@
   let revision=0;
   function loadData(){
     if(!dataPromise)dataPromise=Promise.all([
-      '/data/mt/evidence.json?v=2','/data/mt/passages.json?v=4'
+      '/data/mt/evidence.json?v=3','/data/mt/passages.json?v=4'
     ].map(url=>fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Evidence snapshot unavailable');return r.json();}))).then(([x,review])=>{
       const map=Object.fromEntries(x.sheets.map(s=>[s.id,s]));
       eligibilityReview=x.eligibilityReview;

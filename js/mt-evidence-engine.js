@@ -402,7 +402,7 @@
     if(trigger==='child') return has(c.age)&&c.age<18;
     if(trigger==='recanalised') return c.confirmed==='resolved'||(c.flags||[]).includes(trigger);
     if(trigger==='multiple') return c.site==='multi'||(c.flags||[]).includes(trigger);
-    if(trigger==='thrombocytopenia') return (has(c.platelets)&&c.platelets<20)||(c.flags||[]).includes(trigger);
+    if(trigger==='thrombocytopenia') return (has(c.platelets)&&c.platelets<150)||(c.flags||[]).includes(trigger);
     return (c.flags||[]).includes(trigger);
   }
   function review(kind,row,c) {

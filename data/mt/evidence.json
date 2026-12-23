@@ -5545,6 +5545,14 @@
       "extra-26": {
         "url": "https://doi.org/10.1007/s00062-024-01414-2",
         "note": "Demographic, clinical and treatment characteristics of the very-low-ASPECTS subgroups were unavailable. The CT-primary sensitivity analysis was not a pure CT-only randomised population. These subgroup results do not establish prospective eligibility for SELECT2 or TENSION with ASPECTS 0–2."
+      },
+      "guide-57": {
+        "url": "https://jnis.bmj.com/content/14/10/1033",
+        "note": "Thrombocytopenia guidance is surfaced when platelets are below 150 ×10⁹/L (ordinary clinical definition) or explicitly reported. This is a display trigger, not a thrombectomy minimum. SNIS explicitly distinguishes lack of an absolute lower threshold from limited trial evidence and very low platelet concerns."
+      },
+      "guide-58": {
+        "url": "https://jnis.bmj.com/content/14/10/1033",
+        "note": "The expert panel expresses particular concern at platelet counts below 20 ×10⁹/L. This is not a universal contraindication; platelet count thresholds in individual trials remain distinct."
       }
     },
     "additional": [

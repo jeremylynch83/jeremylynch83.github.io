@@ -361,3 +361,14 @@ test('source-specific contraindications, clock bounds and prestroke function do 
  assert.equal(status('guide',51,{...a,disabling:'yes',accessibility:'yes',canadaTissue:'yes',endClock:'assessment',mrs:3}),'different');
  assert.equal(status('guide',51,{...a,disabling:'yes',accessibility:'yes',canadaTissue:'yes',endClock:'assessment',mrs:2}),'consistent');
 });
+
+test('entered platelet count automatically surfaces SNIS guidance, with specific concern below 20',()=>{
+ for(const count of [0,19,20,40,100,149.99]){
+  const r=result({platelets:count});
+  assert.ok(has(r,'guide',57),String(count));
+  assert.ok(has(r,'guide',58)); // no absolute threshold is a qualification at every platelet count
+ }
+ const normal=result({platelets:150});
+ assert.ok(!has(normal,'guide',57));
+ assert.ok(has(result({platelets:150,flags:['thrombocytopenia']}),'guide',57));
+});

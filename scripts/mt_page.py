@@ -70,9 +70,9 @@ def build_mt(page):
     {form}
     </div>"""
     extra_head='''<link rel="stylesheet" href="/css/mt-evidence.css?v=13">
-  <script defer src="/js/mt-evidence-engine.js?v=7"></script>
+  <script defer src="/js/mt-evidence-engine.js?v=8"></script>
   <script defer src="/js/mt-guidance.js?v=12"></script>
-  <script defer src="/js/mt-evidence-ui.js?v=15"></script>'''
+  <script defer src="/js/mt-evidence-ui.js?v=16"></script>'''
     return PATH,page(PATH,TITLE,DESC,content,extra_head=extra_head)
 
 

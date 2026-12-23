@@ -838,3 +838,13 @@ test('non-ASPECTS exclusions cannot be displayed as green trial evidence or over
  const historical=await render({...base,site:'m1',aspects:0});
  assert.equal(owner(historical,'guide-68').dataset.tone,'uncertain');
 });
+
+test('SNIS platelet guidance surfaces automatically, without an independent contraindication or treatment indication',async()=>{
+ const r=await render({...base,site:'m1',platelets:40});
+ const snis=owner(r,'guide-57');
+ assert.equal(snis.dataset.tone,'uncertain');
+ assert.match(visible(snis),/Qualification only/);
+ assert.match(visible(byRow(r,'guide-58')),/No absolute platelet count excludes thrombectomy/);
+ assert.equal(owner(await render({...base,platelets:19}),'guide-57').dataset.tone,'uncertain');
+ assert.ok(!owner(await render({...base,platelets:150}),'guide-57'));
+});
