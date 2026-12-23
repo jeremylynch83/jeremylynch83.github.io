@@ -8,12 +8,6 @@
   const errors=document.getElementById('mt-errors');
   const controls=[...form.querySelectorAll('input[name],select[name]')];
   const G=window.MTGuidance,plain=G.plain;
-  const statusLabel={
-    consistent:'Compared fields match',
-    check:'Incomplete comparison',
-    different:'Compared fields differ',
-    context:'Context only'
-  };
   const order={consistent:0,context:1,check:2,different:3};
   const checkLabels={consistent:'Aligns',check:'Check',different:'Differs'};
   const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined&&text!==null)x.textContent=text;if(cls)x.className=cls;return x;};
@@ -185,9 +179,6 @@
     const d=el('details',null,'mt-criteria');
     d.append(el('summary','Compare entered criteria'),checks);parent.append(d);
   }
-  function displayStatus(m) {
-    const x=el('span',statusLabel[m.status],'mt-status');x.dataset.status=m.status;return x;
-  }
   function section(title,id){
     const s=el('section',null,'mt-section');s.id=id;s.append(el('h2',title));return s;
   }
@@ -210,23 +201,41 @@
       .replace(' + 8',' and §1.4.8').replace('Abstract • direct admission','Direct admission');
     return source+' · '+location;
   }
+  function conditionList(conditions,className='mt-pending'){
+    const list=el('ul',null,className);
+    for(const condition of conditions)list.append(el('li',condition));
+    return list;
+  }
   function recommendation(card,m,c,summary){
     const different=m.status==='different';
     const pending=G.remaining(m,c);
-    if(different){
-      const differences=m.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
-      card.append(el('p','Different criteria · '+differences.join(' · '),'mt-diff'));
-    }
+    if(different)card.append(el('p','Different criteria · Requires '+G.differences(m,c).join(' AND '),'mt-diff'));
     const h=el('h3');
     const lead=pending.length&&m.row.id.startsWith('guide-')&&G.conditionalActions[m.row.row];
-    h.append(el('strong',lead||summary.action));
+    const action=lead||summary.action;
+    h.append(el('strong',action));
     if(pending.length){
-      // Keep conditional phrasing attached to the action, even on a small screen.
-      const intro=/\bif\b/.test(lead||summary.action)?' · also requires ':' if ';
-      h.append(el('span',intro+pending.join(' AND '),'mt-condition'));
+      // Every listed condition is still outstanding; OR alternatives stay grouped.
+      h.append(el('span',/\bif\b/.test(action)?' · also requires:':' if:','mt-condition'));
     }
     card.append(h);
+    if(pending.length)card.append(conditionList(pending));
     card.append(el('p',(lead&&G.population[m.row.row]||'')+summary.scope,'mt-scope'));
+  }
+  function trialPending(card,matches,c){
+    const {common,alternatives}=G.trialConditions(matches,c);
+    if(!common.length&&!alternatives.length)return;
+    card.append(el('p','Trial population criteria still to confirm:','mt-criteria-label'));
+    if(common.length)card.append(conditionList(common));
+    if(alternatives.length){
+      card.append(el('p',common.length?'And one of these entry pathways:':'One of these entry pathways:','mt-criteria-label'));
+      const routes=el('ul',null,'mt-pending mt-trial-routes');
+      for(const route of alternatives){
+        const item=el('li');item.append(el('strong',route.label+': '),el('span',route.pending.join(' AND ')));
+        routes.append(item);
+      }
+      card.append(routes);
+    }
   }
   function guidelineCard(m,c){
     const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
@@ -314,7 +323,7 @@
   function renderTrials(comp,data,edges,c){
     if(!comp.trial.length&&!edges.length)return null;
     const s=section('Randomised trial evidence','mt-trials');
-    s.append(el('p','Overall trial results · Thrombectomy versus control. The comparison below covers the entered criteria only.','mt-case-note'));
+    s.append(el('p','Overall trial results · Thrombectomy versus control in the studied populations.','mt-case-note'));
     const groups=by(sorted(comp.trial),'Trial paper'),contexts=by(sorted(edges),'Original source');
     const entries=[...new Set([...groups.keys(),...contexts.keys()])].map(trial=>({
       trial, matches:groups.get(trial)||[], contextRows:contexts.get(trial)||[],
@@ -326,6 +335,7 @@
       Number(a.matches[0].status==='different')-Number(b.matches[0].status==='different')||
       directionRank(trialTone(a.info))-directionRank(trialTone(b.info)));
     let showDifferent=true;
+    if(c.site==='ica-e')s.append(el('p','Applicability to isolated cervical carotid occlusion is unconfirmed.','mt-qualifier'));
     for(const {trial,matches,contextRows,info,outcomes} of entries){
       const match=matches[0]; // grouped in order of closest comparison
       const outside=match.status==='different';
@@ -343,12 +353,15 @@
       header.append(link(trial+' ('+info.year+')',outcomes[0].links['Trial paper']));
       card.append(header);
       if(outside){
-        const criteria=match.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
-        card.append(el('p','Different criteria · '+(matches.length>1?'Example group · ':'')+criteria.join(' · '),'mt-diff'));
+        card.append(el('p','Different criteria · No indexed entry pathway matches the entered criteria.','mt-diff'));
       }
-      const h=el('h3');h.append(el('strong',info.result));card.append(h);
       if(isolated)card.append(el('p','Evidence for isolated cervical occlusion is unconfirmed.','mt-qualifier'));
-      const relevance=el('div',null,'mt-relevance');relevance.append(displayStatus(match));card.append(relevance);
+      const h=el('h3');h.append(el('strong',info.result));card.append(h);
+      if(outside){
+        const conflicts=matches.map(m=>(matches.length>1?plain(m.row.values.Group)+': ':'')+
+          'requires '+G.differences(m,c).join(' AND '));
+        card.append(conditionList(conflicts,'mt-differences'));
+      }else trialPending(card,matches,c);
       if(info.note)card.append(el('p',info.note,'mt-trial-note'));
       for(const outcome of outcomes)card.append(el('p',G.trialEstimate(outcome),'mt-estimate'));
       const safety=G.trialSafety(outcomes[0]);
@@ -359,7 +372,9 @@
       for(const m of matches){
         const row=m.row,v=row.values;
         const card=el('article',null,'mt-record');
-        card.append(el('h3',plain(v.Group)),displayStatus(m),fields(row,trialKeys));
+        card.append(el('h3',plain(v.Group)));
+        if(m.status==='different')card.append(el('p','Different criteria · Requires '+G.differences(m,c).join(' AND '),'mt-diff'));
+        card.append(fields(row,trialKeys));
         passage(card,row,'Read full trial selection criteria');
         appendChecks(card,m);sourceRecord(card,row);d.append(card);
       }

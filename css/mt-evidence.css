@@ -32,10 +32,7 @@
 .mt-record dd { margin:0; font-size:.89rem; }
 .mt-record dl div:has(blockquote) { grid-column:1/-1; }
 .mt-record blockquote { margin:.25rem 0; padding:.35rem .6rem; border-left:3px solid #8bbbc3; background:#f3f8f9; font-size:.92rem; }
-.mt-grade,.mt-status { display:inline-block; padding:.18rem .45rem; font-size:.8rem; font-weight:650; border:1px solid #c4dadd; border-radius:.3rem; background:#eef7f8; }
-.mt-status { background:#f3f5f6; border-color:#d9e2e5; font-weight:500; }
-.mt-status[data-status="different"] { background:#fff3ec; border-color:#ebd2bc; }
-.mt-status[data-status="check"] { background:#fffbeb; border-color:#e9ddb6; }
+.mt-grade { display:inline-block; padding:.18rem .45rem; font-size:.8rem; font-weight:650; border:1px solid #c4dadd; border-radius:.3rem; background:#eef7f8; }
 .mt-criteria { margin:.45rem 0; font-size:.83rem; }
 .mt-criteria ul { margin:.3rem 0; padding-left:1.3rem; }
 .mt-quote { font-size:.9rem; margin:.4rem 0; border-left:3px solid #8bbbc3; padding:.3rem .6rem; background:#f3f8f9; }
@@ -61,25 +58,23 @@
 .mt-quote-text strong { font-weight:700; }
 
 #mt-tool [data-tone="support"] { --accent:#126546; --outline:#b9dfcf; --wash:#effaf4; }
-#mt-tool [data-tone="consider"],#mt-tool [data-tone="uncertain"] { --accent:#774702; --outline:#edd6a2; --wash:#fffaec; }
+#mt-tool [data-tone="uncertain"] { --accent:#774702; --outline:#edd6a2; --wash:#fffaec; }
 #mt-tool [data-tone="against"] { --accent:#922e35; --outline:#edc5c6; --wash:#fff5f5; }
-#mt-tool [data-tone="neutral"] { --accent:#384d59; --outline:#d3dee3; --wash:#f0f4f6; }
 .mt-condition { font-size:.95em; font-weight:600; }
-.mt-relevance,.mt-trial-note,.mt-estimate,.mt-safety { margin-top:.32rem; font-weight:400; font-size:.9rem; color:#253d48; }
-.mt-relevance { display:flex; flex-wrap:wrap; gap:.25rem .55rem; align-items:baseline; font-size:.83rem; color:#5a4836; }
+.mt-trial-note,.mt-estimate,.mt-safety { margin-top:.32rem; font-weight:400; font-size:.9rem; color:#253d48; }
 .mt-safety { font-size:.84rem; color:#425966; }
 .mt-trial-note { font-weight:600; }
 /* Guidelines and trials share the same card, including device-specific guidance. */
 #mt-tool .mt-section > h2 { scroll-margin-top:.75rem; margin-bottom:.85rem; }
 #mt-tool .mt-section > .mt-advice {
-  margin:.8rem 0; border:1px solid var(--outline,#bbd9dc);
-  border-left:4px solid var(--accent,#08788b); border-radius:.35rem;
-  background:var(--wash,#f4fafb); padding:1rem 1.1rem; overflow-wrap:anywhere;
+  margin:.8rem 0; border:1px solid var(--outline,#edd6a2);
+  border-left:4px solid var(--accent,#774702); border-radius:.35rem;
+  background:var(--wash,#fffaec); padding:1rem 1.1rem; overflow-wrap:anywhere;
 }
 .mt-citation { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.9rem; row-gap:.2rem; font-size:.875rem; line-height:1.45; }
 .mt-citation a { font-weight:650; text-decoration:underline; text-underline-offset:.15em; color:#006479; }
 .mt-strength { color:#425966; font-size:.82rem; }
-#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--accent,#102f3b); }
+#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--accent,#774702); }
 .mt-advice p { margin:.25rem 0; line-height:1.45; }
 .mt-scope,.mt-estimate { font-size:.97rem; }
 .mt-qualifier,.mt-diff,.mt-case-note { font-size:.875rem; }
@@ -89,12 +84,15 @@
 .mt-review > summary { width:fit-content; }
 .mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
 #mt-tool .mt-section > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
-/* Keep the same geometry but mute the direction where the entered criteria
-   conflict or the trial does not directly address isolated cervical disease. */
-#mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"] {
-  --accent:#53646c; --outline:#d6e2e6; --wash:#f7f9fa;
-}
-#mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#5a4836; }
+/* Direction colours never depend on completeness or applicability. Known
+   non-matches are explicitly labelled and use a dashed left edge. */
+#mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"] { border-left-style:dashed; }
+#mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#253d48; font-weight:700; }
+.mt-advice .mt-criteria-label { font-size:.92rem; font-weight:650; color:#253d48; margin:.45rem 0 .15rem; }
+.mt-advice .mt-pending,.mt-advice .mt-differences { margin:.35rem 0 .55rem; padding-left:1.25rem; font-size:.97rem; line-height:1.45; }
+.mt-advice .mt-pending { color:var(--accent,#774702); font-weight:600; }
+.mt-advice .mt-differences { color:#253d48; font-size:.88rem; }
+.mt-advice .mt-trial-routes li { margin:.25rem 0; }
 .mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
 @media(max-width:540px){
   #mt-tool .mt-section > .mt-advice { padding:.8rem; }

@@ -49,6 +49,8 @@ const route='/prediction/mechanical-thrombectomy/';
    assert.equal(await device.evaluate(el=>getComputedStyle(el).borderLeftWidth),await trial.evaluate(el=>getComputedStyle(el).borderLeftWidth));
    assert.equal(await device.locator('h3').evaluate(el=>getComputedStyle(el).fontSize),await trial.locator('h3').evaluate(el=>getComputedStyle(el).fontSize));
    assert.match(await trial.innerText(),/58.6% vs 46.6%/);
+   assert.ok(await trial.locator('.mt-pending').count()>0);
+   assert.doesNotMatch(await page.locator('#mt-case-results').innerText(),/Incomplete comparison/);
    await trial.locator('.mt-review > summary').click();
    assert.match(await page.locator('#mt-trials').innerText(),/58.6% \/ 46.6%/);
    assert.doesNotMatch(await page.locator('#mt-trials').innerText(),/\b(LKW|LSW|lkw)\b/);

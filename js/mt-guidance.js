@@ -250,10 +250,9 @@
     for(const id of ids)directions[typeof id==='number'?'guide-'+id:id]=tone;
   }
   direction('support',[13,14,16,17,18,19,20,22,24,29,32,41,42,43,51,'edge-59']);
-  direction('consider',[7,8,9,10,11,15,21,27,30,33,36,38,40,45,46,52,54,62,'edge-58','edge-60']);
   direction('against',[23,26,31,34,35,37,39,47,49]);
-  direction('uncertain',[12,25,44,48,55]);
-  direction('context',[28,50,53,56,57,58,59,60,61,63,'edge-29']);
+  // Contextual, weak and inconclusive statements share the yellow palette.
+  direction('uncertain',[7,8,9,10,11,12,15,21,25,27,28,30,33,36,38,40,44,45,46,48,50,52,53,54,55,56,57,58,59,60,61,62,63,'edge-29','edge-58','edge-60']);
 
   // Derive the remaining conditions from the very same comparison tree as the
   // detailed checks. Drop rejected alternatives and whole satisfied branches.
@@ -263,7 +262,40 @@
     function:'independent baseline function',isolated:'isolated culprit occlusion',
     clinicalStatus:'clinical status and infarct extent reviewed',pmiFavourable:'favourable Pons-Midbrain Index',
     canadaTissue:'Canadian tissue criteria met',accessibility:'accessible target',strokeCentre:'direct admission to a thrombectomy centre',
-    tandem:'tandem occlusion',brainstem:'very extensive bilateral or brainstem injury',device:'stent retriever planned'
+    tandem:'tandem occlusion',brainstem:'very extensive bilateral or brainstem injury',device:'stent retriever planned',
+    flair:'no corresponding hyperintensity on fluid-attenuated inversion recovery MRI',
+    collaterals:'collaterals present on CT angiography',aphasiaVision:'aphasia and/or hemianopia',
+    mismatchDistal:'DISTAL protocol-specific late mismatch criteria met',
+    ivtDistals:'ineligible for intravenous thrombolysis under the DISTALS protocol'
+  };
+  const rangeTerms={
+    age:'age',mrs:'prestroke mRS',aspects:'ASPECTS',nihss:'NIHSS',pc:'posterior circulation ASPECTS',
+    mismatch:'perfusion mismatch volume',core:'infarct core volume',ratio:'mismatch ratio',
+    pmi:'Pons-Midbrain Index',territory:'affected target territory',diameter:'target vessel diameter',
+    tmax4:'Tmax >4 s lesion volume'
+  };
+  const rangeUnits={core:' mL',mismatch:' mL',territory:'%',diameter:' mm',tmax4:' mL'};
+  const timeStarts={onset:'symptom onset',lkw:'last known well',estimated:'estimated occlusion onset',
+    'lkw-no-vertigo':'last symptom-free except isolated vertigo','sleep-midpoint':'midpoint of sleep'};
+  const timeEnds={presentation:'presentation',assessment:'assessment',treatment:'treatment start',
+    randomisation:'randomisation',puncture:'arterial puncture',completion:'treatment completion'};
+  // Surface concrete requirements that need clinical/protocol review, not the
+  // generic indexed full-source notices. Do not make caveats into exclusions.
+  const manualTerms={
+    'Confirm proximal anterior LVO definition':'confirm proximal anterior large vessel occlusion definition',
+    'Confirm proximal anterior occlusion definition':'confirm proximal anterior occlusion definition',
+    'Confirm the proximal posterior occlusion definition':'confirm proximal posterior occlusion definition',
+    'Check SELECT2 and ANGEL-ASPECT selection criteria':'confirm source-specific CT perfusion selection criteria (SELECT2 and ANGEL-ASPECT)',
+    'Unable to enrol in a trial':'unable to enrol in a randomised trial',
+    'Perfusion-confirmed substantial at-risk tissue':'perfusion-confirmed substantial tissue at risk',
+    'ASPECTS ≥6 if CTP; protocol alternatives':'if using CT perfusion, review ASPECTS ≥6 and protocol alternatives',
+    'EVT start ≤60 minutes after randomisation':'thrombectomy start ≤60 minutes after randomisation',
+    'Expected completion within 12 hours':'expected treatment completion within 12 hours',
+    'V4 absent BA flow and CT/MRI exclusions':'confirm vessel-specific criteria (V4 occlusion with absent basilar flow, if applicable) and CT/MRI exclusions',
+    'Concordance and daily care exclusions':'concordant deficit and no protocol-defined daily care exclusion',
+    'ORIENTAL target mismatch criteria':'ORIENTAL-MeVO protocol target mismatch criteria met',
+    'NIHSS at randomisation and prestroke disability exclusion':'confirm NIHSS at randomisation and absence of the protocol-defined prestroke disability exclusion',
+    'Core ≤50% of Tmax >4 s lesion':'core volume ≤50% of the Tmax >4 s lesion'
   };
   function setCondition(r,c){
     const first=r.values[0];
@@ -271,50 +303,82 @@
       case 'disabling':return first==='yes'?'disabling deficit':'non-disabling deficit';
       case 'ivt':return first==='ineligible'?'ineligible for intravenous thrombolysis':'eligible for or given intravenous thrombolysis';
       case 'response':return first==='poor'?'poor response to intravenous thrombolysis':'deterioration despite intravenous thrombolysis';
-      case 'imaging':return first==='ncct'?'non-contrast CT or MRI':r.values.length===1?'CT perfusion':'CT or MR perfusion';
+      case 'imaging':{
+        if(r.values.length===4)return 'non-contrast CT or diffusion-weighted MRI';
+        if(r.values.length===3)return 'CT perfusion or diffusion-weighted MRI';
+        if(r.values.includes('ncct'))return 'non-contrast CT';
+        if(r.values.length===1&&first==='ctp')return 'CT perfusion';
+        if(r.values.includes('ctp'))return 'CT or MR perfusion';
+        if(r.values.includes('mri'))return 'diffusion-weighted MRI';
+        break;
+      }
       case 'm2position':return first+' M2';
       case 'dominance':
         if(c.dominance==='exact50')return 'the source’s definition of '+(first==='dominant'?'dominance':'non-dominance'+(r.values.length>1?' or codominance':''))+' is met at 50%';
         if(first==='dominant')return 'M2 supplies '+(r.values.includes('exact50')?'≥50%':'>50%')+' of the middle cerebral artery territory';
         return r.values.length>1?'non-dominant or codominant M2':'non-dominant M2';
-      default:return conditionTerms[r.field];
     }
+    return conditionTerms[r.field];
   }
   function interval(r){
     const {min,max,minOpen,maxOpen}=r;
     if(min===max)return String(min);
     if(max==null)return (minOpen?'>':'≥')+min;
-    if(min===0)return (maxOpen?'<':'≤')+max;
+    if(min===0&&!minOpen)return (maxOpen?'<':'≤')+max;
     if(!minOpen&&!maxOpen)return min+'–'+max;
     return (minOpen?'>':'≥')+min+' and '+(maxOpen?'<':'≤')+max;
   }
-  function condition(item,c,id){
-    if(item.status!=='check'||item.manual||item.notApplicable)return '';
+  function condition(item,c,id,state='check'){
+    if(item.status!==state||item.notApplicable)return '';
     const r=item.rule;
+    // The synthetic adult/current-target browse notices are not source criteria.
     if(!r)return item.label==='Age of at least 28 days'?'age ≥28 days':'';
+    if(r.type==='manual'){
+      if(state!=='check')return '';
+      if(r.label==='ASPECTS ≥6 if CTP; protocol alternatives'&&
+        ((known(c.imaging)&&c.imaging!=='ctp')||(c.imaging==='ctp'&&known(c.aspects)&&c.aspects>=6)))return '';
+      return manualTerms[r.label]||'';
+    }
     if(item.children){
-      const parts=item.children.map(x=>condition(x,c,id)).filter(Boolean);
+      const parts=item.children.map(x=>condition(x,c,id,state)).filter(Boolean);
       return parts.length<2?(parts[0]||''):'('+parts.join(r.type==='any'?' OR ':' AND ')+')';
     }
     if(item.time){
-      const start=r.starts.includes('lkw')?'last known well':'symptom onset';
-      const end={presentation:'presentation',assessment:'assessment',treatment:'treatment start'}[r.ends[0]];
-      return end+' '+interval(r)+' hours from '+start;
+      const start=r.starts.map(x=>timeStarts[x]).join(' or ');
+      const end=r.ends.map(x=>timeEnds[x]).join(' or ');
+      return (end?end+' ':'')+interval(r)+' hours from '+start+(end?'':' (source time endpoint not indexed)');
     }
     if(r.type==='range'){
       if(['guide-31','guide-34'].includes(id)&&r.field==='nihss')return 'low stroke severity';
-      const label={age:'age',mrs:'prestroke mRS',aspects:'ASPECTS',nihss:'NIHSS',pc:'posterior circulation ASPECTS',mismatch:'perfusion mismatch'}[r.field];
-      return label+' '+interval(r)+(r.field==='mismatch'?' mL':'');
+      return rangeTerms[r.field]+' '+interval(r)+(rangeUnits[r.field]||'');
     }
     if(r.type!=='set')return '';
     // SVIN stresses tissue salvageability without making it a prerequisite.
-    if(id==='guide-29'&&r.field==='salvage')return '';
+    if(id==='guide-29'&&r.field==='salvage'&&state==='check')return '';
     if(id==='guide-11'&&r.field==='favourable')return 'favourable posterior circulation ASPECTS';
     return setCondition(r,c);
   }
   function remaining(m,c){
     if(m.status==='different')return [];
-    return m.checks.map(x=>condition(x,c,m.row.id)).filter(Boolean);
+    return [...new Set(m.checks.map(x=>condition(x,c,m.row.id)).filter(Boolean))];
+  }
+  function differences(m,c){
+    return [...new Set(m.checks.filter(x=>x.status==='different')
+      .map(x=>condition(x,c,m.row.id,'different')||plain(x.label)))];
+  }
+  // Multiple trial strata are alternative routes into the same overall study,
+  // not cumulative requirements. Factor out their common remaining conditions.
+  function trialConditions(matches,c){
+    const routes=matches.filter(m=>m.status!=='different').map(m=>({
+      label:plain(m.row.values.Group),pending:remaining(m,c)
+    }));
+    if(!routes.length)return {common:[],alternatives:[]};
+    if(routes.length===1)return {common:routes[0].pending,alternatives:[]};
+    const common=routes[0].pending.filter(x=>routes.every(r=>r.pending.includes(x)));
+    const alternatives=routes.map(r=>({label:r.label,pending:r.pending.filter(x=>!common.includes(x))}));
+    // A route with no further unique checks suffices for the indexed comparison.
+    if(alternatives.some(r=>!r.pending.length))return {common,alternatives:[]};
+    return {common,alternatives};
   }
   // Use shorter leads when the unresolved criteria immediately follow.
   // The full population and qualifications are still displayed underneath.
@@ -399,5 +463,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,triage,plain,measure,known,directions,conditionalActions,population,remaining,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,triage,plain,measure,known,directions,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
 });
