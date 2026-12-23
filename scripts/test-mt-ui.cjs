@@ -34,6 +34,9 @@ const find=(tree,id)=>tree.walk().find(el=>el.id===id);
 const base={site:'m1',confirmed:'confirmed',age:65,aspects:8,nihss:15,mrs:0,hours:4,startClock:'onset',endClock:'presentation',mass:'no',imaging:'ncct'};
 const cards=tree=>find(tree,'mt-guidelines').children.filter(x=>x.className==='mt-advice');
 const front=tree=>cards(tree).filter(x=>!x.dataset.relevance).map(x=>x.dataset.row);
+const trialCards=tree=>find(tree,'mt-trials')?.children.filter(x=>x.className==='mt-advice')||[];
+const rank=tone=>tone==='support'?0:tone==='against'?2:1;
+const sameGroup=(tree,id)=>front(tree).filter(x=>rank(guidance.directions[x])===rank(guidance.directions[id]));
 const source=id=>review.records[id].url;
 const visible=tree=>tree.tagName==='details'&&!tree.open?tree.querySelector('summary').textContent:tree._text+tree.children.map(visible).join(' ');
 test('recommendation first, applicable criteria and linked class in the same card',async()=>{
@@ -51,25 +54,26 @@ test('recommendation first, applicable criteria and linked class in the same car
 test('basilar severity, imaging thresholds, uncertainty and different guidelines stay distinct',async()=>{
  const c={...base,site:'ba',nihss:7,pc:7,endClock:'treatment'};
  const r=await render(c);
- assert.deepEqual(front(r).slice(0,2),['guide-25','guide-47']);
- assert.match(visible(cards(r)[0]),/Class 2b.*benefit of thrombectomy within 24 hours is uncertain/);
- assert.match(visible(cards(r)[1]),/Best medical treatment alone is suggested/);
+ assert.equal(sameGroup(r,'guide-25')[0],'guide-25');
+ assert.equal(sameGroup(r,'guide-47')[0],'guide-47');
+ assert.match(visible(byRow(r,'guide-25')),/Class 2b.*benefit of thrombectomy within 24 hours is uncertain/);
+ assert.match(visible(byRow(r,'guide-47')),/Best medical treatment alone is suggested/);
  assert.doesNotMatch(r.textContent,/future investigation|lower intravenous thrombolysis rates/);
  const low=await render({...c,pc:6});
  assert.ok(front(low).includes('guide-48'));assert.ok(!front(low).includes('guide-47'));
- assert.equal(front(await render({...c,pc:5}))[0],'guide-48');
+ assert.equal(sameGroup(await render({...c,pc:5}),'guide-48')[0],'guide-48');
  assert.equal(front(await render({...c,nihss:10}))[0],'guide-24');
- assert.equal(front(await render({...c,brainstem:'yes'}))[0],'guide-49');
+ assert.equal(sameGroup(await render({...c,brainstem:'yes'}),'guide-49')[0],'guide-49');
  const partial=await render({site:'ba',nihss:7,pc:6});
  assert.doesNotMatch(visible(partial),/Age not entered|Persistent occlusion not confirmed|Showing adult guideline populations/);
  assert.ok(!front(partial).includes('guide-49'));
- assert.match(visible(cards(partial)[0]),/if age ≥18 AND treatment start ≤24 hours from symptom onset AND prestroke mRS ≤1/);
+ assert.match(visible(byRow(partial,'guide-25')),/if age ≥18 AND treatment start ≤24 hours from symptom onset AND prestroke mRS ≤1/);
  assert.doesNotMatch(partial.textContent,/Further criteria to check|Criteria met/);
 });
 test('recommendation quotations are verbatim, selectively bolded and never taken from trial reports',async()=>{
  const r=await render({...base,site:'ba',nihss:7,pc:7,endClock:'treatment'});
  const q=review.records['guide-47'].quotation;
- const qb=cards(r)[1].querySelector('blockquote');
+ const qb=byRow(r,'guide-47').querySelector('blockquote');
  assert.ok(qb.textContent.includes('“'+q.text+'”'));
  assert.ok(qb.walk().some(el=>el.tagName==='strong'&&el.textContent===q.emphasis[0]));
  assert.equal(find(r,'mt-trials').querySelector('blockquote'),undefined);
@@ -81,9 +85,11 @@ test('recommendation quotations are verbatim, selectively bolded and never taken
 });
 test('M3 routine use, selected cases and discordant general guidance appear together',async()=>{
  const r=await render({...base,site:'m3'});
- assert.deepEqual(front(r),['guide-35','guide-36','guide-23']);
- assert.match(visible(cards(r)[0]),/Routine thrombectomy is not recommended/);
- assert.match(visible(cards(r)[1]),/Severe deficit, favourable imaging and poor response to intravenous thrombolysis/);
+ assert.deepEqual(front(r),['guide-36','guide-35','guide-23']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.row),['guide-36','guide-35','guide-23','guide-26']);
+ assert.deepEqual(cards(r).map(x=>x.dataset.tone),['consider','against','against','against']);
+ assert.match(visible(cards(r)[1]),/Routine thrombectomy is not recommended/);
+ assert.match(visible(cards(r)[0]),/Severe deficit, favourable imaging and poor response to intravenous thrombolysis/);
  assert.match(visible(cards(r)[2]),/Class 3 · No benefit/);
  assert.ok(!front(await render({...base,site:'m3',response:'improved'})).includes('guide-36'));
  const trials=find(r,'mt-trials');
@@ -102,7 +108,7 @@ test('anatomy, severity and time change reading order without losing a source',a
  ]){
   const state={...base,...c};
   const r=await render(state);
-  assert.equal(front(r)[0],'guide-'+lead,JSON.stringify(c));
+  assert.equal(sameGroup(r,'guide-'+lead)[0],'guide-'+lead,JSON.stringify(c));
   const expected=engine.compare(data,state).guide.map(m=>m.row.id).sort();
   const actual=cards(r).map(el=>el.dataset.row).filter(id=>id?.startsWith('guide-')).sort();
   assert.deepEqual(actual,expected);
@@ -150,16 +156,19 @@ test('NICE proximal posterior assessment includes the limited infarct criterion'
 
 const heading=card=>card.querySelector('h3').textContent;
 const byRow=(tree,id)=>find(tree,'mt-guidelines').walk().find(x=>x.dataset.row===id);
-const trialSummary=(tree,name)=>find(tree,'mt-trials').children.filter(x=>x.tagName==='details').map(x=>x.querySelector('summary')).find(x=>x.textContent.startsWith(name+' ('));
+const trialSummary=(tree,name)=>trialCards(tree).find(x=>x.dataset.trial===name);
+const trialResult=(tree,name)=>heading(trialSummary(tree,name));
+const trialVisible=(tree,name)=>visible(trialSummary(tree,name));
 test('missing basilar NIHSS shows distinct conditional directions, each from its own guideline',async()=>{
  const state={...base,site:'ba',pc:7,nihss:'',endClock:'treatment'};
  const r=await render(state);
- assert.deepEqual(front(r).slice(0,3),['guide-24','guide-25','guide-47']);
- assert.deepEqual(cards(r).slice(0,3).map(x=>x.dataset.tone),['support','uncertain','against']);
- assert.equal(heading(cards(r)[0]),'Thrombectomy is recommended if NIHSS ≥10');
- assert.match(heading(cards(r)[1]),/uncertain if NIHSS 6–9$/);
- assert.match(heading(cards(r)[2]),/medical treatment alone.*if presentation ≤24 hours from last known well AND NIHSS ≤9/);
- assert.equal(cards(r)[2].querySelector('a').href,source('guide-47'));
+ assert.ok(front(r).indexOf('guide-24')<front(r).indexOf('guide-25'));
+ assert.ok(front(r).indexOf('guide-25')<front(r).indexOf('guide-47'));
+ assert.deepEqual(['guide-24','guide-25','guide-47'].map(id=>byRow(r,id).dataset.tone),['support','uncertain','against']);
+ assert.equal(heading(byRow(r,'guide-24')),'Thrombectomy is recommended if NIHSS ≥10');
+ assert.match(heading(byRow(r,'guide-25')),/uncertain if NIHSS 6–9$/);
+ assert.match(heading(byRow(r,'guide-47')),/medical treatment alone.*if presentation ≤24 hours from last known well AND NIHSS ≤9/);
+ assert.equal(byRow(r,'guide-47').querySelector('a').href,source('guide-47'));
  const complete=await render({...state,nihss:10});
  assert.doesNotMatch(heading(cards(complete)[0]),/ if /);
  assert.ok(!front(complete).includes('guide-47'));
@@ -201,19 +210,20 @@ test('every RCT has a visible year, conclusion, effect and relevance, with a lin
  const seen=new Set();
  for(const site of ['m1','m2','m3','ba']){
   const r=await render({...base,site});
-  const trials=find(r,'mt-trials').children.filter(x=>x.tagName==='details');
-  for(const d of trials){
+  for(const card of trialCards(r)){
+   const d=card.querySelector('details'),name=card.dataset.trial;
    assert.equal(d.open,false);
-   const head=d.querySelector('summary'),name=head._text.split(' (')[0];
+   assert.ok(card.children.includes(card.querySelector('h3')));
+   assert.ok(card.children.includes(d));
    seen.add(name);
-   assert.match(head._text,/\(20\d\d\)$/);
-   assert.ok(head.querySelector('strong').textContent);
-   assert.ok(head.walk().some(x=>x.className==='mt-status'));
-   assert.match(head.textContent,/95% (?:confidence|credible) interval|86.3% vs 27.7%/);
-   assert.doesNotMatch(head.textContent,/undefined|null|%%|\b(?:sICH|EVT|LKW|IVT|ITT)\b/);
+   assert.match(card.querySelector('a').textContent,/\(20\d\d\)$/);
+   assert.ok(heading(card));
+   assert.ok(card.walk().some(x=>x.className==='mt-status'));
+   assert.match(visible(card),/95% (?:confidence|credible) interval|86.3% vs 27.7%/);
+   assert.doesNotMatch(visible(card),/undefined|null|%%|\b(?:sICH|EVT|LKW|IVT|ITT)\b/);
    const rows=data.sheets.find(x=>x.id==='result').rows.filter(x=>x.values['Trial paper']===name);
-   assert.equal(d.querySelector('a').href,rows[0].links['Trial paper']);
-   assert.equal(head.walk().filter(x=>x.className==='mt-estimate').length,rows.length);
+   assert.equal(card.querySelector('a').href,rows[0].links['Trial paper']);
+   assert.equal(card.children.filter(x=>x.className==='mt-estimate').length,rows.length);
   }
  }
  assert.deepEqual([...seen].sort(),Object.keys(guidance.trials).sort());
@@ -221,21 +231,22 @@ test('every RCT has a visible year, conclusion, effect and relevance, with a lin
 });
 test('functional results, safety and imaging outcomes remain separate when trial details are closed',async()=>{
  const r=await render({...base,site:'m3'});
- for(const trial of ['ESCAPE-MeVO','DISTAL','DISCOUNT'])assert.equal(trialSummary(r,trial).querySelector('strong').textContent,'No demonstrated functional benefit');
- assert.match(trialSummary(r,'ORIENTAL-MeVO').textContent,/Favours thrombectomy.*58.6% vs 46.6%.*1.07 to 1.44.*4.7% vs 2.2%/);
- assert.match(trialSummary(r,'DISCOUNT').textContent,/11% vs 3% \(as treated\)/);
- assert.match(trialSummary(r,'ESCAPE-MeVO').textContent,/mortality 13.3% vs 8.4%/);
- assert.match(trialSummary(r,'DISTALS').textContent,/Improved reperfusion.*Functional benefit remains uncertain/);
+ for(const trial of ['ESCAPE-MeVO','DISTAL','DISCOUNT'])assert.equal(trialResult(r,trial),'No demonstrated functional benefit');
+ assert.match(trialVisible(r,'ORIENTAL-MeVO'),/Favours thrombectomy.*58.6% vs 46.6%.*1.07 to 1.44.*4.7% vs 2.2%/);
+ assert.match(trialVisible(r,'DISCOUNT'),/11% vs 3% \(as treated\)/);
+ assert.match(trialVisible(r,'ESCAPE-MeVO'),/mortality 13.3% vs 8.4%/);
+ assert.match(trialVisible(r,'DISTALS'),/Improved reperfusion.*Functional benefit remains uncertain/);
  const late=await render({...base,hours:35});
- assert.match(trialSummary(late,'LATE-MT').textContent,/Favours thrombectomy.*mortality 6.0% vs 1.8%.*4.8% vs 0%/);
- assert.match(trialSummary(late,'DAWN').textContent,/credible interval 1.1 to 3.0.*credible interval 24 to 44/);
- assert.match(trialSummary(late,'TESLA').textContent,/No demonstrated functional benefit.*Bayesian/);
+ assert.match(trialVisible(late,'LATE-MT'),/Favours thrombectomy.*mortality 6.0% vs 1.8%.*4.8% vs 0%/);
+ assert.match(trialVisible(late,'DAWN'),/credible interval 1.1 to 3.0.*credible interval 24 to 44/);
+ assert.match(trialVisible(late,'TESLA'),/No demonstrated functional benefit.*Bayesian/);
  const ba=await render({...base,site:'ba'});
- assert.match(trialSummary(ba,'BAOCHE').textContent,/Revised primary outcome.*1.81.*Original outcome.*1.21/);
- assert.match(trialSummary(ba,'BEST').textContent,/Inconclusive/);
+ assert.match(trialVisible(ba,'BAOCHE'),/Revised primary outcome.*1.81.*Original outcome.*1.21/);
+ assert.match(trialVisible(ba,'BEST'),/Inconclusive/);
  const isolated=await render({...base,site:'ica-e'});
- assert.match(trialSummary(isolated,'SELECT2').textContent,/isolated cervical occlusion is unconfirmed/);
- assert.equal(trialSummary(isolated,'SELECT2').querySelector('strong').dataset.tone,'neutral');
+ assert.match(trialVisible(isolated,'SELECT2'),/isolated cervical occlusion is unconfirmed/);
+ assert.equal(trialSummary(isolated,'SELECT2').dataset.relevance,'different');
+ assert.equal(trialSummary(isolated,'SELECT2').dataset.tone,'support');
 });
 
 
@@ -249,14 +260,15 @@ test('NICE receives a high reading priority while specialised or current guidanc
   [{site:'ba',pc:7,nihss:15,endClock:'treatment'},24,15,2],
  ]){
   const r=await render({...base,...input}),ids=front(r);
-  assert.equal(ids[0],'guide-'+lead,JSON.stringify(input));
-  assert.ok(ids.includes('guide-'+nice)&&ids.indexOf('guide-'+nice)<=maxIndex,JSON.stringify(ids));
+  assert.equal(sameGroup(r,'guide-'+lead)[0],'guide-'+lead,JSON.stringify(input));
+  const niceGroup=sameGroup(r,'guide-'+nice);
+  assert.ok(niceGroup.includes('guide-'+nice)&&niceGroup.indexOf('guide-'+nice)<=maxIndex,JSON.stringify(ids));
  }
  const partial=front(await render({site:'m1'}));
  assert.equal(partial[0],'guide-16');
  assert.ok(partial.indexOf('guide-13')>=0&&partial.indexOf('guide-13')<=3);
  const distal=await render({...base,site:'m2',m2position:'distal',dominance:'nondominant',disabling:'yes'});
- assert.equal(front(distal)[0],'guide-30');
+ assert.equal(sameGroup(distal,'guide-30')[0],'guide-30');
  assert.equal(byRow(distal,'guide-13').dataset.relevance,'context');
  assert.match(visible(byRow(distal,'guide-13')),/broader occlusion category/);
 });
@@ -289,4 +301,36 @@ test('all anatomy-related recommendations are visible, with known differences la
  const m3=await render({...base,site:'m3'});
  assert.equal(find(m3,'mt-ongoing'),undefined);
  assert.ok(engine.compare(data,{...base,site:'m3'}).ongoing.length>0);
+});
+
+test('guideline and trial results are direction-grouped without losing evidence or hiding different criteria',async()=>{
+ for(const site of ['m1','ica-e','m2','m3','m4','a1','a2','a3','p1','p2','p3','ba','biva','va']){
+  for(const input of [{site},{...base,site},{...base,site,hours:25,nihss:3}]){
+   const r=await render(input),expected=engine.compare(data,input);
+   const guide=find(r,'mt-guidelines');
+   for(const shown of [guide?cards(r):[],trialCards(r)]){
+    let last=-1,pastDifferent=false;
+    for(const card of shown){
+     const different=card.dataset.relevance==='different';
+     if(different&&!pastDifferent){pastDifferent=true;last=-1;}
+     assert.ok(!pastDifferent||different,'Known different criteria after matching/potential evidence');
+     const position=rank(card.dataset.tone);
+     assert.ok(position>=last,JSON.stringify([input,card.dataset,position,last]));
+     last=position;
+    }
+   }
+   const shown=trialCards(r),names=[...new Set(expected.trial.map(m=>m.row.values['Trial paper']))].sort();
+   assert.deepEqual(shown.map(x=>x.dataset.trial).sort(),names);
+   for(const card of shown){
+    const expectedResult=guidance.trials[card.dataset.trial].result;
+    assert.equal(heading(card),expectedResult);
+    assert.equal(card.dataset.tone,expectedResult===guidance.favours?'support':expectedResult===guidance.neutral?'against':'uncertain');
+   }
+  }
+ }
+ const distal=await render({...base,site:'m3'});
+ const trials=trialCards(distal),byName=name=>trials.find(x=>x.dataset.trial===name);
+ assert.equal(byName('ORIENTAL-MeVO').dataset.tone,'support');
+ assert.equal(byName('DISTALS').dataset.tone,'uncertain');
+ assert.equal(byName('DISCOUNT').dataset.tone,'against');
 });

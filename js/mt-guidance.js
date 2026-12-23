@@ -251,9 +251,9 @@
   }
   direction('support',[13,14,16,17,18,19,20,22,24,29,32,41,42,43,51,'edge-59']);
   direction('consider',[7,8,9,10,11,15,21,27,30,33,36,38,40,45,46,52,54,62,'edge-58','edge-60']);
-  direction('against',[23,31,34,35,37,39,47,49]);
+  direction('against',[23,26,31,34,35,37,39,47,49]);
   direction('uncertain',[12,25,44,48,55]);
-  direction('context',[26,28,50,53,56,57,58,59,60,61,63,'edge-29']);
+  direction('context',[28,50,53,56,57,58,59,60,61,63,'edge-29']);
 
   // Derive the remaining conditions from the very same comparison tree as the
   // detailed checks. Drop rejected alternatives and whole satisfied branches.

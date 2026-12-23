@@ -192,6 +192,10 @@
     const s=el('section',null,'mt-section');s.id=id;s.append(el('h2',title));return s;
   }
   function sorted(rows){return [...rows].sort((a,b)=>order[a.status]-order[b.status]||a.row.row-b.row.row);}
+  // Within each relevance group, group by direction before the existing clinical priority.
+  const directionRank=tone=>tone==='support'?0:tone==='against'?2:1;
+  const guidelineOrder=rows=>[...rows].sort((a,b)=>directionRank(G.directions[a.row.id])-directionRank(G.directions[b.row.id]));
+  const trialTone=info=>info.result===G.favours?'support':info.result===G.neutral?'against':'uncertain';
   function by(rows,key){
     const m=new Map();
     for(const row of rows){const k=row.row.values[key];if(!m.has(k))m.set(k,[]);m.get(k).push(row);}
@@ -292,10 +296,10 @@
     }
     // All returned recommendation cards are visible. Known differences remain
     // separate from matching or potentially applicable guidance.
-    for(const m of [...main,...more])s.append(guidelineCard(m,c));
+    for(const m of guidelineOrder([...main,...more]))s.append(guidelineCard(m,c));
     if(different.length){
       s.append(el('h3','Recommendations for different criteria','mt-other-guidance'));
-      for(const m of different)s.append(guidelineCard(m,c));
+      for(const m of guidelineOrder(different))s.append(guidelineCard(m,c));
     }
     if(notes.length){
       const group=details('Related guideline references');
@@ -312,31 +316,44 @@
     const s=section('Randomised trial evidence','mt-trials');
     s.append(el('p','Overall trial results · Thrombectomy versus control. The comparison below covers the entered criteria only.','mt-case-note'));
     const groups=by(sorted(comp.trial),'Trial paper'),contexts=by(sorted(edges),'Original source');
-    for(const trial of new Set([...groups.keys(),...contexts.keys()])){
-      const matches=groups.get(trial)||[],contextRows=contexts.get(trial)||[];
-      const outcomes=data.result.rows.filter(x=>x.values['Trial paper']===trial);
-      const info=G.trials[trial];
-      const d=details(trial+' ('+info.year+')');
-      const head=d.querySelector('summary');
+    const entries=[...new Set([...groups.keys(),...contexts.keys()])].map(trial=>({
+      trial, matches:groups.get(trial)||[], contextRows:contexts.get(trial)||[],
+      info:G.trials[trial], outcomes:data.result.rows.filter(x=>x.values['Trial paper']===trial)
+    }));
+    // A positive trial with known non-matching criteria must not precede
+    // potentially applicable trials merely because its overall result is positive.
+    entries.sort((a,b)=>
+      Number(a.matches[0].status==='different')-Number(b.matches[0].status==='different')||
+      directionRank(trialTone(a.info))-directionRank(trialTone(b.info)));
+    let showDifferent=true;
+    for(const {trial,matches,contextRows,info,outcomes} of entries){
       const match=matches[0]; // grouped in order of closest comparison
       const outside=match.status==='different';
       const isolated=c.site==='ica-e';
-      const tone=info.result===G.favours?'support':info.result===G.neutral?'neutral':'uncertain';
-      const finding=el('strong',info.result,'mt-finding');
-      finding.dataset.tone=outside||isolated?'neutral':tone;
-      head.append(finding);
-      const relevance=el('span',null,'mt-relevance');
-      if(isolated)relevance.append(el('strong','Evidence for isolated cervical occlusion is unconfirmed. '));
-      relevance.append(displayStatus(match));
+      if(outside&&showDifferent){
+        s.append(el('h3','Trials with different entry criteria','mt-other-guidance'));
+        showDifferent=false;
+      }
+      const card=el('article',null,'mt-advice');
+      card.dataset.trial=trial;
+      card.dataset.tone=trialTone(info);
+      if(outside)card.dataset.relevance='different';
+      else if(isolated)card.dataset.relevance='isolated';
+      const header=el('div',null,'mt-citation');
+      header.append(link(trial+' ('+info.year+')',outcomes[0].links['Trial paper']));
+      card.append(header);
       if(outside){
         const criteria=match.checks.filter(x=>x.status==='different').map(x=>plain(x.label));
-        relevance.append(el('span',(matches.length>1?'Example group · ':'')+criteria.join(' · ')));
+        card.append(el('p','Different criteria · '+(matches.length>1?'Example group · ':'')+criteria.join(' · '),'mt-diff'));
       }
-      head.append(relevance);
-      if(info.note)head.append(el('span',info.note,'mt-trial-note'));
-      for(const outcome of outcomes)head.append(el('span',G.trialEstimate(outcome),'mt-estimate'));
+      const h=el('h3');h.append(el('strong',info.result));card.append(h);
+      if(isolated)card.append(el('p','Evidence for isolated cervical occlusion is unconfirmed.','mt-qualifier'));
+      const relevance=el('div',null,'mt-relevance');relevance.append(displayStatus(match));card.append(relevance);
+      if(info.note)card.append(el('p',info.note,'mt-trial-note'));
+      for(const outcome of outcomes)card.append(el('p',G.trialEstimate(outcome),'mt-estimate'));
       const safety=G.trialSafety(outcomes[0]);
-      if(safety)head.append(el('span',safety,'mt-safety'));
+      if(safety)card.append(el('p',safety,'mt-safety'));
+      const d=details('Trial criteria and full results');d.className='mt-review';
       sourceLink(d,'Original '+(trial==='DISTALS'?'conference abstract':'publication'),outcomes[0].links['Trial paper']);
       if(trial==='DAWN')d.append(el('p','For functional independence, the abstract reports a 95% credible interval of 24 to 44 percentage points. The results text gives 21 to 44.','mt-qualifier'));
       for(const m of matches){
@@ -351,7 +368,7 @@
         d.append(card);
       }
       for(const m of contextRows)d.append(contextCard(m));
-      s.append(d);
+      card.append(d);s.append(card);
     }
     return s;
   }

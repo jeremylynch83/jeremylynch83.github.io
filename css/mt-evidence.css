@@ -65,43 +65,39 @@
 #mt-tool [data-tone="against"] { --accent:#922e35; --outline:#edc5c6; --wash:#fff5f5; }
 #mt-tool [data-tone="neutral"] { --accent:#384d59; --outline:#d3dee3; --wash:#f0f4f6; }
 .mt-condition { font-size:.95em; font-weight:600; }
-#mt-trials > details > summary { line-height:1.45; font-size:1.04rem; }
-.mt-finding { display:inline-block; max-width:100%; vertical-align:baseline; margin:.1rem 0 .1rem .65rem; padding:.1rem .5rem; font-size:.92rem; border-radius:.3rem; border:1px solid var(--outline); background:var(--wash); color:var(--accent); }
-.mt-relevance,.mt-trial-note,.mt-estimate,.mt-safety { display:block; margin-top:.32rem; font-weight:400; font-size:.9rem; color:#253d48; }
+.mt-relevance,.mt-trial-note,.mt-estimate,.mt-safety { margin-top:.32rem; font-weight:400; font-size:.9rem; color:#253d48; }
 .mt-relevance { display:flex; flex-wrap:wrap; gap:.25rem .55rem; align-items:baseline; font-size:.83rem; color:#5a4836; }
 .mt-safety { font-size:.84rem; color:#425966; }
 .mt-trial-note { font-weight:600; }
-@media(max-width:540px){
-  .mt-finding { display:block; width:fit-content; margin:.35rem 0; }
+/* Guidelines and trials share the same card, including device-specific guidance. */
+#mt-tool .mt-section > h2 { scroll-margin-top:.75rem; margin-bottom:.85rem; }
+#mt-tool .mt-section > .mt-advice {
+  margin:.8rem 0; border:1px solid var(--outline,#bbd9dc);
+  border-left:4px solid var(--accent,#08788b); border-radius:.35rem;
+  background:var(--wash,#f4fafb); padding:1rem 1.1rem; overflow-wrap:anywhere;
 }
-/* The recommendation, population and source stay together at narrow widths. */
-#mt-guidelines > h2 { scroll-margin-top:.75rem; margin-bottom:.85rem; }
-.mt-advice { padding:1rem 0; border-top:1px solid #cfdee2; overflow-wrap:anywhere; }
-#mt-guidelines > .mt-advice { margin:.8rem 0; border:1px solid var(--outline,#bbd9dc); border-left:4px solid var(--accent,#08788b); border-radius:.35rem; background:var(--wash,#f4fafb); padding:1rem 1.1rem; }
 .mt-citation { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.9rem; row-gap:.2rem; font-size:.875rem; line-height:1.45; }
 .mt-citation a { font-weight:650; text-decoration:underline; text-underline-offset:.15em; color:#006479; }
 .mt-strength { color:#425966; font-size:.82rem; }
-#mt-guidelines .mt-advice h3 { margin:.35rem 0; font-size:1.18rem; line-height:1.32; color:var(--accent,#102f3b); }
-#mt-guidelines > .mt-advice h3 { font-size:1.32rem; }
+#mt-tool .mt-section > .mt-advice > h3 { margin:.35rem 0; font-size:1.32rem; line-height:1.32; color:var(--accent,#102f3b); }
 .mt-advice p { margin:.25rem 0; line-height:1.45; }
-.mt-scope { font-size:.97rem; }
+.mt-scope,.mt-estimate { font-size:.97rem; }
 .mt-qualifier,.mt-diff,.mt-case-note { font-size:.875rem; }
 .mt-diff { color:#784510; font-weight:600; }
 .mt-qualifier,.mt-case-note { color:#405962; }
 .mt-review { margin-top:.5rem; font-size:.855rem; }
 .mt-review > summary { width:fit-content; }
 .mt-review > ul { padding-left:1.1rem; margin:.5rem 0; }
-#mt-guidelines > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
-#mt-guidelines > .mt-advice[data-relevance] {
-  border:1px solid #d6e2e6; background:white; padding:.75rem .9rem;
+#mt-tool .mt-section > .mt-other-guidance { margin:1.4rem 0 .6rem; font-size:1.05rem; color:#405962; }
+/* Keep the same geometry but mute the direction where the entered criteria
+   conflict or the trial does not directly address isolated cervical disease. */
+#mt-tool .mt-advice[data-relevance="different"],#mt-tool .mt-advice[data-relevance="isolated"] {
+  --accent:#53646c; --outline:#d6e2e6; --wash:#f7f9fa;
 }
-#mt-guidelines > .mt-advice[data-relevance] h3 { color:#253d48; font-size:1.07rem; }
-#mt-guidelines > .mt-advice[data-relevance] .mt-scope { font-size:.88rem; }
-#mt-guidelines > .mt-advice[data-relevance="different"] .mt-diff { color:#5a4836; }
+#mt-tool .mt-advice[data-relevance="different"] .mt-diff { color:#5a4836; }
 .mt-section .mt-case-group > summary { overflow-wrap:anywhere; }
 @media(max-width:540px){
-  #mt-guidelines > .mt-advice { padding:.8rem; }
+  #mt-tool .mt-section > .mt-advice { padding:.8rem; }
   .mt-citation { flex-direction:column; }
-  #mt-guidelines > .mt-advice h3 { font-size:1.18rem; }
-  #mt-guidelines .mt-advice h3 { font-size:1.07rem; }
+  #mt-tool .mt-section > .mt-advice > h3 { font-size:1.18rem; }
 }
