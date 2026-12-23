@@ -111,14 +111,18 @@ test('reviewed recommendation and trial outcome quotations are directly visible,
  }
  assert.deepEqual([...seen].sort(),Object.keys(guidance.trials).sort());
 });
-test('outstanding criteria are not duplicated below the list, full original scope remains in details',async()=>{
+test('outstanding criteria are not duplicated in details and every complete indexed source remains linked',async()=>{
  for(const site of ['m1','m2','m3','ba','a1','p2','ica-e']){
   const r=await render({site});
   for(const statement of rows(r)){
    if(!pending(statement).length)continue;
    assert.equal(statement.children.some(x=>x.className==='mt-scope'),false,statement.dataset.row);
    const record=owner(r,statement.dataset.row).walk().find(x=>x.dataset.sourceRow===statement.dataset.row);
-   assert.ok(record.children.find(x=>x.className==='mt-source-scope').textContent.includes(guidance.descriptions[statement.dataset.row].scope));
+   assert.ok(record);
+   assert.equal(record.children.some(x=>x.className==='mt-source-scope'),false);
+   assert.equal(record.querySelector('a').href,'/prediction/mechanical-thrombectomy/sources/#'+statement.dataset.row);
+   assert.doesNotMatch(record.textContent,/Recommendation summarised from|Check ·|Differs ·|Full recommendation, footnotes and exclusions not assessed/);
+   for(const text of pending(statement))assert.ok(!(record.children.find(x=>x.className==='mt-matched')?.children||[]).some(x=>x.textContent===text),statement.dataset.row);
   }
  }
  for(const severe of ['', 'no']){
@@ -372,9 +376,11 @@ test('all anatomy-related recommendations remain accessible within one card per 
    assert.equal(statement.querySelector('a').href,source(m.row.id));
    const records=owner(r,m.row.id).walk().filter(x=>x.dataset.sourceRow===m.row.id);
    assert.equal(records.length,1);
-   assert.equal(records[0].querySelector('a').href,source(m.row.id));
+   assert.equal(records[0].querySelector('a').href,'/prediction/mechanical-thrombectomy/sources/#'+m.row.id);
    assert.equal(records[0].querySelector('blockquote'),undefined);
-   assert.ok(records[0].children.find(x=>x.className==='mt-source-scope').textContent.includes(guidance.descriptions[m.row.id].scope));
+   assert.ok(!records[0].children.some(x=>x.className==='mt-source-scope'));
+   assert.doesNotMatch(records[0].textContent,/Recommendation summarised from|Check ·|Differs ·/);
+   assert.ok(fs.readFileSync(__dirname+'/../prediction/mechanical-thrombectomy/sources/index.html','utf8').includes('id="'+m.row.id+'"'),m.row.id);
    if(guidance.quotedRows.has(m.row.row)){const p=review.records[m.row.id];assert.ok(statement.children.find(x=>x.tagName==='blockquote').textContent.includes((p.summaryQuotation||p.quotation).text));}
    if(m.status==='different'&&statement!==owner(r,m.row.id))assert.ok(!visibleBranch(r,m.row.id));
   }
@@ -596,6 +602,35 @@ test('mixed guideline tone depends on still-possible procedure options, includin
 });
 
 
+test('Canadian source details contain only new matched criteria and unique clinical qualifications',async()=>{
+ const r=await render({site:'m1',age:65});
+ const statement=byRow(r,'guide-51');
+ const record=owner(r,'guide-51').walk().find(x=>x.dataset.sourceRow==='guide-51');
+ assert.ok(pending(statement).includes('Canadian tissue criteria met'));
+ assert.ok(pending(statement).includes('independent baseline function'));
+ assert.equal(record.children.find(x=>x.className==='mt-matched').textContent,'age >18');
+ assert.equal(owner(r,'guide-51').textContent.match(/The stroke physician and neurointerventionalist should review the brain tissue criteria together\./g).length,1);
+ assert.doesNotMatch(record.textContent,/Offer thrombectomy|Canadian tissue criteria|independent baseline function|disabling deficit|accessible target|Check ·|Recommendation summarised/);
+ assert.equal(record.querySelector('a').href,'/prediction/mechanical-thrombectomy/sources/#guide-51');
+ const complete=await render({...base,endClock:'assessment',disabling:'yes',function:'yes',accessibility:'yes',canadaTissue:'yes'});
+ const completeCard=owner(complete,'guide-51');
+ const full=completeCard.walk().find(x=>x.dataset.sourceRow==='guide-51');
+ assert.equal(pending(byRow(complete,'guide-51')).length,0);
+ assert.equal(full.children.find(x=>x.className==='mt-matched'),undefined);
+ assert.equal(completeCard.textContent.match(/The stroke physician and neurointerventionalist should review the brain tissue criteria together\./g).length,1);
+ assert.ok(full.textContent.includes(guidance.descriptions['guide-51'].detail));
+});
+
+test('additional footnotes and non-duplicated source caveats survive the compact details',async()=>{
+ const early=await render({site:'m1',age:65,aspects:0});
+ const caveat=owner(early,'guide-19').walk().find(x=>x.dataset.sourceRow==='guide-19');
+ assert.ok(caveat.textContent.includes(guidance.descriptions['guide-19'].detail));
+ const posterior=await render({site:'ba',age:82});
+ const uk=owner(posterior,'guide-11');
+ assert.equal(uk.textContent.match(/The guideline advises caution after age 80\./g).length,1);
+ const european=owner(posterior,'guide-45');
+ assert.equal(european.textContent.split(guidance.descriptions['guide-45'].detail).length-1,1);
+});
 test('Canadian medium-vessel conditional support retains otherwise-eligible criteria and consultation',async()=>{
  for(const site of ['m2','a2','p2']){
   const r=await render({site});

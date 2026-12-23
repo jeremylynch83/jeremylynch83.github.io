@@ -112,7 +112,7 @@
   };
   // Outstanding criteria are listed once. Retain clinically relevant
   // advice which is not represented by those structured conditions; the
-  // full source population remains available in Criteria and source details.
+  // full source population remains available via the linked source record.
   const compactNotes={
     'guide-9':'Includes wake-up stroke. Add intravenous thrombolysis if eligible.',
     'guide-10':'Includes wake-up stroke. Add intravenous thrombolysis if eligible.',
@@ -123,16 +123,17 @@
     'guide-15':'Confirm proximal posterior occlusion by CT or MR angiography. Includes wake-up stroke. Add intravenous thrombolysis if eligible within its licensed window.',
     'guide-25':'Functional benefit and reduction in mortality are unproven for this group.',
     'guide-27':'During thrombectomy, this can include emergency extracranial stenting.',
-    'guide-28':'Imaging clarification only; no separate thrombectomy indication.',
+    'guide-28':'CT or MR perfusion in late-window assessment; no separate thrombectomy indication.',
     'guide-29':'The guideline places particular weight on moderate or severe deficits and salvageable tissue.',
     'guide-32':'The summary table considers CT, CT perfusion or MRI findings.',
     'guide-33':'The main text also specifies a disabling deficit.',
-    'guide-34':'The summary table is broader than the main text.',
+    'guide-34':'The summary table is broader than the main text and discusses selected severe presentations separately.',
     'guide-48':'Expert consensus favours weighing age, frailty and prestroke disability.',
     'guide-49':'The expert consensus applies to reperfusion generally.',
     'guide-50':'This concerns perfusion, core or collateral imaging for reperfusion selection.',
-    'guide-51':'Review the brain tissue criteria jointly with the stroke physician and neurointerventionalist.',
+    'guide-51':descriptions['guide-51'].detail,
     'guide-52':'Routine use for M2, A2 or P2 occlusion is unsupported.',
+    'guide-53':'This 2019 guidance predates MILD-MT.',
     'guide-56':'Individual assessment when thrombectomy is otherwise indicated.',
     'guide-57':'Assess the underlying cause and bleeding risk in an otherwise appropriate candidate.',
     'guide-58':'Particular concern below 20 × 10⁹/L; consider haematology advice in severe thrombocytopenia.',
@@ -504,6 +505,12 @@
     return [...new Set(m.checks.filter(x=>x.status==='different')
       .map(x=>condition(x,c,m.row.id,'different')||plain(x.label)))];
   }
+  // Show only genuinely matched, structured criteria in the optional detail
+  // view. Unknown conditions and conflicts already appear in the statement.
+  function matched(m,c){
+    return [...new Set(m.checks.filter(x=>x.status==='consistent'&&x.rule&&!x.notApplicable&&!x.manual)
+      .map(x=>condition(x,c,m.row.id,'consistent')||plain(x.label)).filter(Boolean))];
+  }
   // Multiple trial strata are alternative routes into the same overall study,
   // not cumulative requirements. Factor out their common remaining conditions.
   function trialConditions(matches,c){
@@ -519,7 +526,7 @@
     return {common,alternatives};
   }
   // Use shorter leads when the unresolved criteria immediately follow.
-  // The full population and qualifications are still displayed underneath.
+  // The full population remains available via the linked source record.
   const conditionalActions={
     8:'Consider thrombectomy',9:'Consider thrombectomy regardless of core volume',
     10:'Consider thrombectomy',11:'Consider thrombectomy',13:'Offer thrombectomy as soon as possible',
@@ -598,5 +605,5 @@
     }
     return findings.join(' · ').replace('. · ','. ');
   }
-  return {descriptions,quotedRows,trialQuotes,compactNotes,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
+  return {descriptions,quotedRows,trialQuotes,compactNotes,triage,documentKey,documentGroups,plain,measure,known,directions,supportsProcedure,conditionalActions,population,remaining,differences,matched,trialConditions,trials,trialEstimate,trialSafety,favours,neutral};
 });

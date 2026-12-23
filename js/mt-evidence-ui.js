@@ -115,9 +115,9 @@
     const readable=gradeText(raw);
     if(readable)parent.append(el('p',readable,'mt-grade'));
   }
-  function sourceRecord(parent,row){
+  function sourceRecord(parent,row,label='Source record'){
     const p=el('p',null,'mt-result-link');
-    p.append(link('Source record',ARCHIVE+'#'+row.id));
+    p.append(link(label,ARCHIVE+'#'+row.id));
     parent.append(p);
   }
   function sourceLink(parent,source,url,location){
@@ -316,36 +316,50 @@
     if(!nested&&['guide-35','guide-36'].includes(row.id))visibleQuotation(card,'guide-36','Original recommendation');
     return card;
   }
-  function guidelineSource(m){
-    const row=m.row,v=row.values,p=passages[row.id],summary=G.descriptions[row.id];
+  function guidelineSource(m,c,statement,seen){
+    const row=m.row,p=passages[row.id],summary=G.descriptions[row.id];
     const d=el('article',null,'mt-record');
     d.dataset.sourceRow=row.id;
-    const h=el('h4');h.append(link(sourceTitle(row),p.url));d.append(h);
-    const organisation={
-      'AHA/ASA':'American Heart Association and American Stroke Association',
-      'AHA':'American Heart Association correction',
-      'NICE':'National Institute for Health and Care Excellence',
-      'ESO/ESMINT':'European Stroke Organisation and European Society of Minimally Invasive Neurological Therapy',
-      'SVIN':'Society of Vascular and Interventional Neurology',
-      'SNIS':'Society of NeuroInterventional Surgery',
-      'Canada':'Canadian Stroke Best Practice Recommendations',
-      'UK':'National Clinical Guideline for Stroke for the UK and Ireland'
-    }[(v.Guideline||v['Original source']).split(' ')[0]];
-    if(organisation)d.append(el('p','Recommendation summarised from '+organisation+'.','mt-muted'));
-    if(summary.detail)d.append(el('p',summary.detail));
-    // Full source scope is still available, without taking up space in
-    // the condition list. The original quote now belongs to its statement.
-    d.append(el('p',summary.action+'. '+summary.scope,'mt-source-scope'));
-    const checks=checkItems(m);
-    if(checks)d.append(checks);
-    for(const entry of p.additionalLinks||[])sourceLink(d,entry.label,entry.url);
+    sourceRecord(d,row,'Indexed criteria and source record · '+plain(p.location));
+    // Each statement already contains its guideline citation, action,
+    // unresolved criteria (or conflicting criteria), scope and quote.
+    // Do not reproduce any of them in the expandable source details.
+    const normalize=v=>v.toLowerCase().replace(/\s+/g,' ').trim();
+    const shown=normalize(statement.textContent);
+    // Additional caveats remain available, including source footnotes. An
+    // identical note already in the statement must not be displayed again.
+    if(summary.detail){
+      const detail=normalize(summary.detail);
+      if(!shown.includes(detail)&&!seen.caveats.has(detail))
+        d.append(el('p',summary.detail,'mt-qualifier'));
+      seen.caveats.add(detail);
+    }
+    // For a partially entered case, the already matched criteria are new
+    // information. For a fully specified or differing case the full scope
+    // is already shown. Never echo the unresolved or differing checklist.
+    if(G.remaining(m,c).length){
+      const matched=G.matched(m,c).filter(text=>!shown.includes(normalize(text)));
+      if(matched.length){
+        d.append(el('p','Matched entered criteria:','mt-criteria-label'));
+        d.append(conditionList(matched,'mt-matched'));
+      }
+    }
+    for(const entry of p.additionalLinks||[]){
+      const key=entry.label+' '+entry.url;
+      if(seen.links.has(key))continue;
+      seen.links.add(key);
+      sourceLink(d,entry.label,entry.url);
+    }
     for(const entry of m.notes){
+      const key=ARCHIVE+'#'+entry.row.id;
+      if(seen.links.has(key))continue;
+      seen.links.add(key);
       const note=entry.row.values;
       const line=el('p',null,'mt-context');
       line.append(link(plain(note.Topic+' · '+note['Anatomy or setting']),ARCHIVE+'#'+entry.row.id));
       d.append(line);
     }
-    sourceRecord(d,row);return d;
+    return d;
   }
   function guidelineCard(group,c){
     const {key,lead,others,tone,qualificationOnly}=group;
@@ -354,17 +368,18 @@
     card.dataset.tone=tone;
     if(qualificationOnly)card.prepend(el('p','Qualification only · Not a stand-alone indication for thrombectomy','mt-qualifier'));
     const d=details('Criteria and source details');d.className='mt-review';
-    d.append(guidelineSource(lead));
+    const seen={caveats:new Set(),links:new Set()};
+    d.append(guidelineSource(lead,c,card,seen));
     for(const item of others){
       const {match,label,collapsed}=item;
       const statement=guidelineStatement(match,c,true,label);
       if(collapsed){
         // Every recommendation remains available with its own grade and source,
         // including known differences and overlapping summary-table statements.
-        d.append(statement,guidelineSource(match));
+        d.append(statement,guidelineSource(match,c,statement,seen));
       }else{
         card.append(statement);
-        d.append(guidelineSource(match));
+        d.append(guidelineSource(match,c,statement,seen));
       }
     }
     card.append(d);
