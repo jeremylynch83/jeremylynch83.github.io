@@ -107,3 +107,39 @@ test('shared UI computes each complete single score identically to scores.js', (
         }
     }
 });
+test('combined workflows lead the directory, with every standalone score retained for discovery', () => {
+    const index = read('prediction/index.html');
+    const primary = index.match(/<section aria-labelledby="main-calculators">([\s\S]*?)<\/section>/);
+    const individual = index.match(/<section class="prediction-individual" aria-labelledby="individual-calculators">([\s\S]*)<\/section><p class="text-muted small">/);
+    assert.ok(primary && individual);
+    assert.ok(primary.index < individual.index);
+    const mainRoutes = Array.from(primary[1].matchAll(/class="prediction-primary-card" href="([^"]+)"/g), x => x[1]);
+    assert.deepEqual(mainRoutes, [
+        '/prediction/unruptured-aneurysm/',
+        '/prediction/arteriovenous-malformation/',
+        '/prediction/dural-arteriovenous-fistula/',
+        '/prediction/mechanical-thrombectomy/'
+    ]);
+    const separate = paths.filter(p => p !== '/prediction/' && !mainRoutes.includes(p));
+    assert.equal(separate.length, 13);
+    const modelRoutes = {
+        aneurysm_risk: '/prediction/unruptured-aneurysm/',
+        avm_risk: '/prediction/arteriovenous-malformation/',
+        avf_risk: '/prediction/dural-arteriovenous-fistula/'
+    };
+    for (const route of separate) {
+        assert.ok(individual[1].includes('href="'+route+'"'), route);
+        assert.ok(!primary[1].includes('href="'+route+'"'), route);
+        const html = read(route.slice(1)+'index.html');
+        const combined = modelRoutes[config(html).model];
+        if (combined) {
+            const backlink = html.indexOf('class="prediction-return"><a href="'+combined+'"');
+            assert.ok(backlink >= 0 && backlink < html.indexOf('id="prediction-app"'), route);
+        }
+    }
+    for (const route of mainRoutes.slice(0,3)) {
+        const html = read(route.slice(1)+'index.html');
+        assert.equal(config(html).score,null);
+        assert.doesNotMatch(html,/class="prediction-return"/);
+    }
+});

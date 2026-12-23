@@ -108,14 +108,16 @@ def render_tool(group, tool=None):
     title_html = f'<h1>{e(title)}</h1><p>{e(desc)}</p>'
     refs_html = "".join(f'<li><a href="{e(href)}">{e(name)}</a></li>' for name, href in refs)
     related = links(group, page_slug)
-    comparison = (f'<p><a href="{group_url(group)}">Compare {e(label.lower())} scores</a></p>' if tool and len(tools) > 1 else "")
+    comparison = (f'<p class="prediction-return"><a href="{group_url(group)}">Open the combined {e(label.lower())} calculator</a></p>' if tool and len(tools) > 1 else "")
+    if comparison:
+        title_html += "\n    " + comparison
     related_html = f'<h2>Related calculators</h2><ul>{related}</ul>' if related else ""
     template = (ROOT / "scripts" / "prediction-form.html").read_text(encoding="utf-8")
     content = f"""    <p class="small"><a href="/prediction/">Prediction tools</a> / {e(label)}</p>
     {title_html}
     {template}
     {NOTICE}
-    {comparison}
+    
     <section aria-label="Original publications"><h2>Original publications</h2><ul>{refs_html}</ul></section>
     {related_html}"""
     return path, page(path, title, desc, content, True, {"model": model, "score": selected})
@@ -126,8 +128,7 @@ def build_prediction():
     sections = []
     for group in GROUPS:
         label, slug, model, tools = group
-        sections.append(f'<section class="prediction-group"><h2>{e(label)}</h2><ul>{links(group)}</ul>' +
-            (f'<p><a href="{group_url(group)}">Compare scores</a></p>' if len(tools) > 1 else "") + '</section>')
+        sections.append(f'<section class="prediction-group"><h3>{e(label)}</h3><ul>{links(group)}</ul></section>')
         for tool in tools + ([None] if len(tools) > 1 else []):
             path, html = render_tool(group, tool)
             outputs[path.strip("/") + "/index.html"] = html
@@ -139,10 +140,28 @@ def build_prediction():
     archive_path, archive_html = build_mt_archive(page)
     outputs[archive_path.strip("/") + "/index.html"] = archive_html
     urls.append(mt_path)
-    sections.append(f'<section class="prediction-group"><h2>Acute ischaemic stroke</h2><ul><li><a href="{mt_path}">{e(MT_TITLE)}</a></li></ul></section>')
+    # The combined clinical workflows are the principal entry points. All
+    # standalone score links remain ordinary crawlable anchors below them.
+    primary = [
+        ("unruptured-aneurysm", "Unruptured aneurysm risk", "PHASES, ISUIA and UIATS"),
+        ("arteriovenous-malformation", "Arteriovenous malformation", "Surgical, radiosurgical and embolisation grades"),
+        ("dural-arteriovenous-fistula", "Dural arteriovenous fistula", "Cognard, Borden and Zipfel classifications"),
+        (mt_path.strip("/").split("/")[-1], MT_TITLE, "Guideline recommendations and randomised trial evidence"),
+    ]
+    primary_cards = "".join(
+        f'<a class="prediction-primary-card" href="{url(slug)}"><h3>{e(title)}</h3><p>{e(detail)}</p></a>'
+        for slug, title, detail in primary
+    )
     desc = "Browse NeuroTool clinical prediction scores and neurovascular classification calculators."
-    outputs["prediction/index.html"] = page("/prediction/", "Clinical prediction and classification calculators", desc,
-        f"<h1>Clinical prediction and classification calculators</h1><p>{desc}</p><div class=\"prediction-grid\">{''.join(sections)}</div>{NOTICE}")
+    content = (
+        '<h1>Clinical prediction and classification calculators</h1>'
+        '<section aria-labelledby="main-calculators"><h2 id="main-calculators">Main calculators</h2>'
+        f'<div class="prediction-primary-grid">{primary_cards}</div></section>'
+        '<section class="prediction-individual" aria-labelledby="individual-calculators">'
+        '<h2 id="individual-calculators">Individual score calculators</h2>'
+        f'<div class="prediction-grid">{"".join(sections)}</div></section>{NOTICE}'
+    )
+    outputs["prediction/index.html"] = page("/prediction/", "Clinical prediction and classification calculators", desc, content)
     urls.insert(0, "/prediction/")
     mapping = {group[0]: group_url(group) for group in GROUPS}
     # GitHub Pages serves static files. Keep a query-aware client redirect with a
